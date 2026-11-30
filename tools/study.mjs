@@ -8,7 +8,7 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 export const url=key=>BASE+key.replace(/\.md$/,'.html').split('/').map(x=>encodeURIComponent(x)).join('/');
 const slug=s=>s.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').trim().replace(/\s/g,'-');
 const decode=s=>{try{return decodeURIComponent(s)}catch{return s}};
-export function renderDocuments(docs) {
+export function renderDocuments(docs, publishedReplacements = {}) {
  const errors=[], byKey=new Map(docs.map(d=>[d.key,d]));
  if(byKey.size!==docs.length)throw new Error('duplicate document output key');
  const md=new MarkdownIt({html:false,linkify:true,highlight(code,lang){return `<pre class="hljs"><code>${lang&&hljs.getLanguage(lang)?hljs.highlight(code,{language:lang}).value:esc(code)}</code></pre>`;}});
@@ -67,6 +67,7 @@ export function renderDocuments(docs) {
    if(/^[a-z]+:|^\/\//i.test(href))return {local:true};
    const [raw,fragment='']=decode(href).split('#');
    const key=raw?path.posix.normalize(path.posix.join(path.posix.dirname(d.key),raw)):d.key;
+   if(Object.hasOwn(publishedReplacements,key))return {href:publishedReplacements[key]};
    const target=byKey.get(key);
    if(target){
     if(fragment&&!target.ids.has(fragment))errors.push(`${d.key}: missing anchor ${key}#${fragment}`);

@@ -7,6 +7,23 @@
     }
   }
 
+  // Keep bookmarks to retired sections on the corresponding core lesson.
+  const formerLessons = new Map([
+    ["#L02-project", "L02-normal"],
+    ["#L03-convex", "L03-likelihood"],
+    ["#L04-lagrange", "L04-width"],
+    ["#L04-dual", "L04-support"],
+    ["#L06-transfer", "L06-train"],
+  ]);
+  function followFormerLesson() {
+    const target = document.getElementById(formerLessons.get(location.hash) || "");
+    if (!target) return;
+    history.replaceState(history.state, "", "#" + target.id);
+    target.scrollIntoView();
+  }
+  followFormerLesson();
+  window.addEventListener("hashchange", followFormerLesson);
+
   const mast = document.querySelector('.mast');
   const measureMast = () => document.documentElement.style.setProperty('--mast-height', mast.offsetHeight + 'px');
   measureMast();
@@ -118,7 +135,7 @@
     }
     results.sort((a, b) => b.score - a.score);
     if (!results.length) {
-      matches.textContent = "没有找到匹配的小课。可试试中英文术语，例如「梯度」或「attention」。";
+      matches.textContent = "没找到这个词。可以换用英文名或缩写，例如「召回率」也可搜 recall。";
     }
     for (const { part, name, url } of results.slice(0, 18)) {
       const link = document.createElement("a");

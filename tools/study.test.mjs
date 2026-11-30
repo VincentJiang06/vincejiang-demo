@@ -83,13 +83,21 @@ test('generated study pages version their UI assets so updated styles reach retu
    const catalog=readFileSync(join(out,'study/2026T1',old.split('/')[0],'index.html'),'utf8');
    const [key,fragment]=destination.split('#');
    const oldUrl='/study/2026T1/'+old.replace(/\.md$/,'.html');
-   const target='/study/2026T1/'+key.replace(/\.md$/,'.html');
+   const target=key.startsWith('/study/csci3230-neo/')?key:'/study/2026T1/'+key.replace(/\.md$/,'.html');
    const page=readFileSync(join(out,oldUrl.slice(1)),'utf8');
    assert.match(page,/noindex,follow/);assert.doesNotMatch(page,/<article>/);
    assert.ok(decodeURI(page).includes('href="'+target+(fragment?'#'+fragment:'')+'"'));
    assert.ok(!decodeURI(catalog).includes('href="'+oldUrl+'"'),'retired URL absent from catalog');
    assert.ok(nginx.includes('location = "'+oldUrl+'" { return 301 "'+encodeURI(target)+'$is_args$args'+(fragment?'#'+encodeURIComponent(fragment):'')+'"; }'),'exact 301 preserves query and destination');
   }
+  const aiCatalog=readFileSync(join(out,'study/2026T1/CSCI3230/index.html'),'utf8');
+  assert.doesNotMatch(aiCatalog,/ESTR|拓展阅读/);
+  for(let i=1;i<=12;i++){
+   const id='unit-L'+String(i).padStart(2,'0');
+   assert.ok(aiCatalog.includes('/study/csci3230-neo/read.html#'+id));
+  }
+  const aiTutorial=readFileSync(join(out,'study/2026T1/CSCI3230/T03-支持向量机实践.html'),'utf8');
+  assert.ok(aiTutorial.includes('href="/study/csci3230-neo/read.html#L04-kernel"'));
   const retired=readFileSync(join(out,'study/2026T1/CSCI3130/L00-L06-期中全面复习.html'),'utf8');
   assert.match(retired,/noindex,follow/);
   assert.ok(decodeURI(retired).includes('url=/study/2026T1/CSCI3130/L01-L06-期中详细复习.html'));

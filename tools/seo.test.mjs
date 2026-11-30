@@ -72,10 +72,19 @@ test('built public pages have consistent host sitemaps, published Dots prose, an
   assert.equal(existsSync(join(out,'gena2122')),false,'historical editions must stay out of the image');
   assert.ok(!sitemap.includes('<loc>https://vincejiang.com/gena2122/'));
   const notes=JSON.parse(readFileSync(join(ROOT,'tools/study-content/manifest.json'),'utf8'));
+  const replaced=JSON.parse(readFileSync(join(ROOT,'tools/study-redirects.json'),'utf8'));
   for(const d of notes){
    const path='/study/2026T1/'+d.key.replace(/\.md$/,'.html');
    const url=new URL(path,'https://vincejiang.com').href;
    const html=readFileSync(join(out,path),'utf8');
+   if(Object.hasOwn(replaced,d.key)){
+    const replacement=new URL(replaced[d.key].split('#')[0],'https://vincejiang.com').href;
+    assert.ok(!sitemap.includes('<loc>'+esc(url)+'</loc>'),url);
+    assert.ok(html.includes('rel="canonical" href="'+esc(replacement)+'"'),replacement);
+    assert.match(html,/noindex,follow/);
+    assert.doesNotMatch(html,/<article>/);
+    continue;
+   }
    assert.ok(sitemap.includes('<loc>'+esc(url)+'</loc>'),url);
    assert.ok(html.includes('rel="canonical" href="'+esc(url)+'"'),url);
    assert.equal((html.match(/rel="canonical"/g)||[]).length,1);

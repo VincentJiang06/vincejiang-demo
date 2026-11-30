@@ -15,11 +15,23 @@ const handbookEntry = `<a class="handbook-entry" href="/study/csci3150-neo/">
   <b>进入课堂 <span aria-hidden="true">→</span></b></a>`;
 const aiHandbookEntry = `<a class="handbook-entry" href="/study/csci3230-neo/">
   <span><small>CSCI3230</small><strong>人工智能图解课堂</strong>
-  <span>从回归到医疗人工智能，连读十一讲实用案例、交互实验与三份作业的期末方法精讲。</span></span>
+  <span>按 L01–L12 学习模型、搜索和人机交互，再用四份作业对应的原创例题练习。</span></span>
   <b>进入课堂 <span aria-hidden="true">→</span></b></a>`;
 const MIDTERM_PATH=BASE+'midterm/';
 const STUDY_REDIRECTS=JSON.parse(readFileSync(path.join(ROOT,'tools/study-redirects.json'),'utf8'));
-const redirectUrl=target=>{const [key,fragment]=target.split('#');return url(key)+(fragment?'#'+encodeURIComponent(fragment):'');};
+const aiReader='/study/csci3230-neo/read.html';
+const aiReplacements=Object.fromEntries(Object.entries(STUDY_REDIRECTS).filter(([key,target])=>
+ key.startsWith('CSCI3230/') && target.startsWith(aiReader+'#')));
+const aiChapters=['学习与评价','线性回归','逻辑回归','支持向量机','聚类','神经网络','卷积神经网络','Transformer','无信息搜索','启发式搜索','医疗人工智能','人机交互'];
+const aiCourseContents='<section class="note-group"><h2>课程正文<small>'+aiChapters.length+'</small></h2><ul class="note-list">'+aiChapters.map((title,i)=>{
+ const id='L'+String(i+1).padStart(2,'0');
+ return '<li><a href="'+aiReader+'#unit-'+id+'">'+id+' · '+esc(title)+'</a></li>';
+}).join('')+'</ul></section>';
+const redirectUrl=target=>{
+ if(target.startsWith(aiReader+'#')) return target;
+ const [key,fragment]=target.split('#');
+ return url(key)+(fragment?'#'+encodeURIComponent(fragment):'');
+};
 const MIDTERMS=[
  {course:'CSCI3130',scope:'Lec 1–6',notes:[
   {file:'L01-L06-期中详细复习.md',label:'详细知识点',desc:'从定义讲到自动机构造、语言证明、文法转换与 CYK。'},
@@ -53,12 +65,24 @@ export function buildStudy(out,{check=false}={}){
  if(manifest.some(d=>localAssignment(d.key)))throw new Error('Local assignment in public Study catalog');
  const historyPath=path.join(ROOT,'posts-manifest.json');
  const history=existsSync(historyPath)?JSON.parse(readFileSync(historyPath,'utf8')).paths||{}:{};
- const docs=renderDocuments(manifest.map(d=>({...d,text:readFileSync(path.join(ROOT,'tools/study-content',d.key),'utf8')})));
+ const published=manifest.filter(d=>!Object.hasOwn(aiReplacements,d.key));
+ if(published.some(d=>/^CSCI3230\/(?:ESTR|L\d{2}-P\d)/.test(d.key)))throw new Error('CSCI3230 lecture requires mapping to the current reader');
+ const docs=renderDocuments(published.map(d=>({...d,text:readFileSync(path.join(ROOT,'tools/study-content',d.key),'utf8')})),aiReplacements);
+ const aiReaderHtml=readFileSync(path.join(ROOT,'tools/study-ai-neo/read.html'),'utf8');
  for(const key of midtermKeys)if(!docs.some(d=>d.key===key))throw new Error('Missing midterm document: '+key);
  for(const [old,target] of Object.entries(STUDY_REDIRECTS)){
+  if(Object.hasOwn(aiReplacements,old)){
+   const fragment=target.slice(aiReader.length+1);
+   if(!/^[-a-zA-Z0-9]+$/.test(fragment)||!aiReaderHtml.includes('id="'+fragment+'"'))throw new Error('Invalid AI reader destination: '+target);
+   continue;
+  }
   const [key,fragment]=target.split('#'),doc=docs.find(d=>d.key===key);
   if(docs.some(d=>d.key===old)||!doc||(fragment&&!doc.ids.has(fragment)))throw new Error('Invalid study redirect: '+old+' → '+target);
  }
+ const noteCount=course=>{
+  const count=docs.filter(d=>d.key.startsWith(course+'/')).length;
+  return course==='CSCI3230'?aiChapters.length+' 讲正文 · '+count+' 篇辅导':count+' 份笔记';
+ };
  const metrics={documents:docs.length,headings:docs.reduce((s,d)=>s+d.headings.length,0),anchors:docs.reduce((s,d)=>s+d.ids.size,0),formulas:docs.reduce((s,d)=>s+(d.html.match(/class="katex"/g)||[]).length,0)};
  if(check){console.error('study check ✓ '+JSON.stringify(metrics));return metrics;}
  const dest=path.join(out,'study/2026T1');mkdirSync(dest,{recursive:true});
@@ -70,13 +94,13 @@ export function buildStudy(out,{check=false}={}){
  mkdirSync(path.join(dest,'katex'),{recursive:true});cpSync(path.join(ROOT,'tools/node_modules/katex/dist/katex.min.css'),path.join(dest,'katex/katex.min.css'));
  cpSync(path.join(ROOT,'tools/node_modules/katex/dist/fonts'),path.join(dest,'katex/fonts'),{recursive:true});
  cpSync(path.join(ROOT,'tools/node_modules/katex/LICENSE'),path.join(dest,'katex/LICENSE'));
- write('index.html',shell('2026T1 课程笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY / 2026T1</p><h1>课程笔记</h1><p class="intro">从概念到推导，从例题到复习。</p>${handbookEntry}${aiHandbookEntry}${midtermOverview()}<h2>全部课程</h2><div class="courses">${COURSES.map((c,i)=>`<a class="course" href="${BASE}${c}/"><span class="number">0${i+1}</span><span><b>${c}</b><strong>${names[c]}</strong><small>${docs.filter(d=>d.key.startsWith(c+'/')).length} 份笔记</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="boundary">按课程收录伴读、辅导与实验解析。各篇保留原有资料版本；2026T1 是整理目录，部分笔记使用历史课件。</p></main>`));
+ write('index.html',shell('2026T1 课程笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY / 2026T1</p><h1>课程笔记</h1><p class="intro">从概念到推导，从例题到复习。</p>${handbookEntry}${aiHandbookEntry}${midtermOverview()}<h2>全部课程</h2><div class="courses">${COURSES.map((c,i)=>`<a class="course" href="${BASE}${c}/"><span class="number">0${i+1}</span><span><b>${c}</b><strong>${names[c]}</strong><small>${noteCount(c)}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="boundary">按课程收录伴读、辅导与实验解析。各篇保留原有资料版本；2026T1 是整理目录，部分笔记使用历史课件。</p></main>`));
  for(const c of COURSES){
   const ds=docs.filter(d=>d.key.startsWith(c+'/'));
   const sectionOrder=c==='CSCI3160'?['课程伴读','辅导','阅读与复习','期中复习']:['期中复习','阅读与复习','课程伴读','辅导','实验','拓展阅读'];
   const groups=sectionOrder.map(k=>({k,ds:ds.filter(d=>kind(d)===k)})).filter(g=>g.ds.length);
-  const contents=groups.map(g=>`<section class="note-group"><h2>${g.k}<small>${g.ds.length}</small></h2><ul class="note-list">${g.ds.map(d=>`<li>${link(d)}</li>`).join('')}</ul></section>`).join('');
-  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${ds.length} 份笔记</p><h1>${names[c]}</h1>${c === 'CSCI3150' ? handbookEntry : c === 'CSCI3230' ? aiHandbookEntry : c === 'CSCI3160' ? `<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
+  const contents=(c==='CSCI3230'?aiCourseContents:'')+groups.map(g=>`<section class="note-group"><h2>${g.k}<small>${g.ds.length}</small></h2><ul class="note-list">${g.ds.map(d=>`<li>${link(d)}</li>`).join('')}</ul></section>`).join('');
+  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${noteCount(c)}</p><h1>${names[c]}</h1>${c === 'CSCI3150' ? handbookEntry : c === 'CSCI3230' ? aiHandbookEntry : c === 'CSCI3160' ? `<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
   for(let i=0;i<ds.length;i++){
    const d=ds[i], hintMode=d.key.includes("分级提示"),updated=history['tools/study-content/'+d.key]?.slice(0,10);
    const nav=hintMode?`<p class="hint-boundary">提示模式 · 逐级展开<br><a href="${BASE}${c}/">返回课程目录（离开提示模式）</a></p>`:`<details class="course-nav"><summary>课程目录 · ${c}</summary><nav aria-label="课程目录">${groups.map(g=>`<h2>${g.k}</h2><ul>${g.ds.map(x=>`<li><a ${x===d?'aria-current="page" ':''}href="${esc(url(x.key))}">${esc(path.basename(x.key,'.md'))}</a></li>`).join('')}</ul>`).join('')}</nav></details>`;
