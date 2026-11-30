@@ -1274,56 +1274,56 @@
   },
   {
     "key": "CSCI3230/T02-P1-梯度下降.md",
-    "sourceSha256": "d178822abad2971e3e7071b920920eb02c64aeee693cd92289f24b32eec66ce8",
-    "publishedSha256": "d178822abad2971e3e7071b920920eb02c64aeee693cd92289f24b32eec66ce8",
-    "projection": false
+    "sourceSha256": "fbf1de5c793980cc9178f5f7baf3bbb6fe80a6f737570fe44d322d233e018053",
+    "publishedSha256": "f15c5812ce12f65c06585d3e6681b1d57e3272ac3cd89484ed31d705c968f59b",
+    "projection": true
   },
   {
     "key": "CSCI3230/T02-P2-代码入口.md",
-    "sourceSha256": "2fbdb07356f6d81ebe533e0da235e0133bfe437de63209aeff13bf5953e2bca9",
-    "publishedSha256": "2fbdb07356f6d81ebe533e0da235e0133bfe437de63209aeff13bf5953e2bca9",
-    "projection": false
+    "sourceSha256": "b82a61e0d46e7727bb59952ae9dec0309ad866f7d2f3a4de01b2c41f890fab78",
+    "publishedSha256": "68aae4964baa811e8c6e7832ad4a2b93c4de192ac6f52b5d583bc036ebe54169",
+    "projection": true
   },
   {
     "key": "CSCI3230/T02Code-梯度下降代码.md",
-    "sourceSha256": "0223d2d223fd9d398436ccf5c3f0b771523ac0231e9bc10b80a9a8bcfaccdacb",
-    "publishedSha256": "0223d2d223fd9d398436ccf5c3f0b771523ac0231e9bc10b80a9a8bcfaccdacb",
-    "projection": false
+    "sourceSha256": "623bfa816a60ae96baf3e772723c2e6c8a1858de7f50c83ddf642c77d243a607",
+    "publishedSha256": "f10248bfb388a7aa35b5d7afa20ff9c7930ca5c6c3d3d33158ed43222ee411ae",
+    "projection": true
   },
   {
     "key": "CSCI3230/T03-支持向量机实践.md",
-    "sourceSha256": "3b670bad926ccf38a978d9337a0c384cd5c45dbfdd538ff3291461a0fdef1f60",
-    "publishedSha256": "3b670bad926ccf38a978d9337a0c384cd5c45dbfdd538ff3291461a0fdef1f60",
-    "projection": false
+    "sourceSha256": "d70273ddc30e17d3da6d81b0bc216faf6d37702b61653aa6ea8ee206db539bf2",
+    "publishedSha256": "ecc11c97d278130df14e05604582c3bd87d0cb5ddd0ff05c5d0f6d94a94ee483",
+    "projection": true
   },
   {
     "key": "CSCI3230/T06-P1-卷积概念.md",
-    "sourceSha256": "85f61acf7db14fdc7e37b57836cd5391e907ad0203c98bc6573f94a41590d8b5",
-    "publishedSha256": "85f61acf7db14fdc7e37b57836cd5391e907ad0203c98bc6573f94a41590d8b5",
-    "projection": false
+    "sourceSha256": "eab17a477d8d7de0fb8a75e9b7dd4a9b4608558535f8c46bbc4fca052879db1a",
+    "publishedSha256": "adec557098a09bd023f6398c012138c5b033abd4e527b2582a53b10fcb756c71",
+    "projection": true
   },
   {
     "key": "CSCI3230/T06-P2-卷积计算练习.md",
-    "sourceSha256": "f52f5b3e71be13157a71db7b399f4a713b77a257d5891d038f4bfdb86168935f",
-    "publishedSha256": "8a767dba9b4ccfbe92df1083b021360150daf620c0561da71c180e90b0bc329a",
+    "sourceSha256": "3c9ad066dddb83de79474b7b676b9a17373c938d1a1e9eabf2dbdf16c6ebd2d2",
+    "publishedSha256": "c18c2b3920b5e257cbb9c4d33a2f2bb60b023fa98e543155610bc3223ee04d85",
     "projection": true
   },
   {
     "key": "CSCI3230/T06-P3-手写数字实践.md",
-    "sourceSha256": "5eb350f9750f98b26e781f81f072013aeb58bdf0dfac9f4b7b0c9170c0e1483f",
-    "publishedSha256": "5eb350f9750f98b26e781f81f072013aeb58bdf0dfac9f4b7b0c9170c0e1483f",
-    "projection": false
+    "sourceSha256": "7af62dc5e2ea9fcda5a4772711e5825072488f4a2eb140a08653b7ccb37e97e2",
+    "publishedSha256": "f0f8042022849aa3ec042197056da3eefa9d518a97fd14b3187c172ecae0f83d",
+    "projection": true
   },
   {
     "key": "CSCI3230/T07CNN-服饰分类实践.md",
-    "sourceSha256": "773caf59c1b31654c78e166c57e0114f47f3fb6facc1698ae007b91bcc4a1b11",
-    "publishedSha256": "ed3acb54e39aab770b92bd168886553ee7a1f99a8eed4a81485653cabfffe2ba",
+    "sourceSha256": "383d5957e3d94e83b79800e9a8cdb42bc0bb935100c4591fbe6a71261c406949",
+    "publishedSha256": "ca44b6fb790c908b986451d808dfd3258dfce25e809d1da268d1306dd935182f",
     "projection": true
   },
   {
     "key": "CSCI3230/T07Transformer-Transformer实现.md",
-    "sourceSha256": "577304a74b7c0f98c14da13e51b18d2ee933012fd9d141cf70d2726bb3f2feea",
-    "publishedSha256": "23218233bee80d1776dda1986ba147ab0cc62e33bd115cca75d1101cb613ad71",
+    "sourceSha256": "817fbe3475c439f94fbc5ef2a0a9b0499da6322a72a6629ee598b8237ef71229",
+    "publishedSha256": "5a9d24b05070a431f54a197c7f355361c99938595ec02df35f59955381f4c171",
     "projection": true
   },
   {

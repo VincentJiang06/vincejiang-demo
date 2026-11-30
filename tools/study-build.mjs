@@ -15,7 +15,7 @@ const handbookEntry = `<a class="handbook-entry" href="/study/csci3150-neo/">
   <b>进入课堂 <span aria-hidden="true">→</span></b></a>`;
 const aiHandbookEntry = `<a class="handbook-entry" href="/study/csci3230-neo/">
   <span><small>CSCI3230</small><strong>人工智能图解课堂</strong>
-  <span>按 L01–L12 学习模型、搜索和人机交互，再用四份作业对应的原创例题练习。</span></span>
+  <span>L01–L12 共 81 节。每节先看例题、再自己算，展开解答可以逐步核对。另有 12 组实验和四份作业精讲。</span></span>
   <b>进入课堂 <span aria-hidden="true">→</span></b></a>`;
 const MIDTERM_PATH=BASE+'midterm/';
 const STUDY_REDIRECTS=JSON.parse(readFileSync(path.join(ROOT,'tools/study-redirects.json'),'utf8'));

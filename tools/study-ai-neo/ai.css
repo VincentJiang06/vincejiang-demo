@@ -61,3 +61,11 @@ tr:last-child td {border-bottom:0}
   .trace li {display:block;position:relative;padding-inline-start:1.75em}
   .trace li::before {position:absolute;inset-inline-start:0}
 }
+
+.practice {margin:1.5rem 0;padding:1rem clamp(.8rem,2vw,1.25rem);background:var(--wash);border-inline-start:3px solid var(--ink)}
+.practice h4 {margin:0;font-size:1.05rem}
+.worked-answer {margin-top:1rem;border-top:1px solid var(--line)}
+.worked-answer summary {cursor:pointer;padding:.7rem 0;font-weight:650;width:fit-content}
+.worked-answer summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.worked-answer>div>:first-child {margin-top:0}
+.practice>p,.worked-answer p {overflow-wrap:anywhere}

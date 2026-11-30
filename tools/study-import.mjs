@@ -59,6 +59,7 @@ export function importNotes(desktop,dest,{courses=COURSES}={}){
   for(const rel of files){
    const source=readFileSync(path.join(root,rel),'utf8');let text=publicText(source.replaceAll(path.join(root)+'/','').replaceAll(path.dirname(root)+'/','../'));
    if(course==='CSCI3160'&&rel==='exercise/Ex02-分治与线性合并.md')text=text.replaceAll('${a,b\\}$','$\\{a,b\\}$').replaceAll('${c,d\\}$','$\\{c,d\\}$');
+   if(course==='CSCI3230'&&/^T\d/.test(rel))text=text.replace('CSCI3230 (ESTR3108) Fundamentals','CSCI3230 Fundamentals');
    if(course==='CSCI3230'&&rel==='L05-P4-层次聚类.md')text=text.replaceAll('\\rvertd','\\rvert d');
    // Memory paths are internal even when their visible labels are course concepts.
    text=text.replace(/\]\(([^)\n]*课程索引[^)\n]*)\)/g,'](local:course-index)');
