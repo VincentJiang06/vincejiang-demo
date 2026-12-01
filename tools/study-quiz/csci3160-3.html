@@ -48,6 +48,15 @@ main{min-width:0}
 .unit-head .code{margin:0 0 6px}
 .unit h2{font-family:var(--serif);font-size:clamp(27px,3vw,38px);letter-spacing:-.04em}
 .unit h3{font-size:20px;font-weight:670;margin:24px 0 8px}
+.cover-lab h4{margin-top:3px}
+.lab-houses,.lab-choices{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;padding:0}
+.lab-houses li{list-style:none;margin:0;padding:4px 9px;border:1px dashed var(--line);border-radius:4px;font-size:13px}
+.lab-houses li[data-covered="true"]{background:#ddebe0;color:#1a4836;border:1px solid #9cb4a1}
+.cover-lab .btn{cursor:pointer}
+.cover-lab .btn:disabled{opacity:.65;cursor:default}
+.lab-status{min-height:1.8em}
+@media print{.lab-interactive{display:none}}
+
 .unit p{margin:9px 0}
 .unit h4{font-size:17px;line-height:1.5;margin:20px 0 6px}
 .unit h3[id],.unit h4[id]{scroll-margin-top:16px}
@@ -134,7 +143,7 @@ details[open]>summary{margin-bottom:7px}
 <div class="hero">
 <div class="hero-copy"><p class="kicker">2026 年 12 月 2 日（周三） · 14:35–15:05 · 闭卷</p><h1><i class="sr-only">CSCI3160 </i>Quiz 3 <span>复习手册</span></h1>
 <p>从最大流到击中集。练习在纸上更新一张残量图，再用匹配、生成树、期望或剩余元素数，把每个近似保证证明出来。</p>
-<div class="actions"><a class="btn primary" href="#flow">从最大流开始学 <span aria-hidden="true">↓</span></a><a class="btn" href="#mock">做 30 分钟自测 <span aria-hidden="true">↓</span></a><a class="btn" href="https://vincejiang.com/study/2026T1/CSCI3160/quiz3/index.html" download="CSCI3160-Quiz3.html">下载单页</a></div></div>
+<div class="actions"><a class="btn primary" href="#flow">从最大流开始学 <span aria-hidden="true">↓</span></a><a class="btn" href="#cover">学 L18 集合覆盖与击中集</a><a class="btn" href="#mock">做 30 分钟自测 <span aria-hidden="true">↓</span></a><a class="btn" href="https://vincejiang.com/study/2026T1/CSCI3160/quiz3/index.html" download="CSCI3160-Quiz3.html">下载单页</a></div></div>
 <div class="hero-figure">
 <figure class="flowfig" aria-label="T10B 四点网络增广演示">
   <div class="ff-head"><strong>逐步看增广</strong><span class="ff-ref">T10B · p.3–14</span></div>
@@ -238,7 +247,7 @@ details[open]>summary{margin-bottom:7px}
 <aside class="rail"><nav aria-label="手册目录"><p class="code">本页目录</p><a href="#overview"><span>速查</span>范围与证明</a><a href="#flow"><span>L15</span>最大流</a><a href="#approx"><span>L16</span>顶点覆盖</a><a href="#sat"><span>L16</span>MAX-3SAT</a><a href="#tsp"><span>L17</span>度量 TSP</a><a href="#cover"><span>L18</span>集合覆盖</a><a href="#hitting"><span>L18</span>击中集</a><a href="#transfer"><span>变式</span>矩阵建模</a><a href="#mock"><span>自测</span>闭卷模拟</a><a href="#sources"><span>延伸</span>原题与来源</a></nav></aside>
 <main>
 <section class="unit" id="overview"><div class="unit-head"><p class="code">Graph 5 → Approximation Algorithms 3</p><h2>范围与证明速查</h2></div>
-<p>公告覆盖官网第 15–18 讲，对应本地第 16–19 讲。按主题找文件即可，起点是最大流，终点是击中集。Johnson 与 k-center 均在这四讲之外。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/26-fall%20/index.html#announcements">教师公告 · 11 月 26 日</a></p>
+<p>本手册按<strong>官网 L15–L18</strong> 编排。Quiz 3 从最大流讲到 <a href="#cover">L18 集合覆盖与击中集</a>。官网 L19 的 k-center 在本次范围之外。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/26-fall%20/index.html#announcements">教师公告 · 11 月 26 日</a></p>
 <div class="table-wrap"><table class="quick"><thead><tr><th scope="col">题目</th><th scope="col">纸上先写什么</th><th scope="col">要解释的关键一步</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#flow">最大流</a><small>Max Flow</small></th><td>一条增广路及其瓶颈 Δ</td><td>残量图取可达集，原图算割容量。可行流值与割容量相等即可证明最优。</td></tr>
 <tr><th scope="row"><a href="#approx">顶点覆盖</a><small>Vertex Cover</small></th><td>把主动挑的边记为 M</td><td>端点互异，最优解至少取 |M| 个点；算法取 2|M| 个。</td></tr>
@@ -250,7 +259,7 @@ details[open]>summary{margin-bottom:7px}
 <p><strong>读近似比先圈出比较方向。</strong>令 ALG 为算法交出的可行解的目标值。最小化问题要对<strong>每个合法输入</strong>证 OPT ≤ ALG ≤ ρ·OPT。随机 MAX-3SAT 则固定输入、对抛币取期望，证 E[ALG] ≥ ρ·OPT。比如某次覆盖选 3 个，最优用 2 个，3/2 是这次的实测比值；声称算法有 3/2 保证，还得对所有输入证明。</p>
 <p class="manual"><strong>闭卷热身</strong>　遮住最后一栏，用一句话解释每个界。哪一行说不清，就点那一行的题目读算例。</p></section>
 
-<section class="unit" id="flow"><div class="unit-head"><p class="code">Graph 5 · 官网 L15 / 本地 L16</p><h2>最大流与最小割</h2></div>
+<section class="unit" id="flow"><div class="unit-head"><p class="code">Graph 5 · 官网 L15</p><h2>最大流与最小割</h2></div>
 <h3>先给图上的每个数一个含义</h3>
 <p>从仓库 s 向终点 t 送货。每条箭头是一段单行运输线，标记 2/5 表示这段路最多允许送 5，当前方案安排了 2。我们要让<strong>整张网从 s 实际送到 t 的数量</strong>尽可能大。把每条箭头的流量相加会重复计数。例如同一单位依次走 s→a、a→b、b→t，它只交付了一单位。</p>
 <p>本讲使用有限有向图与非负整数容量，原图没有的方向容量记为 0。检查一份方案要做两次核对。先逐边检查 0 ≤ f(u,v) ≤ c(u,v)，再逐个检查中间点的流入总量等于流出总量。一张图即使每条边都没有超容量，也可能在某个点凭空多出货物。例如 a 收到 2，却分别向 b 和 t 各发 2，就差了 2。本讲的 s 没有入边，t 没有出边。中间点的账都平了以后，从 s 发出的总量就是 t 收到的总量，记为 |f|。</p>
@@ -302,7 +311,7 @@ details[open]>summary{margin-bottom:7px}
 <p>用邻接表记录原边及其反向，扫描时累加正向空位和可撤旧流。构造或遍历残量图、沿父指针找回路径并更新流量，一轮共 O(|V|+|E|)。讲义假设无孤立点，这可写成 O(|E|)。流量从 0 开始，容量为整数，每轮至少增加 1。若最大流值为 M，成功增广至多 M 次，最后还有一次搜索确认 t 不可达，总计 O(|E|(M+1))。这依赖容量的<strong>数值</strong>：写下一个很大的二进制容量可能只用很少位。若每次用 BFS 选边数最少的增广路，讲义另给 O(|V||E|²) 界，无需掌握该界的证明。</p>
 <p class="source">官网 L15 · Graph 5 ／ 本地 L16。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0o2_maxflow.pdf#page=10">主讲 p.2–9 定义、p.10–15 增广、p.16–23 割与时间界</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/tut/tut10b.pdf#page=3">T10B p.3–14 三轮算例</a> · <a href="https://vincejiang.com/study/2026T1/CSCI3160/L15-%E6%9C%80%E5%A4%A7%E6%B5%81.html">本讲逐页伴读</a></p>
 </section>
-<section class="unit" id="approx"><div class="unit-head"><p class="code">Approximation 1 · 官网 L16 / 本地 L17</p><h2>顶点覆盖与 MAX-3SAT</h2></div>
+<section class="unit" id="approx"><div class="unit-head"><p class="code">Approximation 1 · 官网 L16</p><h2>顶点覆盖与 MAX-3SAT</h2></div>
 <p>顶点覆盖要求用尽量少的顶点看住所有边。MAX-3SAT 要求用一次赋值满足尽量多的子句。两题的精确优化都是 NP-hard。即使算不出最优解，我们仍能在多项式时间里交出一个合法答案，并证明它离最优值有多远。下面的 OPT 始终指<strong>当前这道题</strong>可能达到的最优值。</p>
 <details><summary>P、NP 和 NP-hard 在这里分别指什么？</summary>
 <p>先考虑只回答“是 / 否”的判定题。P 中的问题可由确定性算法在多项式时间内判定；NP 中的问题在答案为“是”时，有一份长度为多项式的证书可以在多项式时间内验证。例如给定图和 k，拿到一个至多 k 个顶点的集合，可以扫描所有边验证它是否覆盖全图。怎样从零找出这样的集合，是另一件事。</p>
@@ -341,7 +350,7 @@ details[open]>summary{margin-bottom:7px}
 <p>自编对照：x ∨ ¬y ∨ z ∨ w 涉及四个不同变量，只有一个失败赋值，所以成功概率是 15/16。若一个非空子句恰有 k 个文字，来自 k 个互不相同的变量，则失败概率为 2<sup>−k</sup>，成功概率至少为 1/2。若文字有重复，先化简：x ∨ x ∨ y ∨ y 只有两个不同变量，成功概率为 3/4；x ∨ ¬x ∨ y ∨ z 恒真。线性期望仍然适用，变化的是每条子句的满足概率。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/sp-ex/sp-ex12.pdf#page=1">Special 12 第 2 题</a> · <a href="https://xiao-liang.github.io/Resources/Courses/CSCI3160-25Fall/exams/quiz-3-solution.pdf#page=5">2025T1 Quiz 3 第 4 题解答</a></p></details>
 <p class="source">官网 L16 · 本地 L17。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0q_vc-cnf.pdf#page=7">顶点覆盖定义与证明（p.5–11）</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0q_vc-cnf.pdf#page=13">MAX-3SAT 与期望保证（p.13–18）</a> · <a href="https://vincejiang.com/study/2026T1/CSCI3160/L16-%E9%A1%B6%E7%82%B9%E8%A6%86%E7%9B%96%E4%B8%8EMAX3SAT.html">本讲逐页伴读</a></p>
 </section>
-<section class="unit" id="tsp"><div class="unit-head"><p class="code">Approximation 2 · 官网 L17 / 本地 L18</p><h2>度量旅行商问题</h2></div>
+<section class="unit" id="tsp"><div class="unit-head"><p class="code">Approximation 2 · 官网 L17</p><h2>度量旅行商问题</h2></div>
 <h3>为什么一开始求的是树，题目要交的却是环？</h3>
 <p>给定城市间的距离，要从一个城市出发，每个其余城市恰好访问一次，最后回到起点，求这样的环中最短的一个。这叫 Hamiltonian cycle 的最短化问题。讲义处理的是<strong>度量 TSP</strong>：图无向、完全，距离非负，并且任意三点满足 w(x,z)≤w(x,y)+w(y,z)。完全意味着任何两座城市之间都有可选的直达边；三角不等式进一步保证，直达不会比途经另一座城市更长。这两个条件稍后各用一次。</p>
 <p>先假想知道最优环，长度为 OPT。从环上随便拆掉一条边，余下的是一条仍然经过所有城市的路径。这条路径连通而且无环，已经是一棵<strong>生成树</strong>。拆掉非负长度不会使总长变大，所有生成树里最轻的那棵 T（minimum spanning tree，MST）又至多和这条路径一样重。于是<strong>w(T)≤OPT</strong>。计算机不用知道那个最优环也能求出 T，这就得到一个能实际计算的下界。n 个顶点的生成树含 n−1 条边，但城市有 n 个，因此树权和环长分别要用各自实际走过的边来算。</p>
@@ -373,8 +382,91 @@ details[open]>summary{margin-bottom:7px}
 <details><summary>往年题：若所有三角不等式都成立，无向边还能有负长度吗？</summary><p>对边 uv，取第三个不同顶点 w。分别写 w(u,w)≤w(u,v)+w(v,w) 和 w(v,w)≤w(v,u)+w(u,w)。把两式相加，消去等量项，再用 w(u,v)=w(v,u)，得到 0≤2w(u,v)。所以在至少三个顶点的这个无向完全图设定下，每条边都非负。<a href="https://xiao-liang.github.io/Resources/Courses/CSCI3160-25Fall/exams/quiz-3-solution.pdf#page=3">2025T1 Quiz 3 第 2 题解答</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0r_travel.pdf#page=3">讲义 p.2–4</a></p></details>
 <p class="source">官网 L17 · 本地 L18。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0r_travel.pdf#page=2">度量条件与最优环（p.2–4）</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0r_travel.pdf#page=5">算法与原图（p.5–8）</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0r_travel.pdf#page=10">二倍证明（p.9–12）</a> · <a href="https://vincejiang.com/study/2026T1/CSCI3160/L17-%E6%97%85%E8%A1%8C%E5%95%86%E9%97%AE%E9%A2%98%E7%9A%84%E6%A0%91%E9%81%8D%E5%8E%86%E8%BF%91%E4%BC%BC.html">本讲逐页伴读</a></p>
 </section>
-<section class="unit" id="cover"><div class="unit-head"><p class="code">Approximation 3 · 官网 L18 / 本地 L19</p><h2>集合覆盖与击中集</h2></div>
-<h3>选一组究竟赚了多少？要看还有哪些元素没盖住</h3>
+<section class="unit" id="cover"><div class="unit-head"><p class="code">Approximation 3 · 官网 L18</p><h2>集合覆盖与击中集</h2></div>
+<h3 id="cover-first">从六栋宿舍开始，弄清一轮在选什么</h3>
+<p><strong>先在纸上画六个空圈。</strong> 假设校园要开接驳车，六栋宿舍至少各有一条线停靠。甲线停 1、2、3 栋，乙线停 4、5、6 栋，丙线停 2、3、4 栋。每开一条线花同样的钱。一条线停靠三栋楼，代价仍然只算 <strong>1 条线</strong>。试想只开丙线，圈出它能照顾到的楼。圈内有三栋，纸上却还有三个空圈。于是 {丙} 是一个选择，却还不能交作答案。这是一个自编的集合覆盖例子。</p>
+<p>把这个例子翻译成讲义的符号。<strong>U</strong> 是六栋宿舍的编号，<strong>C</strong> 是已经开的线路，<strong>F</strong> 是纸上还空着的圈。刚开丙线时，C={丙}，F={1,5,6}。甲线的停靠表一直是 {1,2,3}，此刻其中只有 1 在 F 里，所以甲的收益变成 1。乙能新增 5、6，收益为 2。可以在每轮问自己一句：“如果现在花一次钱，哪条线路能划掉最多的空圈？”</p>
+
+<div id="cover-lab" class="example cover-lab">
+<h4>试开一条接驳线</h4>
+<p>三条线起初都能覆盖三栋楼。可以先走一遍丙线开头的方案，再重来一次，从甲线出发。每次点选前，先预测剩下哪几栋。</p>
+<div class="lab-interactive" hidden>
+<ul class="lab-houses" aria-label="六栋楼的覆盖状态"></ul>
+<div class="lab-choices" role="group" aria-label="选择一条线路"></div>
+<p class="lab-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<button type="button" class="btn lab-reset">重新选线</button>
+</div></div>
+<script>
+(() => {
+  const lab = document.getElementById('cover-lab');
+  const universe = [1, 2, 3, 4, 5, 6];
+  const routes = [
+    { name: '甲', stops: [1, 2, 3] },
+    { name: '乙', stops: [4, 5, 6] },
+    { name: '丙', stops: [2, 3, 4] }
+  ];
+  const chosen = [];
+  const houses = lab.querySelector('.lab-houses');
+  const choices = lab.querySelector('.lab-choices');
+  const status = lab.querySelector('.lab-status');
+  const reset = lab.querySelector('.lab-reset');
+  for (const number of universe) houses.append(document.createElement('li'));
+  const buttons = routes.map((route, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn';
+    button.addEventListener('click', () => choose(index));
+    choices.append(button);
+    return button;
+  });
+  function remaining() {
+    const covered = new Set(chosen.flatMap(i => routes[i].stops));
+    return universe.filter(number => !covered.has(number));
+  }
+  function newlyCovered(route, remainingStops) {
+    return route.stops.filter(stop => remainingStops.includes(stop));
+  }
+  function choose(index) {
+    const before = remaining();
+    const gains = routes.map(route => newlyCovered(route, before));
+    const best = Math.max(...gains.map(stops => stops.length));
+    if (chosen.includes(index) || best === 0) return;
+    if (gains[index].length < best) {
+      const bestNames = routes.filter((route, i) => gains[i].length === best).map(route => route.name).join('、');
+      status.textContent = routes[index].name + '线这轮只能新增 ' + gains[index].length + ' 栋。' + bestNames + '线可以新增 ' + best + ' 栋。按贪心规则再选一次，当前选择不变。';
+      return;
+    }
+    chosen.push(index);
+    render('这次新增 ' + gains[index].join('、') + ' 号楼。');
+  }
+  function render(message) {
+    const left = remaining();
+    universe.forEach((number, i) => {
+      const house = houses.children[i];
+      const covered = !left.includes(number);
+      house.dataset.covered = String(covered);
+      house.textContent = number + ' 号楼 · ' + (covered ? '已覆盖' : '待覆盖');
+    });
+    buttons.forEach((button, i) => {
+      const route = routes[i];
+      const taken = chosen.includes(i);
+      const gain = newlyCovered(route, left).length;
+      button.textContent = route.name + '线 · ' + (taken ? '已选' : '可新增 ' + gain + ' 栋');
+      button.disabled = taken || !left.length;
+    });
+    const names = chosen.map(i => routes[i].name).join(' → ');
+    status.textContent = (names ? '已选 ' + names + '。' : '') + message + (left.length ? '还差 ' + left.join('、') + ' 号楼。' : '六栋全部覆盖，共开 ' + chosen.length + ' 条线，最优是 2 条。');
+    reset.disabled = !chosen.length;
+  }
+  reset.addEventListener('click', () => { chosen.length = 0; render(''); buttons[0].focus(); });
+  render('');
+  lab.querySelector('.lab-interactive').hidden = false;
+})();
+</script>
+
+<p>第一次选甲、乙、丙，收益都是 3。先选甲，第二轮乙覆盖剩下的 4、5、6，两条线就齐了。如果先选丙，第二轮必须选乙，第三轮还得补甲照顾 1 号楼。两条路线都遵守贪心规则，却分别花了 2 和 3。还能证明 <strong>OPT=2</strong>：1 号楼只在甲线，6 号楼只在乙线，两条都得开，开这两条也确实够用。先选丙的那次实际比值是 3/2。这里分母算的是原题最少需要多少条线路。</p>
+
+<h3>回到课件的十二个元素，逐轮划掉新覆盖的数</h3>
 <p>有十二个元素待覆盖，花一次选择可以拿走一整组。只要每个元素至少落在一个已选组里，就完成了覆盖。目标是<strong>选组次数最少</strong>。某个元素被四组同时盖住也只完成一项要求。用 U 记全部元素，用 F 记还欠着的元素，用 C 记已选的组。初始 F=U，C 为空。每轮，候选 S 真正能带来的收益是 |S∩F|，也就是选它能让这一轮的 F 缩短多少。</p>
 <p>讲义 p.3 的候选是 S₁={1,2,3}，S₂={4,5,6}，S₃={2,3,4,5}，S₄={7,8,9,10}，S₅={10,11,12}，S₆={8,9,10}。贪心算法每轮选收益最大的一组，并列任选。请先自己决定：若第一轮选了 S₃，第二轮 S₁ 还值几个元素？</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">轮次</th><th scope="col">六组的当前收益（按 S₁ 至 S₆）</th><th scope="col">选择及本轮新增</th><th scope="col">选完后还欠的 F</th></tr></thead><tbody>
@@ -389,8 +481,56 @@ details[open]>summary{margin-bottom:7px}
 <details><summary>集合覆盖和顶点覆盖都叫“覆盖”，顶点覆盖的二倍证明能搬过来吗？</summary><p>把顶点覆盖改写为集合覆盖试试。把原图中的每条边当作一个待覆盖元素，为每个顶点建一个候选组，包含和它相接的全部边。选这个组就等于选这个顶点。顶点覆盖里，一条未盖边恰好给出两个候选端点，所以可以两头都选，并向最优解收取至少一个点。在一般集合覆盖里，一个未盖元素可能出现在任意多个候选组里。如果把含它的组全选，代价可以远超二倍。因此本讲换了一种选择办法和证明，按每轮能够保证的新增覆盖量计数。</p></details>
 <h3 id="cover-proof">从“至少能盖平均数”到 1+ln|U|，中间发生了什么？</h3>
 <p><strong>先借用一份最优解做比较。</strong>设 k=OPT。算法手上没有这份最优解；证明可以想象它。上例第一轮结束后还剩 8 个元素。刚才求出的四个最优组 S₁、S₂、S₄、S₅ 在当前 F 上的收益依次是 1、1、4、3。总和 9 比 8 大，因为 10 在后两组里算了两次。即使有重叠，这四个数相加也<strong>至少</strong>是 8，因为每个剩余元素起码被最优解覆盖一次。若四个组的收益都小于 8/4=2，加起来就小于 8，矛盾。因此至少一组能盖 2，贪心选当前最好的那组，就更不会少于 2。这轮实际上盖了 4。</p>
+<p><strong>把不等式套回一轮，检查不等号的方向。</strong> 讲义十二元素例的 k=4。若轮初还差 z 个元素，最优四组当中至少有一组的新增数达到 z/4。新增数是整数，例如还差 2 个时，下界 2/4=0.5 意味着至少能盖 1 个。下表在每轮结束后用实际剩余数重新起算。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">轮初还差 z 个</th>
+<th scope="col">本轮至少能新增 z/4（向上取整）</th>
+<th scope="col">讲义这次实际新增</th>
+<th scope="col">轮末实际还差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>试看第二行。若最优四组在余下的 8 个元素上各自都只能盖 1 个，四组哪怕毫无重叠也只能盖 4 个，便与“这四组原本就能全部盖完”矛盾。所以总有一个候选收益至少为 2。贪心检查所有候选，至少也能取得 2，于是轮末至多剩 6。实际只剩 4，满足上界。下界描述的是最倒霉时仍能取得的进展。</p>
+
 <p><strong>把数字换成任意一轮的剩余数。</strong>记 z<sub>i</sub> 为选完第 i 组之后的剩余数，z<sub>0</sub>=|U|。下一轮开始前若剩 z<sub>i−1</sub> 个，最优 k 组仍能把这些元素盖全，所以至少一组能盖 z<sub>i−1</sub>/k 个。即使最优解里的某些组已经选过，它们此时的收益变成 0，也不影响这个平均数论证。只要还有剩余，一定有一个尚未选的组达到这个正下界。从剩余数里扣掉这么多，就有</p>
 <p class="formula">z<sub>i</sub> ≤ z<sub>i−1</sub> − z<sub>i−1</sub>/k = z<sub>i−1</sub>(1−1/k)。</p>
+<p><strong>先不碰自然对数，想想一直对半分。</strong> 假设 k=2，开始还有 16 个元素，每轮至少盖掉当前剩余的一半。于是选完 1、2、3、4 轮，剩余数的上界依次是 8、4、2、1。如果这时还有一个元素，下一轮能把它盖完。这里问的是“2 要连乘几次才能回到 16”，所以会出现对数。上面的数列是进度上界，一次具体的运行可能提前完成。</p>
+<p>回到一般的 k。每轮最多留下原来剩余数的 (1−1/k) 倍。用指数函数是为了把“求轮数”变成容易移项的式子。讲义用的 1+x≤eˣ，对负数 x=−1/k 一样成立。举 k=4，留下的比例至多是 0.75，而 e 的 −1/4 次方约为 0.779。把较紧的 0.75 换成较大的 0.779，方向仍是“剩余数至多是多少”。连乘 i 次后，后一种写法变成 e 的 −i/k 次方；取自然对数就能把指数里的 i 提出来。</p>
+
 <p><strong>为什么最后是对数？</strong>每轮消掉的是“当下剩余”的至少 1/k。第一轮后至多剩 |U|(1−1/k)，第二轮至多剩 |U|(1−1/k)²，i 轮后至多剩 |U|(1−1/k)<sup>i</sup>。使用 1+x≤e<sup>x</sup>，代 x=−1/k，就把这个幂上界放宽为 |U|e<sup>−i/k</sup>。每过 k 轮，这个上界至少缩到先前的 1/e；问题变成“缩几次，就能从 |U| 降到只剩一个”。这正是取对数要回答的事。</p>
 <p><strong>最后一轮该代 t 还是 t−1？</strong>假设贪心一共选了 t 组。第 t 次选择能发生，是因为选它之前至少有一个元素，所以 1≤z<sub>t−1</sub>。选它之后已经清零，z<sub>t</sub>=0，无法用它给正数作下界。对非空可行实例 k≥1，把之前的指数界接在两边，一行一行移项：</p>
 <ol>
@@ -399,6 +539,8 @@ details[open]>summary{margin-bottom:7px}
 <li>乘 k 并移项，得 t−1 ≤ k ln|U|，即 t ≤ 1+k ln|U|。</li>
 <li>除以最优组数 k，得 t/k ≤ 1/k + ln|U| ≤ 1+ln|U|。这才是近似比。</li>
 </ol>
+<p><strong>读懂结论里的三个数。</strong> 在十二元素例，贪心实际选 5 组，最优选 4 组，因此实测比值是 <strong>1.25</strong>。课件的数量上界给出 t≤1+4 ln 12≈10.94，因为 t 是整数，仅凭这个界就能断言至多选 10 组。常写的近似比上界是 1+ln 12≈3.48，它给的是相对最优值的倍数。一个数按“组”计，一个数按“倍”计，写在答案前先看清题目问的是哪个量。</p>
+
 <p>空全集直接返回空解。若 k=1，必有一组能盖全 U，贪心第一轮就会完成。在非空的大实例里，算法本身每轮只算新增覆盖量；k 和 ln|U| 都是用来解释最坏情形的。</p>
 <h3 id="hitting">击中集：把“必须照顾谁”和“可以选谁”写到纸的两边</h3>
 <p>Set Cover 的选项是一组一组的集合，要求是每个元素都要被盖住。Hitting Set（击中集）的选项却是单个元素，要求是每一组都要碰到至少一个被选元素。写下同一张成员表，两种读法会得到不同答案。下面 1 表示列元素属于这一行的集合，0 表示不属于。</p>
@@ -411,7 +553,66 @@ details[open]>summary{margin-bottom:7px}
 <h4>怎样用已经学会的 Set Cover 算法解这道 Hitting Set？</h4>
 <p>重新给算法准备一个输入。它习惯为“需要盖住的对象”编号，这里需要盖住的恰好是三个要求，所以<strong>新全集</strong>为 {1,2,3}。你每次能够购买的是某个元素 e，于是把 e 包装成一个候选组 Aₑ，组里装“选了 e 会满足的要求编号”。逐列读表，得到 A<sub>a</sub>={1}、A<sub>b</sub>={2}、A<sub>c</sub>={3}、A<sub>d</sub>={1,2,3}。贪心第一轮会买最后一组，把它解码回元素 d，就得到刚才的一元素答案。</p>
 <p>为什么这样转完能沿用近似比？对任意所选元素集 H，原要求 Rⱼ 被击中，当且仅当存在某个 e∈H 且 e∈Rⱼ；按构造，这又恰好等价于 j∈Aₑ。于是原题每一项要求与新题每一项覆盖一一对应。每选一个元素恰好选一个相应的组，两边的可行解及花费都能来回对应，因此<strong>这道击中题与新构造的覆盖题</strong>有相同的 OPT。若原题有 m 项要求，新全集的大小是 m，保证就是 1+ln m。本例 m=3，虽有四种可选元素，对数里仍代 3。若没有任何要求，空解即最优；若有一条要求本身为空，就无法击中它。</p>
+<h4 id="cover-cards">十二张要求卡怎样变回讲义开头的六个组？</h4>
+<p><strong>回到课件 p.15，亲手把一列读成一个集合。</strong> 这次有六种可选元素，给它们取名字 A、B、C、D、E、F，对应原图右侧的 1 到 6。左侧有十二张要求卡，每张卡上列出能满足它的元素。把卡号与卡上可以选的字母抄在两行，先遮住下一段，找出字母 C 出现在几张卡上。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">卡号</th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+<th scope="col">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>允许选</td>
+<td>A</td>
+<td>A,C</td>
+<td>A,C</td>
+<td>B,C</td>
+<td>B,C</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">卡号</th>
+<th scope="col">7</th>
+<th scope="col">8</th>
+<th scope="col">9</th>
+<th scope="col">10</th>
+<th scope="col">11</th>
+<th scope="col">12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>允许选</td>
+<td>D</td>
+<td>D,F</td>
+<td>D,F</td>
+<td>D,E,F</td>
+<td>E</td>
+<td>E</td>
+</tr>
+</tbody>
+</table></div>
+<p>C 出现在第 2、3、4、5 张卡。选一个 C 就可以一次划掉这四张卡。因此在转换后的 Set Cover 里，花一次钱购买的“C 组”就写成 {2,3,4,5}。同理，A 组为 {1,2,3}，B 组为 {4,5,6}，D 组为 {7,8,9,10}，E 组为 {10,11,12}，F 组为 {8,9,10}。这正好是前半讲算过的六个组！于是原先选组的次序 S₃、S₄、S₅、S₁、S₂，可以直接译回选字母 C、D、E、A、B。</p>
+<p>为什么可以照搬前面的最优值？看卡 1、6、7、11，它们分别强制选 A、B、D、E。这四个字母可以逐卡检查，十二张卡都有至少一个入选字母，故击中集的最优值也是 4。要用通用保证，数的是“必须全部划掉的卡”，此例一共有 <strong>12 项要求</strong>，所以写 1+ln 12。六个字母决定有多少候选组。即使卡 2 和卡 3 的内容相同，它们在这份输入中仍各有一个编号；选一次 C 就会同时满足两张卡。</p>
+
 <p><strong>反向也能做。</strong>若原题是选行覆盖 a、b、c、d，现在给 Hitting Set 的可选元素编号 1、2、3（各代表可以购买的一行），为 a、b、c、d 各列一个要求，分别是 {1}、{2}、{3}、{1,2,3}。为了击中前三个单元素要求必须选齐 1、2、3，还原就是原题的三行。一般地，每个原元素 u 建一个要求 Bᵤ={j ∣ u∈Sⱼ}，选的编号击中每个 Bᵤ 当且仅当这些组盖全原全集。两种构造都只需扫描成员表。这也说明了已知 Set Cover 的精确优化为 NP-hard 时，Hitting Set 的精确优化同样困难。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/ex/ex13.pdf#page=1">Regular 13 第 1–3 题</a></p>
+<h4 id="cover-check">合上讲义，试着答三问</h4>
+<details><summary>还剩 7 项，有一份大小为 3 的最优覆盖。这轮贪心最少新增几项？</summary><p>至少 3 项。最优三组的新增数合计至少为 7。若每组最多新增 2 项，总和至多 6，连这 7 项都盖不全。至少一组达到 3，贪心选的组也至少达到 3，所以轮末至多剩 4 项。</p></details>
+<details><summary>同学写“最后剩 0 项，代入 0≤|U|e<sup>−t/k</sup> 就能求出轮数”。哪一步需要改？</summary><p>只看这个式子，右边对任意有限的 t 都为正，t 再大也满足，得不到上限。往前退一轮。第 t 轮确实发生，说明第 t−1 轮后至少剩 1 项，才能写 1≤|U|e<sup>−(t−1)/k</sup> 并取对数。</p></details>
+<details><summary>8 种设备，20 条要求，每条列出可用的设备。要买尽量少的设备满足全部要求，对数里填 8 还是 20？</summary><p>填 20。给要求编号 1 至 20，每台设备列成一个候选组，组里放它能满足的要求编号。算法返回哪些组，就购买哪些设备。每次购买的代价是 1，新全集里要盖住的对象有 20 个，故近似比上界为 1+ln 20。</p></details>
+<p><a href="#q-cover">接着做模拟卷第 5 题 · 击中集建模与给分点</a></p>
+
 <details><summary>T12 应用：设施选址与最大集合大小</summary>
 <p>给定候选设施 R、顾客 B 和服务半径 ε。若每位顾客都有可选设施，令 U = B，每个设施 r 对应可服务顾客集合 Sᵣ = {b ∈ B ∣ dist(r,b) ≤ ε}。选一组就开一个设施，保证开设数量 ≤ (1 + ln |B|)OPT。换作击中集，每位顾客提出一个要求，即所有能服务他的设施；选出的设施必须击中每个要求。</p>
 <p>T12 还给出较容易证明的界。若每个候选集合最多有 h 个元素，最优解的 k 个集合至多覆盖 hk 个元素；每轮至少新增一个，所以 t ≤ |U| ≤ hk。转到 Hitting Set 后，h 是一个元素最多能击中多少项要求。讲义另提更紧的 1 + ln h 界，并注明其证明不作课程要求。</p></details>
@@ -421,7 +622,7 @@ details[open]>summary{margin-bottom:7px}
 <details><summary>遇到“五环删边”时，对数里该写什么？</summary>
 <p>教师题要求从简单无向图中删尽量少的边，使所有恰含五条边的简单环都被破坏。选项是<strong>边</strong>，每个五环提出一个“至少删我一条边”的要求。把每个五环编一个号，给每条边建一个集合，收入所有经过它的五环编号。一次选边便覆盖这些要求。</p>
 <p>设有 n 个顶点和 m₅ 个不同五环。枚举五个互异顶点并检查首尾相接的五条边，就能在多项式时间内列出、去重。于是 m₅ ≤ n⁵。若 m₅=0，直接返回空集。否则由集合覆盖得到删边数 ≤ (1+ln m₅)·OPT ≤ (1+5 ln n)·OPT，从而得到题目要的 O(log n) 因子。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/sp-ex/sp-ex14.pdf#page=1">Special 14 第 2 题</a></p></details>
-<p class="source">官网 L18 · 本地 L19。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0s_sc.pdf#page=6">集合覆盖算法与证明 pp. 6–12</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0s_sc.pdf#page=14">击中集与转化 pp. 14–20</a> · <a href="https://vincejiang.com/study/2026T1/CSCI3160/L18-%E9%9B%86%E5%90%88%E8%A6%86%E7%9B%96%E3%80%81%E5%87%BB%E4%B8%AD%E9%9B%86%E4%B8%8E%E5%AF%B9%E6%95%B0%E8%BF%91%E4%BC%BC.html">本讲逐页伴读</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/tut/tut12.pdf#page=5">T12 pp. 5–11、16–20</a>。</p>
+<p class="source">官网 L18 · Approximation Algorithms 3。<a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0s_sc.pdf#page=6">集合覆盖算法与证明 pp. 6–12</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/lec/0s_sc.pdf#page=14">击中集与转化 pp. 14–20</a> · <a href="https://vincejiang.com/study/2026T1/CSCI3160/L18-%E9%9B%86%E5%90%88%E8%A6%86%E7%9B%96%E3%80%81%E5%87%BB%E4%B8%AD%E9%9B%86%E4%B8%8E%E5%AF%B9%E6%95%B0%E8%BF%91%E4%BC%BC.html">本讲逐页伴读</a> · <a href="https://www.cse.cuhk.edu.hk/~taoyf/course/3160/tut/tut12.pdf#page=5">T12 pp. 5–11、16–20</a>。</p>
 </section>
 <section class="unit" id="transfer"><div class="unit-head"><p class="code">教师练习延伸 · 可选</p><h2>换了题面，怎样选算法？</h2></div>
 <p>两题都出现 0/1 矩阵。先看题目要的是“每行每列恰好多少个 1”，还是“每行至少命中一个 1”，再决定该用哪一讲。</p>
@@ -494,7 +695,7 @@ details[open]>summary{margin-bottom:7px}
 <li><strong>2 分。</strong>首轮 a 新增 4 个。只剩 {5,6}，b 和 c 各能新增 1 个，先取 b 覆盖 5，再取 c 覆盖 6。返回 {a,b,c}。</li>
 <li><strong>1 分。</strong>R₅、R₆ 分别强制选 b、c，而 {b,c} 已击中全部要求，所以 OPT = 2。</li>
 <li><strong>2 分。</strong>选一个原元素正好对应选一个候选集，两边可行解的大小相同。转换后的全集有六个要求编号，故保证为 1 + ln 6；本次输出与最优之比为 3/2。</li>
-</ol><p><a href="#cover">回看集合覆盖与击中集</a></p></details>
+</ol><p><a href="#cover-cards">回看十二张卡怎样转成覆盖问题</a> · <a href="#cover-proof">复习对数近似比</a></p></details>
 <div class="scoreline" hidden><label for="score-cover">我的得分</label><select id="score-cover"><option value="">待核对</option><option value="0">0 分</option><option value="1">1 分</option><option value="2">2 分</option><option value="3">3 分</option><option value="4">4 分</option><option value="5">5 分</option><option value="6">6 分</option><option value="7">7 分</option></select><span>满分 7 分</span></div>
 </article>
 
