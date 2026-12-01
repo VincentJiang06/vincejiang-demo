@@ -22,6 +22,8 @@ const theoryFinalPath = FINAL_PATH + 'csci3130/';
 const osFinalPath = FINAL_PATH + 'csci3150/';
 const aiFinalPath = FINAL_PATH + 'csci3230/';
 const algorithmsFinalPath = BASE + 'CSCI3160/final/';
+const algorithmsQuiz3Path = BASE + 'CSCI3160/quiz3/';
+const algorithmsQuiz3Entry = `<a class="handbook-entry" href="${algorithmsQuiz3Path}"><span><small>CSCI3160 · Quiz 3 · L15–L18</small><strong>闭卷复习手册</strong><span>最大流、近似算法与 30 分钟自测</span></span><b>进入复习 <span aria-hidden="true">→</span></b></a>`;
 const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
 const algorithmsFinalDescription = '逐讲复习算法与证明，按题号复做三届期末的 33 道题，并对照每道题的推导与来源。';
 const finalReviewBooks = [
@@ -152,6 +154,7 @@ export function buildStudy(out,{check=false}={}){
   data: {'@context':'https://schema.org', '@type':'LearningResource', name:algorithmsFinalTitle, url:algorithmsFinalUrl, inLanguage:'zh-CN'}
  });
  write('CSCI3160/final/index.html', algorithmsFinalBook.replace('</head>', algorithmsFinalMetadata + '</head>'));
+ write('CSCI3160/quiz3/index.html',readFileSync(path.join(ROOT,'tools/study-quiz/csci3160-3.html'),'utf8'));
  write('final/csci3130/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3130.html'),'utf8'));
  write('final/csci3150/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'));
  write('final/csci3230/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3230.html'),'utf8'));
@@ -161,13 +164,13 @@ export function buildStudy(out,{check=false}={}){
  mkdirSync(path.join(dest,'katex'),{recursive:true});cpSync(path.join(ROOT,'tools/node_modules/katex/dist/katex.min.css'),path.join(dest,'katex/katex.min.css'));
  cpSync(path.join(ROOT,'tools/node_modules/katex/dist/fonts'),path.join(dest,'katex/fonts'),{recursive:true});
  cpSync(path.join(ROOT,'tools/node_modules/katex/LICENSE'),path.join(dest,'katex/LICENSE'));
- write('index.html',shell('2026T1 课程笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY / 2026T1</p><h1>课程笔记</h1><p class="intro">从概念到推导，从例题到复习。</p>${finalReviewOverview()}${handbookEntry}${aiHandbookEntry}${midtermOverview()}<h2>全部课程</h2><div class="courses">${COURSES.map((c,i)=>`<a class="course" href="${BASE}${c}/"><span class="number">0${i+1}</span><span><b>${c}</b><strong>${names[c]}</strong><small>${noteCount(c)}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="boundary">按课程收录伴读、辅导与实验解析。各篇保留原有资料版本；2026T1 是整理目录，部分笔记使用历史课件。</p></main>`));
+ write('index.html',shell('2026T1 课程笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY / 2026T1</p><h1>课程笔记</h1><p class="intro">从概念到推导，从例题到复习。</p>${algorithmsQuiz3Entry}${finalReviewOverview()}${handbookEntry}${aiHandbookEntry}${midtermOverview()}<h2>全部课程</h2><div class="courses">${COURSES.map((c,i)=>`<a class="course" href="${BASE}${c}/"><span class="number">0${i+1}</span><span><b>${c}</b><strong>${names[c]}</strong><small>${noteCount(c)}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div><p class="boundary">按课程收录伴读、辅导与实验解析。各篇保留原有资料版本；2026T1 是整理目录，部分笔记使用历史课件。</p></main>`));
  for(const c of COURSES){
   const ds=docs.filter(d=>d.key.startsWith(c+'/'));
   const sectionOrder=c==='CSCI3160'?['课程伴读','辅导','阅读与复习','期中复习']:['期中复习','阅读与复习','课程伴读','辅导','实验','拓展阅读'];
   const groups=sectionOrder.map(k=>({k,ds:ds.filter(d=>kind(d)===k)})).filter(g=>g.ds.length);
   const contents=(c==='CSCI3230'?aiCourseContents:'')+groups.map(g=>`<section class="note-group"><h2>${g.k}<small>${g.ds.length}</small></h2><ul class="note-list">${g.ds.map(d=>`<li>${link(d)}</li>`).join('')}</ul></section>`).join('');
-  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${noteCount(c)}</p><h1>${names[c]}</h1>${c === 'CSCI3130' ? finalReviewOverview(c) : c === 'CSCI3150' ? finalReviewOverview(c) + handbookEntry : c === 'CSCI3230' ? finalReviewOverview(c) + aiHandbookEntry : c === 'CSCI3160' ? `${finalReviewOverview(c)}<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
+  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${noteCount(c)}</p><h1>${names[c]}</h1>${c === 'CSCI3130' ? finalReviewOverview(c) : c === 'CSCI3150' ? finalReviewOverview(c) + handbookEntry : c === 'CSCI3230' ? finalReviewOverview(c) + aiHandbookEntry : c === 'CSCI3160' ? `${algorithmsQuiz3Entry}${finalReviewOverview(c)}<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
   for(let i=0;i<ds.length;i++){
    const d=ds[i], hintMode=d.key.includes("分级提示"),updated=history['tools/study-content/'+d.key]?.slice(0,10);
    const nav=hintMode?`<p class="hint-boundary">提示模式 · 逐级展开<br><a href="${BASE}${c}/">返回课程目录（离开提示模式）</a></p>`:`<details class="course-nav"><summary>课程目录 · ${c}</summary><nav aria-label="课程目录">${groups.map(g=>`<h2>${g.k}</h2><ul>${g.ds.map(x=>`<li><a ${x===d?'aria-current="page" ':''}href="${esc(url(x.key))}">${esc(path.basename(x.key,'.md'))}</a></li>`).join('')}</ul>`).join('')}</nav></details>`;
@@ -181,7 +184,7 @@ export function buildStudy(out,{check=false}={}){
   const target=redirectUrl(destination);
   write(old.replace(/\.md$/,'.html'),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=${esc(target)}"><link rel="canonical" href="https://vincejiang.com${esc(target.split('#')[0])}"><title>学习文档地址已更新</title></head><body><p>学习文档已统一到当期目录。<a href="${esc(target)}">前往当前学习入口</a></p></body></html>`);
  }
- mkdirSync(path.join(out,'study'),{recursive:true});writeFileSync(path.join(out,'study/index.html'),shell('课程学习笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY</p><h1>课程学习笔记</h1><p class="intro">按课程理解概念与推导，按复习范围回顾重点。</p>${finalReviewOverview()}${handbookEntry}${aiHandbookEntry}${midtermOverview()}<section class="note-group"><h2>课程目录</h2><p><a href="${BASE}">2026T1 · 查看全部课程笔记 →</a></p><p class="boundary">收录 CSCI3130、CSCI3150、CSCI3160、CSCI3230 和 GENA2122 的课程伴读与辅导。</p></section></main>`,'',false,{path:'/study/'}));
+ mkdirSync(path.join(out,'study'),{recursive:true});writeFileSync(path.join(out,'study/index.html'),shell('课程学习笔记',`<main id="main" class="landing"><p class="eyebrow">STUDY</p><h1>课程学习笔记</h1><p class="intro">按课程理解概念与推导，按复习范围回顾重点。</p>${algorithmsQuiz3Entry}${finalReviewOverview()}${handbookEntry}${aiHandbookEntry}${midtermOverview()}<section class="note-group"><h2>课程目录</h2><p><a href="${BASE}">2026T1 · 查看全部课程笔记 →</a></p><p class="boundary">收录 CSCI3130、CSCI3150、CSCI3160、CSCI3230 和 GENA2122 的课程伴读与辅导。</p></section></main>`,'',false,{path:'/study/'}));
  console.error('study build ✓ '+JSON.stringify(metrics));return metrics;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))buildStudy(process.argv[2]||'/tmp/vince-study-preview',{check:process.argv.includes('--check')});
