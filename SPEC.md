@@ -312,9 +312,13 @@ curl -s localhost:8080/health          # → ok
 
 ## 15. Study 课程笔记
 
-入口 `/study/` 提供期中复习和学期目录。五门课的公开笔记列在 `tools/study-content/manifest.json`。作业、分级提示、习题集和答案只存本地；公开伴读与复习笔记移除对应的作业解答段。导入和发布使用同一套作业文件判定规则。
+入口 `/study/` 提供期末、期中复习和学期目录。五门课的公开笔记列在 `tools/study-content/manifest.json`。作业、分级提示、习题集和答案只存本地；公开伴读与复习笔记移除对应的作业解答段。导入和发布使用同一套作业文件判定规则。
 
 每页具备自指 canonical、课程与文章区分的标题/简介及分享 metadata。正文页的 LearningResource 与可见课程笔记身份一致；“本站更新”和 dateModified 取发布副本的 Git 日期，不推断原课件日期。纯元数据优化不重导入 Desktop 笔记。
+
+### 期末复习专栏
+
+`/study/2026T1/final/` 收录 CSCI3150 操作系统复习笔记，Study 首页、学期目录和课程页均链接专栏与正文。独立公开稿 `tools/study-final/csci3150.html` 原样构建到 `/study/2026T1/final/csci3150/`。专栏按原理、历年真题、闭卷推演提供入口，真题和自编练习在正文标明来源。仅部署公开稿，原始课件、试卷扫描和个人作答留在本地。
 
 ### CSCI3150 操作系统图解课堂
 

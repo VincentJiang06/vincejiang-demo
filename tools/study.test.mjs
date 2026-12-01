@@ -55,6 +55,18 @@ test('generated study pages version their UI assets so updated styles reach retu
   assert.match(html, /id="study-theme" aria-label="Study 外观"/);
   assert.match(html,/study\.css\?v=[a-f0-9]{12}/);
   assert.match(html,/study\.js\?v=[a-f0-9]{12}/);
+  const finals = '/study/2026T1/final/';
+  const osFinal = finals+'csci3150/';
+  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3150/index.html']){
+   const entryHtml = readFileSync(join(out,entry),'utf8');
+   assert.ok(entryHtml.includes('href="'+finals+'"') && entryHtml.includes('href="'+osFinal+'"'),entry);
+  }
+  const finalHub = readFileSync(join(out,finals.slice(1),'index.html'),'utf8');
+  const finalReader = readFileSync(join(out,osFinal.slice(1),'index.html'),'utf8');
+  for(const id of ['past-exams','exercises']){
+   assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
+   assert.ok(finalReader.includes('id="'+id+'"'));
+  }
   const hub=readFileSync(join(out,'study/2026T1/midterm/index.html'),'utf8');
   const reviewFiles={CSCI3130:['L01-L06-期中详细复习','L01-L06-期中简略复习'],CSCI3160:['期中-全面复习稿','期中-快速总结稿','MT-真题精讲与标准答案']};
   for(const [course,files] of Object.entries(reviewFiles)){
