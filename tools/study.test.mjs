@@ -67,6 +67,16 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
    assert.ok(finalReader.includes('id="'+id+'"'));
   }
+  const algorithmFinal = '/study/2026T1/CSCI3160/final/';
+  const algorithmReader = readFileSync(join(out,algorithmFinal.slice(1),'index.html'),'utf8');
+  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3160/index.html']){
+   const entryHtml = readFileSync(join(out,entry),'utf8');
+   assert.ok(entryHtml.includes('href="'+algorithmFinal+'"') && entryHtml.includes('href="'+finals+'"'),entry);
+  }
+  for(const id of ['papers','connections']){
+   assert.ok(finalHub.includes('href="'+algorithmFinal+'#'+id+'"'));
+   assert.ok(algorithmReader.includes('id="'+id+'"'));
+  }
   const aiFinal = finals+'csci3230/';
   for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3230/index.html']){
    const entryHtml = readFileSync(join(out,entry),'utf8');

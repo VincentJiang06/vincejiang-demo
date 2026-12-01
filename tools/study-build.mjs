@@ -20,8 +20,12 @@ const aiHandbookEntry = `<a class="handbook-entry" href="/study/csci3230-neo/">
 const FINAL_PATH = BASE + 'final/';
 const osFinalPath = FINAL_PATH + 'csci3150/';
 const aiFinalPath = FINAL_PATH + 'csci3230/';
+const algorithmsFinalPath = BASE + 'CSCI3160/final/';
+const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
+const algorithmsFinalDescription = '逐讲复习算法与证明，按题号复做三届期末的 33 道题，并对照每道题的推导与来源。';
 const finalReviewBooks = [
   {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '逐讲原理、历年试题讲解与闭卷自测'},
+  {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '73 张概念卡、三届真题与跨卷方法对照'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
 ];
 const finalReviewOverview = (course) => `<section class="midterm-overview" aria-labelledby="final-heading">
@@ -39,6 +43,14 @@ const finalReviewHub = `<main id="main" class="landing">
       <li><a href="${osFinalPath}#exercises"><strong>闭卷推演</strong><span>先独立写出答案，再展开讲解核对。</span></a></li>
     </ul>
     <p><a href="${BASE}CSCI3150/">返回 CSCI3150 课程目录</a></p>
+  </section>
+  <section class="note-group"><h2>CSCI3160 · 算法设计与分析</h2><p>${algorithmsFinalDescription}</p>
+    <ul class="note-list midterm-docs">
+      <li><a href="${algorithmsFinalPath}"><strong>期末复习笔记</strong><span>按讲次推演算法，再用概念卡检查证明与适用条件。</span></a></li>
+      <li><a href="${algorithmsFinalPath}#papers"><strong>三届期末真题精讲</strong><span>按年份和原题号复做，展开提示、推导与验算。</span></a></li>
+      <li><a href="${algorithmsFinalPath}#connections"><strong>跨章综合演练</strong><span>比较同一操作在不同问题中成立的条件。</span></a></li>
+    </ul>
+    <p><a href="${BASE}CSCI3160/">返回 CSCI3160 课程目录 →</a></p>
   </section>
   <section class="note-group"><h2>CSCI3230 · 人工智能</h2>
     <p>从十三讲的原理与例题开始，或按年份练习试题。</p>
@@ -122,9 +134,17 @@ export function buildStudy(out,{check=false}={}){
  const write=(key,html)=>{const p=path.join(dest,key);mkdirSync(path.dirname(p),{recursive:true});writeFileSync(p,html);};
  cpSync(path.join(ROOT,'tools/study-neo'),path.join(out,'study/csci3150-neo'),{recursive:true});
  cpSync(path.join(ROOT,'tools/study-ai-neo'),path.join(out,'study/csci3230-neo'),{recursive:true});
+ const algorithmsFinalBook = readFileSync(path.join(ROOT, 'tools/study-final/csci3160.html'), 'utf8');
+ const algorithmsFinalUrl = 'https://vincejiang.com' + algorithmsFinalPath;
+ const algorithmsFinalMetadata = metadata({
+  title: algorithmsFinalTitle + ' · CSCI3160 · Study', description: algorithmsFinalDescription,
+  url: algorithmsFinalUrl, image: 'https://vincejiang.com/assets/og.png',
+  data: {'@context':'https://schema.org', '@type':'LearningResource', name:algorithmsFinalTitle, url:algorithmsFinalUrl, inLanguage:'zh-CN'}
+ });
+ write('CSCI3160/final/index.html', algorithmsFinalBook.replace('</head>', algorithmsFinalMetadata + '</head>'));
  write('final/csci3150/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'));
  write('final/csci3230/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3230.html'),'utf8'));
- write('final/index.html',shell('期末复习',finalReviewHub,'',false,{path:FINAL_PATH,description:'CSCI3150 操作系统与 CSCI3230 人工智能的逐讲复习、历年试题讲解与自测。'}));
+ write('final/index.html',shell('期末复习',finalReviewHub,'',false,{path:FINAL_PATH,description:'CSCI3150 操作系统、CSCI3160 算法设计与分析和 CSCI3230 人工智能的逐讲复习、历年试题讲解与自测。'}));
  write('CSCI3150/handbook/index.html', `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://vincejiang.com/study/csci3150-neo/"><title>操作系统图解课堂</title><script>location.replace('/study/csci3150-neo/'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=/study/csci3150-neo/"><p><a href="/study/csci3150-neo/">进入操作系统图解课堂</a></p></html>`);
  for(const f of ['study.css','study.js'])cpSync(path.join(ROOT,'templates',f),path.join(dest,f));
  mkdirSync(path.join(dest,'katex'),{recursive:true});cpSync(path.join(ROOT,'tools/node_modules/katex/dist/katex.min.css'),path.join(dest,'katex/katex.min.css'));
@@ -136,7 +156,7 @@ export function buildStudy(out,{check=false}={}){
   const sectionOrder=c==='CSCI3160'?['课程伴读','辅导','阅读与复习','期中复习']:['期中复习','阅读与复习','课程伴读','辅导','实验','拓展阅读'];
   const groups=sectionOrder.map(k=>({k,ds:ds.filter(d=>kind(d)===k)})).filter(g=>g.ds.length);
   const contents=(c==='CSCI3230'?aiCourseContents:'')+groups.map(g=>`<section class="note-group"><h2>${g.k}<small>${g.ds.length}</small></h2><ul class="note-list">${g.ds.map(d=>`<li>${link(d)}</li>`).join('')}</ul></section>`).join('');
-  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${noteCount(c)}</p><h1>${names[c]}</h1>${c === 'CSCI3150' ? finalReviewOverview(c) + handbookEntry : c === 'CSCI3230' ? finalReviewOverview(c) + aiHandbookEntry : c === 'CSCI3160' ? `<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
+  write(`${c}/index.html`,shell(`${c} ${names[c]}`,`<main id="main" class="landing"><p class="eyebrow">${c} / ${noteCount(c)}</p><h1>${names[c]}</h1>${c === 'CSCI3150' ? finalReviewOverview(c) + handbookEntry : c === 'CSCI3230' ? finalReviewOverview(c) + aiHandbookEntry : c === 'CSCI3160' ? `${finalReviewOverview(c)}<p class="intro"><a href="${url('CSCI3160/课程全览.md')}#quiz3">Quiz 3 · L15–L18：最大流至集合覆盖与击中集</a></p>` : ''}<label class="search">筛选笔记<input type="search" placeholder="输入讲次或主题…" aria-label="筛选课程笔记"></label><p id="filter-status" role="status"></p>${contents}</main>`,c));
   for(let i=0;i<ds.length;i++){
    const d=ds[i], hintMode=d.key.includes("分级提示"),updated=history['tools/study-content/'+d.key]?.slice(0,10);
    const nav=hintMode?`<p class="hint-boundary">提示模式 · 逐级展开<br><a href="${BASE}${c}/">返回课程目录（离开提示模式）</a></p>`:`<details class="course-nav"><summary>课程目录 · ${c}</summary><nav aria-label="课程目录">${groups.map(g=>`<h2>${g.k}</h2><ul>${g.ds.map(x=>`<li><a ${x===d?'aria-current="page" ':''}href="${esc(url(x.key))}">${esc(path.basename(x.key,'.md'))}</a></li>`).join('')}</ul>`).join('')}</nav></details>`;
