@@ -67,6 +67,17 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
    assert.ok(finalReader.includes('id="'+id+'"'));
   }
+  const aiFinal = finals+'csci3230/';
+  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3230/index.html']){
+   const entryHtml = readFileSync(join(out,entry),'utf8');
+   assert.equal((entryHtml.match(/id="final-heading"/g)||[]).length,1);
+   assert.ok(entryHtml.includes('href="'+aiFinal+'"'),entry);
+  }
+  const aiFinalReader = readFileSync(join(out,aiFinal.slice(1),'index.html'),'utf8');
+  for(const id of ['paperbank','sheet']){
+   assert.ok(finalHub.includes('href="'+aiFinal+'#'+id+'"'));
+   assert.ok(aiFinalReader.includes('id="'+id+'"'));
+  }
   const hub=readFileSync(join(out,'study/2026T1/midterm/index.html'),'utf8');
   const reviewFiles={CSCI3130:['L01-L06-期中详细复习','L01-L06-期中简略复习'],CSCI3160:['期中-全面复习稿','期中-快速总结稿','MT-真题精讲与标准答案']};
   for(const [course,files] of Object.entries(reviewFiles)){
