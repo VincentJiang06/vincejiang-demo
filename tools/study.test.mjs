@@ -62,6 +62,17 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(entryHtml.includes('href="'+finals+'"') && entryHtml.includes('href="'+osFinal+'"'),entry);
   }
   const finalHub = readFileSync(join(out,finals.slice(1),'index.html'),'utf8');
+  const theoryFinal = finals+'csci3130/';
+  const theoryReader = readFileSync(join(out,theoryFinal.slice(1),'index.html'),'utf8');
+  for (const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3130/index.html']) {
+   const page = readFileSync(join(out,entry),'utf8');
+   assert.ok(page.includes('href="'+theoryFinal+'"') && page.includes('href="'+finals+'"'),entry);
+  }
+  for (const id of ['exams','sheets']) {
+   assert.ok(finalHub.includes('href="'+theoryFinal+'#'+id+'"'));
+   assert.ok(theoryReader.includes('id="'+id+'"'));
+  }
+  assert.equal(theoryReader,readFileSync(new URL('./study-final/csci3130.html',import.meta.url),'utf8'));
   const finalReader = readFileSync(join(out,osFinal.slice(1),'index.html'),'utf8');
   for(const id of ['past-exams','exercises']){
    assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
