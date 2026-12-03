@@ -4,7 +4,7 @@
 
 ## 更新网站
 
-把改动 push 到 `main` 即可,全自动构建并部署。**1–2 分钟后线上生效。**
+把改动推送到 `main` 后，GitHub Actions 会检查完整站点、发布镜像、部署并从公网核对版本。在 [发布记录](https://github.com/VincentJiang06/vincejiang-demo/actions/workflows/deploy.yml) 查看本次提交的结果。线上版本可从 [release-version.json](https://vincejiang.com/release-version.json) 读取。
 
 ## 内容入口
 

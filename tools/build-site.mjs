@@ -125,6 +125,7 @@ function headHtml({ type = 'website', path = '/', title, desc, image = SITE.imag
   const url = canonical || SITE.url + path;
   const ld = jsonld.length ? `<script type="application/ld+json">${JSON.stringify(jsonld.length === 1 ? jsonld[0] : jsonld).replace(/</g, '\\u003c')}</script>` : '';
   return [
+    MANIFEST?.revision ? `<meta name="site-revision" content="${esc(MANIFEST.revision)}">` : '',
     `<meta name="description" content="${esc(desc)}">`,
     `<meta name="robots" content="${robots}">`,
     `<meta name="theme-color" content="#5b5bd6">`,
@@ -805,7 +806,7 @@ const COPY_EXCLUDE = new Set(['.git', '.github', '.gitignore', '.dockerignore', 
   // 注意:'reactor-study' 绝不可加进本表 —— docker/site.conf 里 reactor 子域的
   // root 就指向 html/reactor-study,从产物里删掉它 = 整个子域 404。
   // 它不该被主站索引的问题,由下面 scanIndexablePages 的排除 + nginx 301 解决。
-  'index.html', 'sitemap.xml', 'llms.txt', 'blog', 'research', 'release']);
+  'index.html', 'sitemap.xml', 'llms.txt', 'release-version.json', 'blog', 'research', 'release']);
 const ASSET_DIRS = new Set(['assets',   // 纯静态资源目录:随内容拷贝但不要求 index.html(无干净 URL)
   'gallery']);   // gallery 页由生成器产出 index.html,仓库里的 gallery/<name>/ 可放嵌套静态 demo(/gallery/<name>/)
 const BEACON_TAG = '<script src="/assets/beacon.js" defer></script>';
@@ -921,6 +922,9 @@ function runBuild(posts) {
   }}));
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(pub));
   writeFileSync(join(OUT, 'llms.txt'), buildLlms(pub));
+  if (MANIFEST?.revision) {
+    writeFileSync(join(OUT, 'release-version.json'), JSON.stringify({ revision: MANIFEST.revision }) + '\n');
+  }
   injectBeacon(OUT);
 
   for (const w of warnings) console.error('  ⚠ ' + w);

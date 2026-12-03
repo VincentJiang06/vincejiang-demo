@@ -7,7 +7,7 @@
 //   其 message(subject+body)含「发布」或「[publish]」。draft/date/updated 的 frontmatter 覆盖由 build-site 处理。
 //
 // 输出 posts-manifest.json:
-//   { generatedAt, posts: { "<relpath>": {published, firstPublish, lastPublish, commits} },
+//   { generatedAt, revision, posts: { "<relpath>": {published, firstPublish, lastPublish, commits} },
 //     paths: { "<path>": "<lastCommitISO|null>" } }
 import { execSync } from 'node:child_process';
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -76,7 +76,9 @@ for (const p of [...PATHS, ...findMd(join(ROOT, 'tools/study-content')).map(p =>
   paths[p] = d || null;
 }
 
-const manifest = { generatedAt: new Date().toISOString(), posts, paths };
+const revision = git('rev-parse --verify HEAD').trim();
+if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('Cannot identify the source revision');
+const manifest = { generatedAt: new Date().toISOString(), revision, posts, paths };
 const outFile = join(ROOT, 'posts-manifest.json');
 writeFileSync(outFile, JSON.stringify(manifest, null, 2) + '\n');
 const n = Object.keys(posts).length;

@@ -14,9 +14,11 @@ WORKDIR /src
 # 先只拷 tools 的依赖清单,利用层缓存(源码变了不必重装依赖)
 COPY tools/package.json tools/package-lock.json ./tools/
 RUN cd tools && npm ci --no-audit --no-fund
+# 声音仪表盘的依赖也只随其清单变动而重装。
+COPY tools/sound-dashboard/package.json tools/sound-dashboard/package-lock.json ./tools/sound-dashboard/
+RUN cd tools/sound-dashboard && npm ci --no-audit --no-fund
 # 再拷全部源码并编译(build-site 的 COPY_EXCLUDE 决定哪些进 /out,替代旧 Dockerfile 的 rm 清理)
 COPY . .
-RUN cd tools/sound-dashboard && npm ci --no-audit --no-fund
 RUN node tools/build-sound-dashboard.mjs
 RUN cd tools && node build-site.mjs --out /out
 

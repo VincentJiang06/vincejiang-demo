@@ -27,7 +27,7 @@
 2. 写好 frontmatter(至少 `title`);
 3. `git commit`,**commit message 以「发布」开头**(如 `发布：我的新文`),`git push`。
 
-约 1~2 分钟后 `https://vincejiang.com/blog/my-post/` 就上线,首页最新列表 / Blog 索引 / RSS / sitemap 全自动更新。
+公网验收通过后，可在 `https://vincejiang.com/blog/my-post/` 阅读文章。首页最新列表、Blog 索引、RSS 和 sitemap 随同一版本更新。
 
 **发布判定(关键)**:一篇 md「已发布」⟺ git 历史里存在任一触碰过它的 commit,其 message 命中**发布标记**:
 - **某行以「发布」开头**,后接空格/冒号/行尾 —— 如 `发布：标题`、`发布: title`、`发布 xxx`;或
@@ -71,7 +71,7 @@ frontmatter 写 `layout: paper` → 用论文模板渲染:A4 排版、左侧大�
 
 1. 在**仓库根目录**建一个文件夹,如 `my-demo/`,里面至少放一个 `index.html`(可带 js/css/图片,全静态);
 2. 生成器会**原样收录**根目录下的内容文件夹(除基础设施/元文件外);
-3. `git commit && git push`。约 1~2 分钟后 `https://vincejiang.com/my-demo/` 可访问。
+3. `git commit && git push`。发布通过公网验收后，访问 `https://vincejiang.com/my-demo/`。
 4. 想让它出现在 Gallery / 首页,往 `site.config.json` 的 `gallery` 数组加一条 —— 至少 `key`(截图文件名,一般=文件夹名)、`title`、`href`、`date`(上线日=该目录 git 首次提交,禁虚刷)、`desc`;然后跑一遍截图管线(见 §3.2)生成卡片截图与主色相。
 
 干净 URL:`/my-demo` 自动找 `/my-demo/index.html`;`/foo` 找 `/foo.html`。
@@ -157,9 +157,9 @@ site.config.json  # 首页 / gallery / 友链(wildSites) / Research collections 
 <demo>/           # 各 demo 文件夹(status-ai / vince-hifi-notes …),原样收录
 docker/           # nginx 配置(site.conf + snippets/security-headers.conf)
 Dockerfile        # 多阶段:node 编译 → nginx 发布
-.github/workflows/# deploy.yml(check→image→deploy)+ audit.yml(手动审计)
+.github/workflows/# deploy.yml（检查、镜像、部署、公网验收）和 audit.yml（手动审计）
 ```
-**生成物**(不入库,构建时产出):`index.html`、`/blog/**`、`/research/`、`/gallery/`、`sitemap.xml`、`llms.txt`、`posts-manifest.json`。
+**生成物**(不入库,构建时产出):`index.html`、`/blog/**`、`/research/`、`/gallery/`、`sitemap.xml`、`llms.txt`、`posts-manifest.json`、`release-version.json`。
 
 **不对外发布**(生成器的 COPY_EXCLUDE + .dockerignore 挡掉):`docker/ tools/ templates/ posts/ release/ reactor-study-src/ site.config.json .github/ .git SPEC.md README.md node_modules posts-manifest.json`。`assets/` 属例外:原样收录(供 `/assets/mosaic.svg` 等),但不要求 index.html。
 
@@ -186,19 +186,18 @@ Dockerfile        # 多阶段:node 编译 → nginx 发布
 
 ## 6. CI/CD 细节
 
-文件:`.github/workflows/deploy.yml`,push `main` 触发三个 job 串起来:
+工作流位于 `.github/workflows/deploy.yml`。面向 `main` 的 PR 在 GitHub 托管环境执行只读检查。推送或手工发布 `main` 时，还会运行镜像构建、生产部署及独立的公网验收。
 
-| job | 跑在哪 | 干什么 |
-|-----|--------|--------|
-| `check` | GitHub 托管 | 生成 manifest → `build-site.mjs --check`(frontmatter/slug/内容目录 index.html 硬 gate)+ html-validate(warn-only) |
-| `image` | GitHub 托管 | 生成 manifest → 多阶段 `docker build` → 推 `ghcr.io/...:{latest, <sha>}` |
-| `deploy` | **服务器 self-hosted runner** | `cd /home/vince/platform && ./deploy-pinned.sh svc-vincejiang <sha>` |
+| 阶段 | 运行位置 | 通过条件 |
+|---|---|---|
+| 检查 | GitHub 托管 | 根据 Git 历史生成清单，运行内容与回归检查，构建静态站点，通过本机 HTTP 服务读取本次提交的页面和版本。 |
+| 镜像 | GitHub 托管 | 向 GHCR 发布静态站和 Dots 反馈服务的镜像。生产部署使用可追溯到提交的版本标签。 |
+| 部署 | 生产服务器 self-hosted runner | 串行调用平台的 `deploy-pinned.sh` 更新静态站和反馈服务，逐项检查健康状态。 |
+| 公网验收 | GitHub 托管 | 从 `https://vincejiang.com` 读取 `/release-version.json`、首页及总目录的版本，并验证主要阅读入口、站点地图与 `llms.txt`。任一检查持续失败，发布记录标为失败。 |
 
-**deploy-pinned.sh(在 platform 仓库)** 做的事:把 `<sha>` 写进 `platform/.env` 的 `VINCEJIANG_TAG` → `docker compose pull/up -d` → **健康门**(容器 healthcheck 变 healthy + 经 Traefik 真路由验 `/health`=ok 且 `/`=200)→ **任一步失败自动回滚上一个 tag 并让 job 变红**。
-- compose 里 `image: ghcr.io/...:${VINCEJIANG_TAG:-latest}`;所以部署镜像与触发 commit 强绑定,可精确回滚。
-- 顶层最小权限 `contents: read`;`image` job 单独 `packages: write`。
-- `deploy` 单独串行 concurrency(`cancel-in-progress: false`),滚动更新中途不被后一次 push 取消。
-- 只有本仓库用 self-hosted runner 自动部署;其余 6 站仍手动 `redeploy.sh`。
+只有推送镜像的作业需要 `packages: write`。主分支发布按次序执行。镜像构建前和服务器部署前均读取远端 main 最新 SHA，已被后续提交取代的运行记录为 `superseded`，跳过后续发布。应用的静态镜像和反馈镜像可通过 Actions 记录对应到 Git 提交。线上版本端点返回 `{"revision":"<40 位 Git SHA>"}` 并发送 `Cache-Control: no-store`。
+
+平台脚本按服务执行拉取、替换及健康检查，在该服务健康检查失败时回滚其版本。两个服务依次更新，第二项失败时第一项可能已成功。发布后的公网检查独立运行，失败时须检查 Actions 日志、线上版本及两项服务状态，再决定重试或回滚。
 
 ---
 
@@ -216,7 +215,7 @@ GHCR 保留每个 sha 的镜像,`<旧-git-sha>` 用要回退到的那次 commit 
 
 ## 8. 手动 SEO/GEO 审计(不阻塞日常构建)
 
-- 线上触发:仓库 **Actions → seo-geo-audit → Run workflow**(`.github/workflows/audit.yml`);报告进 job summary + artifact。**只审计不部署**。
+- 线上触发:仓库 **Actions → seo-geo-audit → Run workflow**(`.github/workflows/audit.yml`);审计摘要可以在作业页阅读，Markdown 全文及 JSON 明细可从 `seo-geo-audit` 附件下载。**只审计不部署**。
 - 本地等价:`cd tools && node audit.mjs`(或 `--out report.md`)。
 - 审计按主站、Dots、Reactor 三个实际主机根目录解析 canonical、相对链接和 sitemap；noindex 跳转页与 HTML 片段不参加内容页统计。核心项为 title / description / canonical / lang、JSON-LD 可解析及站内断链；h1、viewport、图片 alt 与社交卡片单列建议，不冒充排名硬要求。忽略 script/style 内的模板字符串；status-ai/api 是已知独立服务。报告不阻塞部署；构建失败会返回非零。可加 `--json /tmp/audit.json` 供比较，实际爬虫访问仍需线上及站长工具验证。
 
