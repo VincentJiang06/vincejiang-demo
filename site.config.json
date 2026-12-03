@@ -84,6 +84,16 @@
   ],
   "gallery": [
     {
+      "key": "ai-psychology",
+      "title": "机器回了话，然后呢？ · AI 对人心理的影响",
+      "href": "/gallery/ai-psychology/",
+      "date": "2026-12-03",
+      "desc": "从 ELIZA 到生成式 AI 与未来代理，追踪孤独感、学习和人际关系。含八句对话实测、陪伴数据复算，以及 53 份公开来源的阅读笔记。",
+      "badge": "互动研究 · AI 心理",
+      "hue": 228,
+      "markdown": "/gallery/ai-psychology/index.md"
+    },
+    {
       "key": "gena2122-project",
       "title": "GENA2122 · 美国制造业的南移",
       "href": "/gena2122-project",

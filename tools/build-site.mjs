@@ -705,7 +705,11 @@ ${items}
 }
 function buildLlms(posts) {
   const recent = posts.filter(p => !p.collectionKey).slice(0, 10).map(p => `- [${p.title}](${SITE.url}${p.path}) — ${p.description}`).join('\n');
-  const works = (CONFIG.gallery || []).map(g => `- [${g.title}](${/^https?:/.test(g.href) ? g.href : SITE.url + g.href}) — ${g.desc}`).join('\n');
+  const works = (CONFIG.gallery || []).map(g => {
+    const link = /^https?:/.test(g.href) ? g.href : SITE.url + g.href;
+    const markdown = g.markdown ? `\n  [Markdown 全文](${new URL(g.markdown, SITE.url).href})` : '';
+    return `- [${g.title}](${link}) — ${g.desc}${markdown}`;
+  }).join('\n');
   // Research:逐篇列出 + 机读 markdown 链接(中英),便于 LLM 检索与引用
   const research = COLLECTIONS.filter(c => posts.some(p => p.collectionKey === c.key)).map(c => {
     const order = c.order || [];

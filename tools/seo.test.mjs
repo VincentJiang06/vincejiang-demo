@@ -48,6 +48,11 @@ test('built public pages have consistent host sitemaps, published Dots prose, an
   const homeIndex=readFileSync(join(out,'index.html'),'utf8');
   const galleryIndex=readFileSync(join(out,'gallery/index.html'),'utf8');
   const llms=readFileSync(join(out,'llms.txt'),'utf8');
+  const {gallery}=JSON.parse(readFileSync(join(ROOT,'site.config.json'),'utf8'));
+  for(const entry of gallery.filter(g=>g.markdown)){
+   assert.ok(existsSync(join(out,entry.markdown)),entry.markdown);
+   assert.ok(llms.includes(`(${new URL(entry.markdown,'https://vincejiang.com').href})`),entry.markdown);
+  }
   for(const index of [homeIndex,galleryIndex,llms,sitemap]){
    assert.doesNotMatch(index,/\/(S16-prediction|sound_dashboard)(?:\/|["<)])/);
   }
