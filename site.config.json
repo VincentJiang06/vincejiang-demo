@@ -61,7 +61,8 @@
         "paper-3",
         "paper-4",
         "paper-5"
-      ]
+      ],
+      "topic": "finance"
     },
     {
       "key": "pension-demo-revision",
@@ -79,7 +80,8 @@
         "paper-4-review",
         "paper-5-review",
         "technical-retrospective"
-      ]
+      ],
+      "topic": "finance"
     }
   ],
   "gallery": [
@@ -91,7 +93,8 @@
       "desc": "从 ELIZA 到生成式 AI 与未来代理，追踪孤独感、学习和人际关系。含八句对话实测、陪伴数据复算，以及 53 份公开来源的阅读笔记。",
       "badge": "互动研究 · AI 心理",
       "hue": 228,
-      "markdown": "/gallery/ai-psychology/index.md"
+      "markdown": "/gallery/ai-psychology/index.md",
+      "topic": "ai"
     },
     {
       "key": "gena2122-project",
@@ -100,7 +103,8 @@
       "date": "2026-11-21",
       "desc": "用地图、专利图和企业史料比较棉纺、铸管和卷烟业，追踪南方工厂与机器设计者之间的联系。",
       "badge": "期末展览",
-      "hue": null
+      "hue": null,
+      "topic": "culture"
     },
     {
       "key": "gena2122-presentation",
@@ -109,7 +113,8 @@
       "date": "2026-11-21",
       "desc": "以 Charlie Kirk 为案例，讨论政治迷因如何传播，以及不同信息流如何影响对同一个玩笑的理解。",
       "badge": "课堂演示",
-      "hue": null
+      "hue": null,
+      "topic": "culture"
     },
     {
       "key": "not-slow-research",
@@ -118,7 +123,8 @@
       "date": "2026-10-20",
       "desc": "按年份查看联署者所在实验室与课题组的正式论文和 arXiv 预印本，可查统计口径、覆盖范围和逐篇来源。",
       "badge": "非官方中大 · 研究数据",
-      "hue": null
+      "hue": null,
+      "topic": "campus"
     },
     {
       "key": "netstall",
@@ -127,7 +133,8 @@
       "date": "2026-10-03",
       "desc": "iPhone 上如何测量吞吐、延迟和连接稳定性，以及测量记录如何保存。含使用帮助、技术支持和隐私政策。",
       "badge": "iPhone · 支持与隐私",
-      "hue": null
+      "hue": null,
+      "topic": "tools"
     },
     {
       "key": "dots",
@@ -136,7 +143,8 @@
       "date": "2026-10-01",
       "desc": "阅读 Hacker News 精读、收听每周华语歌单，也可以按期回看往日内容。",
       "badge": "精读 · 歌单",
-      "hue": null
+      "hue": null,
+      "topic": "audio"
     },
     {
       "key": "study",
@@ -145,7 +153,8 @@
       "date": "2026-10-01",
       "desc": "按课程阅读概念、算法与推导。期中复习专区收录 CSCI3130、CSCI3160 的详细知识点、简略总结与现有真题解析。",
       "badge": "课程笔记 · 期中复习",
-      "hue": null
+      "hue": null,
+      "topic": "campus"
     },
     {
       "key": "closed-back-atlas",
@@ -155,7 +164,8 @@
       "desc": "178 款封闭式监听耳机（其中 3 款其实并非全封闭）的测量优先评测，分四个页签：可自选 XY 轴与着色的坐标图、逐款评测报告、多款曲线对比、三张排行榜（只收有实测数值曲线的 88 款）加数据表。339 条原始频响曲线逐条复核过身份与台架（B&K 5128 优先，按台架匹配参考曲线），代理型号和同声学型号的曲线单独标出；对比工具会标注人头麦型号，混合台架会警告。明暗双主题，附数据下载与已知局限。",
       "badge": "178 款 · 339 条原始曲线",
       "hue": null,
-      "hueManual": 165
+      "hueManual": 165,
+      "topic": "audio"
     },
     {
       "key": "graph-engineering",
@@ -164,7 +174,8 @@
       "date": "2026-08-03",
       "desc": "22 个图工程里程碑项目的深度案例研究：从 Neo4j 无索引邻接、Pregel BSP、Facebook Tao，到 GNN 消息传递、收缩层次路由、LLVM CFG、Bazel 增量构建。每篇含架构分析、设计权衡与第一人称设计思考，配 9 张 SVG 架构节点图、分类体系与对比矩阵，明暗双主题，单文件自包含。",
       "badge": "22 案例 · 9 架构图",
-      "hue": 206
+      "hue": 206,
+      "topic": "ai"
     },
     {
       "key": "agent-graph-engineering",
@@ -173,7 +184,8 @@
       "date": "2026-08-03",
       "desc": "20 个智能体图工程里程碑项目与模式：从 LangGraph 状态机、ReAct 原子循环、多智能体编排（Swarm/CrewAI/AutoGen），到智能体 RAG、人机协同、Temporal 持久执行与评估纪律。每篇含架构分析、设计权衡与模拟设计者思考，配 6 张 SVG 架构节点图、分类体系与对比矩阵，明暗双主题，单文件自包含。",
       "badge": "20 案例 · 6 架构图",
-      "hue": 206
+      "hue": 206,
+      "topic": "ai"
     },
     {
       "key": "qoder-training",
@@ -182,7 +194,8 @@
       "date": "2026-08-03",
       "desc": "128 页 Qoder 产品线内部培训材料：Desktop、CLI、JetBrains Plugin、Cloud/Mobile/Web、QoderWork、Connectors、AI Slides、QoderWake、Enterprise、Pricing 共 12 章。方向键翻页、章节目录跳转，全部内容基于公开资料。",
       "badge": "128 页 · 12 章",
-      "hue": 72
+      "hue": 72,
+      "topic": "ai"
     },
     {
       "key": "ai-industry-report",
@@ -191,7 +204,8 @@
       "date": "2026-08-03",
       "desc": "12 个行业、73 条可溯源用例的 AI 生产力全景：用例卡片 + 方法论与结构分析、10 条跨行业趋势、7 个短期节点预测（行业影响矩阵 + 可证伪观测指标）。科技风开屏，单文件自包含，全部来源可点击溯源。",
       "badge": "单文件 · 73 用例 · 7 预测节点",
-      "hue": 219
+      "hue": 219,
+      "topic": "ai"
     },
     {
       "key": "paletter",
@@ -200,7 +214,8 @@
       "date": "2026-07-19",
       "desc": "从一个起始色出发生成和谐配色：取色画布、色彩方案、色阶、渐变混合、WCAG 对比度校验（AAA/AA 三级），内置 563 个预制色板库（Pantone 年度色、名画、自然、设计系统），支持链接分享色板，中英双语。",
       "badge": "单文件 · 563 色板库",
-      "hue": 211
+      "hue": 211,
+      "topic": "design"
     },
     {
       "key": "reactor",
@@ -211,7 +226,8 @@
       "badge": "70 节 · 交互天赋树",
       "highlight": true,
       "theme": "reactor",
-      "hue": null
+      "hue": null,
+      "topic": "culture"
     },
     {
       "key": "status-ai",
@@ -220,7 +236,8 @@
       "date": "2026-06-25",
       "desc": "一眼看懂 OpenAI 与 Anthropic 现在能不能用:聚合官方状态 + 通俗中文解说,附开放 JSON 接口。",
       "badge": "带后端 · 开放接口",
-      "hue": 227
+      "hue": 227,
+      "topic": "tools"
     },
     {
       "key": "vince-hifi-notes",
@@ -229,7 +246,8 @@
       "date": "2026-07-02",
       "desc": "把 HiFi 声学里最迷惑的概念逐一折算成能画出来的 dB:分压器、线材、阻抗、目标曲线。",
       "badge": "长文技术笔记",
-      "hue": null
+      "hue": null,
+      "topic": "audio"
     },
     {
       "key": "caoliao-skill-demo",
@@ -238,7 +256,8 @@
       "date": "2026-07-15",
       "desc": "草料文风 skill 家族 v2.3 的测试集三栏对比页:同一篇原文并排展示 skill 各档输出与问题清单,直观看到自动改写与人工判定的边界。",
       "badge": "Skill 评测 · 单文件",
-      "hue": 7
+      "hue": 7,
+      "topic": "ai"
     },
     {
       "key": "glyph-pinball",
@@ -247,7 +266,8 @@
       "date": "2026-07-15",
       "desc": "用底部字符板把字符球顶回满屏文字；顶部反射板用侧墙折返预测与限速追踪回球，移动物体会让 Pretext 持续重排整页 RedHatMono 等宽字流。",
       "badge": "Pretext · 全字符弹球",
-      "hue": 205
+      "hue": 205,
+      "topic": "design"
     },
     {
       "key": "font-compare",
@@ -256,7 +276,8 @@
       "date": "2026-07-16",
       "desc": "在同一组二维码标签卡上一次看遍 52 款字体：14 款免费商用中文黑体 × 38 款等宽编号字体，标注开源可改 / 仅免费商用与品牌来源，支持改文字、上传 QR 图、切换命名字重。",
       "badge": "52 款字体 · 懒加载",
-      "hue": 36
+      "hue": 36,
+      "topic": "design"
     },
     {
       "key": "cus",
@@ -267,7 +288,8 @@
       "badge": "React · 选课工具",
       "highlight": true,
       "theme": "cus",
-      "hue": 279
+      "hue": 279,
+      "topic": "campus"
     }
   ]
 }

@@ -6,6 +6,12 @@
 
 把改动 push 到 `main` 即可,全自动构建并部署。**1–2 分钟后线上生效。**
 
+## 内容入口
+
+[全站目录](https://vincejiang.com/explore/) 按七个内容主题组织作品、随笔、研究、课程与公开专题。首页搜索使用 `/explore/?q=关键词`，主题锚点可以分享。作品在 `site.config.json` 的 `gallery[].topic` 选择主题，目录会在构建时收集已发布的文章与课程。
+
+主域也提供 [REACTOR 中英课程正文](https://vincejiang.com/reading/reactor/) 和 [Dots 各期精读与歌单](https://vincejiang.com/reading/dots/)。实验、图谱和反馈使用各自的互动原站。
+
 ## 加一个 demo
 
 1. 仓库根目录建文件夹 `my-demo/`,放 `index.html`(及其静态资源)。

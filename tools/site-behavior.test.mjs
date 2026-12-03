@@ -59,7 +59,7 @@ assert.match(home, /\.sec\{margin:2\.4rem 0 1rem; display:flex; align-items:base
 assert.doesNotMatch(home, /\.sec\{[^}]*border-radius:16px/);
 assert.match(home, /\.section-icon\{display:inline;color:var\(--link\);font-size:1\.05rem;/);
 assert.match(home, /\.article \.head\{[\s\S]*?backdrop-filter:blur\(26px\) saturate\(1\.16\)/);
-assert.match(home, /<a class="item" href="\/research\/">Research<\/a>/);
+assert.match(home, /<a class="item" href="\/research\/">研究<\/a>/);
 assert.doesNotMatch(home, /class="item special"/);
 assert.match(home, /<div class="sec research-sec"><h2><span class="section-icon research-icon" aria-hidden="true">🧪<\/span>Research<\/h2><a class="more" href="\/research\/">全部 Research →<\/a><\/div>/);
 assert.doesNotMatch(home, /research-more/);
@@ -120,11 +120,19 @@ for (let i = 1; i < gHues.length; i++) {
 const cfgGallery = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8')).gallery;
 const gCards = [...galleryIndex.matchAll(/<a class="proj card[^"]*"[^>]*href="([^"]+)"/g)].map(m => m[1]);
 assert.equal(gCards.length, cfgGallery.length, `gallery should list all ${cfgGallery.length} projects as cards`);
-const newestDate = cfgGallery.map(g => g.date).sort().reverse()[0];
-const firstCardDate = galleryIndex.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/)[1];
-assert.equal(firstCardDate, newestDate, 'gallery default order should be newest-first');
-const gDates = [...galleryIndex.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})">/g)].map(m => m[1]);
-assert.deepEqual(gDates, [...gDates].sort().reverse(), 'gallery cards should be sorted by date desc');
+// Static topics remain navigable when scripting is off; every shelf starts with its newest work.
+const sections = [...galleryIndex.matchAll(/<section class="library-shelf"[^>]*data-shelf="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+assert.equal(sections.length, new Set(cfgGallery.map(g => g.topic)).size);
+for (const [_, topic, section] of sections) {
+  const links = [...section.matchAll(/<a class="proj card[^"]*"[^>]*href="([^"]+)"/g)].map(m => m[1]);
+  const expected = cfgGallery.filter(g => g.topic === topic).sort((a,b) => b.date.localeCompare(a.date));
+  assert.deepEqual(links, expected.map(g => g.href), topic);
+  assert.ok(galleryIndex.includes('href="#topic-' + topic + '"'));
+}
+assert.match(galleryIndex, /id="gallery-order"/);
+assert.match(galleryIndex, /id="gallery-reset"/);
+assert.match(blogIndex, /id="tag-AI"/);
+assert.match(research, /class="reading-lane"/);
 assert.doesNotMatch(home, /mac-buying-demo|M 系列 Mac 纯文本选购终端/);
 assert.doesNotMatch(galleryIndex, /mac-buying-demo|M 系列 Mac 纯文本选购终端|Mac 选购/);
 assert.ok(!existsSync(join(OUT, 'mac-buying-demo')), 'retired Mac demo should not be copied into the build');

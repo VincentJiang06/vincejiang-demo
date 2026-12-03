@@ -48,6 +48,15 @@ test('built public pages have consistent host sitemaps, published Dots prose, an
   const homeIndex=readFileSync(join(out,'index.html'),'utf8');
   const galleryIndex=readFileSync(join(out,'gallery/index.html'),'utf8');
   const llms=readFileSync(join(out,'llms.txt'),'utf8');
+  for (const route of ['/explore/','/reading/reactor/','/reading/dots/']){
+   assert.ok(sitemap.includes('<loc>https://vincejiang.com'+route+'</loc>'),route);
+  }
+  for(const route of ['/reading/reactor/lesson/B08.html','/reading/reactor/en/lesson/B08.html']){
+   const reader=readFileSync(join(out,route),'utf8');
+   assert.ok(reader.includes('href="https://reactor.vincejiang.com'+route.slice('/reading/reactor'.length)+'"'));
+   assert.ok(reader.includes('noindex, follow') && reader.includes('class="reader-lab"'));
+   assert.ok(!sitemap.includes('<loc>https://vincejiang.com'+route+'</loc>'));
+  }
   const {gallery}=JSON.parse(readFileSync(join(ROOT,'site.config.json'),'utf8'));
   for(const entry of gallery.filter(g=>g.markdown)){
    assert.ok(existsSync(join(out,entry.markdown)),entry.markdown);

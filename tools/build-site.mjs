@@ -23,6 +23,9 @@ import { buildStudy } from './study-build.mjs';
 import { versionDotsAssets } from './dots-assets.mjs';
 import { buildDots } from './dots-build.mjs';
 import { enrichStaticPages } from './static-seo.mjs';
+import {createHash} from 'node:crypto';
+import {renderContentDirectory, TOPICS} from './content-directory.mjs';
+import {buildMainReaders} from './main-readers.mjs';
 import { publicPagePath, isRetiredMainPath } from './seo.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
@@ -39,18 +42,17 @@ const LATEST_N = 4;   // 首页最新文章:两列卡取偶数,行齐
 // ---- 站点常量 ----
 const SITE = {
   name: 'Vince Jiang', url: 'https://vincejiang.com', lang: 'zh-CN',
-  tagline: '小蒋的个人站 —— 博客杂谈、作品集,以及六个香港高校「非官方」野史站的入口。',
+  tagline: 'Vince Jiang 的个人站，收录随笔、研究与复核、交互作品、课程笔记及香港高校资料。',
   author: 'Vince Jiang', github: 'https://github.com/VincentJiang06',
   image: 'https://vincejiang.com/assets/og.png',   // 1200x630 社交分享大图(favicon 当 OG 图=分享出去只有小图标)
 };
 const RESEARCH_PATH = '/research/';
 const NAV_ITEMS = [
-  { key: 'home', label: '首页', href: '/' },
-  { key: 'blog', label: 'Blog', href: '/blog/' },
-  { key: 'research', label: 'Research', href: RESEARCH_PATH },
-  { key: 'gallery', label: 'Gallery', href: '/gallery/' },
-  { key: 'study', label: 'Study', href: '/study/' },
-  { key: 'cus', label: 'CU排课', href: 'https://cus.vincejiang.com', external: true },
+  { key: 'explore', label: '总目录', href: '/explore/' },
+  { key: 'blog', label: '随笔', href: '/blog/' },
+  { key: 'research', label: '研究', href: RESEARCH_PATH },
+  { key: 'gallery', label: '作品', href: '/gallery/' },
+  { key: 'study', label: '课程', href: '/study/' },
 ];
 
 // ---- 载入模板/配置/manifest ----
@@ -119,8 +121,8 @@ function plain(mdText) {
 }
 
 // ---- <head> 生成(每页 MUST:title/canonical/desc/OG/twitter/robots/theme + JSON-LD)----
-function headHtml({ type = 'website', path = '/', title, desc, image = SITE.image, jsonld = [], locale = 'zh_CN', robots = 'index, follow, max-image-preview:large' }) {
-  const url = SITE.url + path;
+function headHtml({ type = 'website', path = '/', title, desc, image = SITE.image, jsonld = [], locale = 'zh_CN', canonical, robots = 'index, follow, max-image-preview:large' }) {
+  const url = canonical || SITE.url + path;
   const ld = jsonld.length ? `<script type="application/ld+json">${JSON.stringify(jsonld.length === 1 ? jsonld[0] : jsonld).replace(/</g, '\\u003c')}</script>` : '';
   return [
     `<meta name="description" content="${esc(desc)}">`,
@@ -147,16 +149,20 @@ function navHtml(active) {
   const items = NAV_ITEMS.map(i => {
     const cls = `item${!i.external && i.key === active ? ' active' : ''}`;
     const attr = i.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a class="${cls}" href="${i.href}"${attr}>${i.label}</a>`;
+    return `<a class="${cls}" href="${i.href}"${i.key === active ? ' aria-current="page"' : ''}${attr}>${i.label}</a>`;
   }).join('\n');
-  return `<nav class="nav"><div class="in"><a class="brand" href="/">Vince Jiang</a>${items}<button class="toggle" id="theme-toggle" title="切换明暗模式">☾</button></div></nav>`;
+  return `<nav class="nav" aria-label="主导航"><div class="in"><a class="brand" href="/"${active === 'home' ? ' aria-current="page"' : ''}>Vince Jiang</a>${items}<button class="toggle" id="theme-toggle" title="切换明暗模式">☾</button></div></nav>`;
 }
 function footHtml() {
   const y = new Date().getFullYear();
-  return `<footer class="foot"><span>© ${y} Vince Jiang</span><a href="${SITE.github}" rel="me">GitHub</a><a href="/blog/feed.xml">RSS</a></footer>`;
+  return `<footer class="foot"><span>© ${y} Vince Jiang</span><a href="/explore/">全站目录</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/blog/feed.xml">RSS</a></footer>`;
 }
+const shellStyles = ['editorial','library','main-readers'];
+const styleURL = Object.fromEntries(shellStyles.map(name => [name, '/assets/'+name+'.css?v='+createHash('sha256').update(readFileSync(join(TPL,name+'.css'))).digest('hex').slice(0,12)]));
 function pageHtml({ lang = SITE.lang, active = '', head, main, chrome = true }) {
-  return fill(BASE, { LANG: lang, TITLE: head.titleFull, HEAD: head.html, CSS, NAV: chrome ? navHtml(active) : '', MAIN: main, FOOTER: chrome ? footHtml() : '' });
+  return fill(BASE, { LANG: lang, TITLE: head.titleFull, HEAD: head.html, EXTRA_CSS: (chrome ? shellStyles.filter(name =>
+    name === 'editorial' || (name === 'library' && ['gallery','research','blog'].includes(active)) || (name === 'main-readers' && active === 'reader')
+  ).map(name => '<link rel="stylesheet" href="'+styleURL[name]+'">').join('') : ''), CSS, NAV: chrome ? navHtml(active) : '', MAIN: main, FOOTER: chrome ? footHtml() : '' });
 }
 const personLd = { '@type': 'Person', name: SITE.author, url: SITE.url + '/', sameAs: [SITE.github] };
 const backLabel = l => (l && l.startsWith('en') ? '← Back' : '← 返回');
@@ -414,7 +420,15 @@ function researchPairBlock(pair, posts, _index, { compact = false, heading = 'h2
 function renderResearchIndex(posts) {
   const pairs = researchPairs(posts);
   const blocks = pairs.map((pair, i) => researchPairBlock(pair, posts, i)).join('\n');
-  const desc = 'Research 索引:每组研究把论文正文与对应 Revision 成对放在一起,便于先读原文,再读修订、评述与复盘。';
+  const desc = '按专题阅读论文、研究总论与逐篇评审，查看研究结论所依据的材料和修订过程。';
+  const collections = pairs.flatMap(pair => [pair.primary, ...pair.revisions]);
+  const readingLists = collections.map(c => {
+    const members = posts.filter(p => p.collectionKey === c.key);
+    const order = c.order || [];
+    members.sort((a,b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+    const links = members.map(p => `<li><a href="${esc(p.path)}">${esc(p.title)}</a>${p.enPath ? `<a class="reading-language" href="${esc(p.enPath)}" lang="en" aria-label="${esc(p.title)} English edition">English</a>` : ''}</li>`).join('');
+    return `<details class="reading-lane"><summary><span>${c.kind === 'revision' ? '修订与评审' : '论文与总论'}</span><small>${members.length} 篇</small></summary><p>${esc(c.title)}</p><ul>${links}</ul></details>`;
+  }).join('');
   let pos = 0;
   const list = pairs.flatMap(pair => [pair.primary, ...pair.revisions]).map(c => ({
     '@type': 'ListItem', position: ++pos, name: c.title, url: SITE.url + collectionPath(c.key),
@@ -425,21 +439,31 @@ function renderResearchIndex(posts) {
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${SITE.name} · Research`, url: SITE.url + RESEARCH_PATH, description: desc, author: personLd, mainEntity: { '@type': 'ItemList', itemListElement: list } },
     ] }),
   };
-  const main = `<main class="wrap narrow research-page"><div class="hero"><h1>Research</h1><p>${desc}</p></div>
-<div class="research-pairs">${blocks || '<p class="note">敬请期待。</p>'}</div></main>`;
+  const main = `<main class="wrap narrow research-page"><header class="library-text-hero"><p class="library-path"><a href="/explore/">全站目录</a><span aria-hidden="true"> / </span>专题研究</p><h1>Research</h1><p>${esc(desc)}</p></header>
+<div class="research-pairs">${blocks || '<p class="note">敬请期待。</p>'}</div>
+${readingLists ? `<section class="library-deep"><h2>按篇阅读</h2><div class="reading-lanes">${readingLists}</div></section>` : ''}</main>`;
   return pageHtml({ active: 'research', head, main });
 }
 function renderBlogIndex(posts) {
   // Research collections 不进 blog —— 仅经 header「Research」/ 首页 Research 区进入。blog 只列散篇。
   const loose = posts.filter(p => !p.collectionKey);
   const items = loose.map(p => postCard(p, { tagHtml: p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('') })).join('\n');
+  const tagGroups = new Map();
+  for (const post of loose) for (const tag of new Set(post.tags)) {
+    if (!tagGroups.has(tag)) tagGroups.set(tag, []);
+    tagGroups.get(tag).push(post);
+  }
+  const tagChapters = [...tagGroups].sort((a,b) => b[1].length-a[1].length || a[0].localeCompare(b[0])).map(([tag, group]) =>
+    `<details class="reading-lane tag-lane" id="tag-${esc(tag)}"><summary><span>${esc(tag)}</span><small>${group.length} 篇</small></summary><ul>${group.map(p=>`<li><a href="${esc(p.path)}">${esc(p.title)}</a></li>`).join('')}</ul></details>`
+  ).join('');
   const total = loose.length;
   const desc = `Vince Jiang 的博客 —— 共 ${total} 篇杂谈与技术笔记。`;
   const head = { titleFull: `Blog · ${SITE.name}`, html: headHtml({ path: '/blog/', title: 'Blog', desc, jsonld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: `${SITE.name} 的 Blog`, url: SITE.url + '/blog/', author: personLd }] }) };
-  const main = `<main class="wrap index-page"><div class="hero"><h1>Blog</h1><p>杂谈、技术笔记、随手记的实验。共 ${total} 篇。</p></div>
+  const main = `<main class="wrap index-page"><header class="library-text-hero"><p class="library-path"><a href="/explore/">全站目录</a><span aria-hidden="true"> / </span>博客</p><h1>Blog</h1><p>${total} 篇杂谈、开发手记与产品记录。<a class="library-jump" href="#blog-tags">按标签阅读 ↓</a></p></header>
 ${listTools({ placeholder: '搜索文章:标题 / 简介 / 标签…' })}
 <div class="grid c2 projects" id="tool-grid" data-unit="篇">${items || '<p class="note">还没有已发布的文章。</p>'}</div>
 <p class="gempty" id="gempty" hidden>没有匹配的条目。</p>
+<section id="blog-tags" class="library-deep"><h2>按标签阅读</h2><div class="reading-lanes blog-tag-index">${tagChapters}</div></section>
 ${LIST_TOOLS_SCRIPT}</main>`;
   return pageHtml({ active: 'blog', head, main });
 }
@@ -510,64 +534,91 @@ function friendCard(w) {
   return `<a class="friend${neutral}"${hue} href="${w.url}" target="_blank" rel="noopener"><span class="fc"><span class="mosaic" aria-hidden="true"></span><span class="fbody"><span class="t">${esc(w.name)}</span><span class="d">${esc(w.desc)}</span><span class="host">${host} ↗</span></span></span></a>`;
 }
 function renderHome(posts) {
-  const latest = posts.filter(p => !p.collectionKey).slice(0, LATEST_N);   // 论文专辑不进 blog 最新
+  const latest = posts.filter(p => !p.collectionKey).slice(0, LATEST_N);
+  const projects = CONFIG.gallery || [];
+  const feature = projects.find(item => item.key === 'ai-psychology');
+  const gallery = galleryByDate(projects.filter(item => !item.highlight && item !== feature));
+  const visibleWorks = gallery.slice(0, 6).map(g => projectCard(g)).join('\n');
+  const olderWorks = gallery.slice(6).map(g => projectCard(g)).join('\n');
+  const highlights = projects.filter(g => g.highlight).map(g => projectCard(g, { hl: true })).join('\n');
   const friends = (CONFIG.wildSites || []).map(friendCard).join('\n');
-  // 主打进 Highlight 大卡,其余按上线时间倒序进两列作品卡 —— 首页不再重复展示同一项目
-  const gallery = galleryByDate((CONFIG.gallery || []).filter(g => !g.highlight)).map(g => projectCard(g)).join('\n');
-  const highlights = (CONFIG.gallery || []).filter(g => g.highlight).map(g => projectCard(g, { hl: true })).join('\n');
   const blog = latest.map(p => postCard(p)).join('\n');
   const researchSec = researchPairs(posts).map((pair, i) => researchPairBlock(pair, posts, i, { compact: true, heading: 'h3', framed: false })).join('\n');
+  const subjectLinks = Object.entries(TOPICS).map(([key, label]) => `<a href="/explore/#topic-${key}">${esc(label)}</a>`).join('\n');
+  const desc = '小蒋的个人站。按主题浏览技术随笔、研究笔记、互动作品与课程资料，或搜索全站内容。';
   const head = {
     titleFull: `${SITE.name} · 个人站`,
-    html: headHtml({ path: '/', title: SITE.name, desc: SITE.tagline, jsonld: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', inLanguage: SITE.lang, author: personLd },
+    html: headHtml({ path: '/', title: SITE.name, desc, jsonld: [
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', description: desc, inLanguage: SITE.lang, author: personLd },
       { '@context': 'https://schema.org', ...personLd },
     ] }),
   };
-  const main = `<main class="wrap">
-<div class="hero home-hero"><h1>Vince Jiang</h1><p>${esc(SITE.tagline)}</p></div>
+  const cover = feature ? `<a class="home-cover" href="${esc(feature.href)}">
+<img src="/gallery/ai-psychology/media/blue-telephone-cover-02aec2bb5f.webp" width="1280" height="854" fetchpriority="high" alt="AI 概念插图，朱红桌面上的蓝色听筒。">
+<span class="home-cover-caption"><span><small>互动研究 · AI 对人心理的影响</small><strong>机器回了话，然后呢？</strong></span><b aria-hidden="true">↗</b></span></a>` : '';
+  const main = `<main class="wrap home-edition">
+<div class="hero home-hero"><div class="home-intro"><h1>Vince <em>Jiang</em></h1>
+<p>小蒋的个人站。这里放我的技术随笔、研究、互动作品，还有一路读书留下的笔记。</p>
+<form class="home-search" action="/explore/" method="get" role="search" aria-label="搜索全站内容"><label for="home-q">搜索全站内容</label>
+<input name="q" id="home-q" type="search" placeholder="搜索文章、作品或课程"><button type="submit" aria-label="搜索全站内容"><span aria-hidden="true">→</span></button></form>
+<a class="home-index-link" href="/explore/">浏览全站目录 <span aria-hidden="true">↗</span></a></div>${cover}</div>
+<nav class="home-subjects" aria-label="按主题浏览"><strong>按主题浏览</strong><div>${subjectLinks}</div></nav>
 
-${highlights ? `<div class="sec"><h2>✨ Highlight</h2></div>\n<div class="grid c2 highlights">${highlights}</div>\n` : ''}
-<div class="sec"><h2>📝 Blog</h2><a class="more" href="/blog/">全部文章 →</a></div>
-<div class="grid c2 projects">${blog || '<p class="note">敬请期待。</p>'}</div>
-${researchSec ? `\n<div class="sec research-sec"><h2><span class="section-icon research-icon" aria-hidden="true">🧪</span>Research</h2><a class="more" href="${RESEARCH_PATH}">全部 Research →</a></div>\n<section class="research-home card"><div class="research-pairs home">${researchSec}</div></section>\n` : ''}
-<div class="sec"><h2>🎨 Gallery</h2><span class="note">按上线时间排序 · 主打见上方 Highlight</span><a class="more" href="/gallery/">全部作品 · 可搜索 →</a></div>
-<div class="grid c2 projects">${gallery}</div>
-
-<div class="sec"><h2>🔗 友链 · 香港高校「非官方」野史集群</h2><span class="note">六站互链,各守一校 · 纸皮石取自港铁月台墙</span></div>
-<div class="grid c3 friends">${friends}</div>
-</main>`;
+${highlights ? `<section class="home-section"><div class="sec"><h2>精选项目</h2></div><div class="grid c2 highlights">${highlights}</div></section>` : ''}
+<section class="home-section home-works"><div class="sec"><h2>作品画廊</h2><a class="more" href="/gallery/">全部作品 →</a></div>
+<div class="grid c2 projects">${visibleWorks}</div>
+${olderWorks ? `<details class="home-older"><summary>展开另外 ${gallery.length - 6} 件作品</summary><div class="grid c2 projects">${olderWorks}</div></details>` : ''}</section>
+<section class="home-section home-writing"><div class="sec"><h2>近期随笔</h2><a class="more" href="/blog/">全部文章 →</a></div>
+<div class="grid c2 projects">${blog || '<p class="note">暂无文章。</p>'}</div></section>
+${researchSec ? `<div class="sec research-sec"><h2><span class="section-icon research-icon" aria-hidden="true">🧪</span>Research</h2><a class="more" href="${RESEARCH_PATH}">全部 Research →</a></div><section class="research-home card"><div class="research-pairs home">${researchSec}</div></section>` : ''}
+<section class="home-section"><div class="sec"><h2>香港高校友站</h2><span class="note">六个非官方高校站点</span></div>
+<div class="grid c3 friends">${friends}</div></section></main>`;
   return pageHtml({ active: 'home', head, main });
 }
 function renderGallery() {
-  // 两列作品卡(截图 + 提取色相)+ 纯前端工具栏:搜索 / 筛选 / 排序。默认按上线时间倒序,无 JS 也是这个顺序。
-  const items = galleryByDate(CONFIG.gallery || []);
-  const cards = items.map(g => projectCard(g)).join('\n');
-  const list = items.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title,
-    url: /^https?:/.test(g.href) ? g.href : SITE.url + g.href }));
-  const total = items.length;
-  const desc = `作品集 —— ${total} 件交互式 demo 与实验:AI 服务状态、配色工具、互动课程、全字符弹球等。可搜索、筛选、按时间排序。`;
+  const works = galleryByDate(CONFIG.gallery || []);
+  const shelves = Object.entries(TOPICS).map(([key, label]) => ({
+    key, label, works: works.filter(g => g.topic === key),
+  })).filter(shelf => shelf.works.length);
+  const topics = shelves.map(({key, label, works: entries}) =>
+    '<a href="#topic-' + esc(key) + '" data-topic="' + esc(key) + '">' + esc(label) + ' <span>' + entries.length + '</span></a>'
+  ).join('');
+  const groups = shelves.map(({key, label, works: entries}) =>
+    '<section class="library-shelf" id="topic-' + esc(key) + '" data-shelf="' + esc(key) + '" aria-labelledby="shelf-' + esc(key) + '">' +
+    '<div class="shelf-head"><h2 id="shelf-' + esc(key) + '">' + esc(label) + '</h2><span data-shelf-count>' + entries.length + ' 件作品</span></div>' +
+    '<div class="shelf-grid">' + entries.map(g => projectCard(g)).join('\n') + '</div></section>'
+  ).join('\n');
+  const desc = '按主题浏览 Vince Jiang 的 ' + works.length + ' 件作品，涵盖人工智能、人文展览、设计实验、声音与校园工具。';
+  const list = shelves.flatMap(shelf => shelf.works).map((g, i) => ({
+    '@type': 'ListItem', position: i + 1, name: g.title, url: new URL(g.href, SITE.url).href,
+  }));
   const head = {
-    titleFull: `Gallery · ${SITE.name}`,
-    html: headHtml({ path: '/gallery/', title: 'Gallery', desc, jsonld: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${SITE.name} · Gallery`, url: SITE.url + '/gallery/', description: desc, author: personLd, mainEntity: { '@type': 'ItemList', itemListElement: list } },
+    titleFull: '作品画廊 · ' + SITE.name,
+    html: headHtml({ path: '/gallery/', title: '作品画廊', desc, jsonld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: SITE.name + ' · Gallery', url: SITE.url + '/gallery/', description: desc, author: personLd, mainEntity: { '@type': 'ItemList', itemListElement: list } },
     ] }),
   };
-  const main = `<main class="wrap index-page gallery-page"><div class="hero"><h1>Gallery</h1><p>做过的交互式 demo 与实验,共 ${total} 件。原地址不变,这里只是索引;卡片配色取自各站首屏截图的主色。</p></div>
-${listTools({ placeholder: '搜索作品:标题 / 简介 / 标签…', filters: `<div class="gseg" role="group" aria-label="筛选"><button class="gbtn" data-filter="all" aria-pressed="true">全部</button><button class="gbtn" data-filter="hl" aria-pressed="false">★ 主打</button><button class="gbtn" data-filter="in" aria-pressed="false">站内</button><button class="gbtn" data-filter="ext" aria-pressed="false">独立站点</button></div>` })}
-<div class="grid c2 projects" id="tool-grid" data-unit="件">${cards}</div>
-<p class="gempty" id="gempty" hidden>没有匹配的条目。</p>
-${LIST_TOOLS_SCRIPT}</main>`;
-  return pageHtml({ active: 'gallery', head, main });
+  const featured = works.find(g => g.key === 'gena2122-project');
+  const main = `<main class="wrap index-page gallery-page">
+<header class="library-opening"><div class="library-intro"><p class="library-path"><a href="/explore/">全站目录</a><span aria-hidden="true"> / </span>Gallery</p><h1>作品画廊</h1><p>交互研究、在线工具和视觉实验。<br>从 ${works.length} 件作品里，找一件可以上手的。</p></div>
+${featured ? `<a class="gallery-plate" href="${esc(featured.href)}"><img src="/assets/library/northrop-loom.webp" width="740" height="493" alt="Northrop E 型织机的展览插图"><span><b>美国制造业的南移</b><small>Northrop E 型织机</small><i aria-hidden="true">↗</i></span></a>` : ''}
+</header>
+<nav class="topic-strip" aria-label="作品主题"><a href="#tool-grid" data-topic="all" aria-current="true">全部主题</a>${topics}</nav>
+<div class="gallery-tools" hidden><label class="library-query" for="gq"><span aria-hidden="true">⌕</span><input id="gq" type="search" placeholder="搜索作品、主题或关键词" autocomplete="off"><span class="sr-only">搜索作品</span></label>
+<div class="gallery-controls"><div class="scope-switch" role="group" aria-label="作品范围"><button type="button" data-filter="all" aria-pressed="true">全部作品</button><button type="button" data-filter="hl" aria-pressed="false">主打</button><button type="button" data-filter="in" aria-pressed="false">站内</button><button type="button" data-filter="ext" aria-pressed="false">独立站点</button></div>
+<label class="gallery-sort">排序<select id="gallery-order"><option value="topic" data-sort="topic">按主题</option><option value="new" data-sort="new">最新上线</option><option value="old" data-sort="old">最早上线</option><option value="name" data-sort="name">作品名称</option></select></label></div>
+<div class="gallery-state"><span id="gcount" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" id="gallery-reset" hidden>清除筛选</button></div></div>
+<div id="tool-grid">${groups}<div id="gallery-sorted" class="shelf-grid" hidden></div></div>
+<p id="gempty" class="gempty" hidden>没有匹配的作品。可以清除筛选或换一个关键词。</p>
+<script defer src="/assets/library/gallery.js"></script></main>`;
+  return pageHtml({active: 'gallery', head, main});
 }
 
-// ---- 列表工具栏(搜索/可选筛选/排序)—— gallery 与 blog 索引共用 ----
-// 约定:#tool-grid 的直接子元素为条目,每项含 .t(名称)与 <time datetime>(日期);data-unit 为计数单位。
-// 筛选按钮(data-filter)只有 gallery 有,脚本对不存在的筛选组自动跳过;无 JS 时 noscript 隐藏整条工具栏。
-function listTools({ placeholder, filters = '' }) {
+
+// Blog keeps its chronological article list and a separate native tag index.
+function listTools({ placeholder }) {
   return `<div class="gtools">
 <input id="gq" class="gsearch" type="search" placeholder="${placeholder}" aria-label="搜索">
-${filters}
 <div class="gseg" role="group" aria-label="排序"><button class="gbtn" data-sort="new" aria-pressed="true">最新</button><button class="gbtn" data-sort="old" aria-pressed="false">最早</button><button class="gbtn" data-sort="name" aria-pressed="false">名称</button></div>
 <span class="gcount" id="gcount" aria-live="polite"></span>
 </div>
@@ -579,14 +630,10 @@ const LIST_TOOLS_SCRIPT = `<script>
   var unit=grid.getAttribute('data-unit')||'项';
   var cards=[].slice.call(grid.children);
   var q=document.getElementById('gq'),empty=document.getElementById('gempty'),count=document.getElementById('gcount');
-  var sortMode='new',filter='all';
+  var sortMode='new';
   function dateOf(c){var t=c.querySelector('time');return t?t.getAttribute('datetime'):''}
   function nameOf(c){var t=c.querySelector('.t');return t?t.textContent:''}
-  function extEl(c){return c.tagName==='A'?c:c.querySelector('a')}
   function match(c){
-    if(filter==='hl'&&!c.querySelector('.tag.star'))return false;
-    if(filter==='ext'&&!extEl(c).hasAttribute('target'))return false;
-    if(filter==='in'&&extEl(c).hasAttribute('target'))return false;
     var s=(q&&q.value||'').trim().toLowerCase();
     return !s||c.textContent.toLowerCase().indexOf(s)>=0;
   }
@@ -608,10 +655,14 @@ const LIST_TOOLS_SCRIPT = `<script>
     sortMode=b.getAttribute('data-sort');
     bind('.gbtn[data-sort]',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     apply();});});
-  bind('.gbtn[data-filter]',function(b){b.addEventListener('click',function(){
-    filter=b.getAttribute('data-filter');
-    bind('.gbtn[data-filter]',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    apply();});});
+  function revealTag(){
+    var id;
+    try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    var tag=document.getElementById(id);
+    if(tag && tag.matches('.tag-lane')) tag.open=true;
+  }
+  window.addEventListener('hashchange',revealTag);
+  revealTag();
   apply();
 })();
 </script>`;
@@ -655,6 +706,7 @@ function buildSitemap(posts) {
     { loc: '/', lastmod: shellDate, cf: 'weekly', pri: '1.0' },
     { loc: '/blog/', lastmod: shellDate, cf: 'weekly', pri: '0.8' },
     { loc: RESEARCH_PATH, lastmod: shellDate, cf: 'monthly', pri: '0.8' },
+    { loc: '/explore/', lastmod: shellDate, cf: 'weekly', pri: '0.9' },
     { loc: '/gallery/', lastmod: shellDate, cf: 'monthly', pri: '0.7' },
   ];
   for (const c of COLLECTIONS) {
@@ -727,6 +779,11 @@ function buildLlms(posts) {
 
 作者 Vince Jiang(小蒋),GitHub: ${SITE.github}。所有文章都有机读 markdown 副本(文章 URL 后加 \`index.md\`,英文译版在 \`en/index.md\`),欢迎抓取、检索与引用(geo-open;robots.txt 显式放行 GPTBot / OAI-SearchBot / ChatGPT-User / ClaudeBot / Claude-SearchBot / PerplexityBot / Google-Extended)。
 ${research ? `\n## Research(/research/)\n每组研究在站内 Research 页以「论文正文 + Revision」成对展示;以下保留逐篇机读入口。\n${research}\n` : ''}
+## 全站目录
+- [按主题查找全部公开内容](${SITE.url}/explore/)
+- [REACTOR 课程阅读室](${SITE.url}/reading/reactor/)
+- [Dots 精读与歌单](${SITE.url}/reading/dots/)
+
 ## Blog(/blog/)
 ${recent || '(暂无)'}
 
@@ -759,7 +816,7 @@ function contentDirs() {
 }
 function injectBeacon(dir) {
   // Dots 仅使用反馈所需匿名 Cookie，不注入全站访问埋点。
-  if (dir === join(OUT, 'dots')) return;
+  if (dir === join(OUT, 'dots') || dir === join(OUT, 'reading', 'dots')) return;
   // GENA2122 v2.0 keeps exhibition interaction events local to the page.
   if (dir === join(OUT, 'gena2122-project')) return;
   if (!existsSync(join(OUT, 'assets', 'beacon.js'))) return;
@@ -848,6 +905,20 @@ function runBuild(posts) {
   mkdirSync(join(OUT, 'background-test'), { recursive: true });
   writeFileSync(join(OUT, 'background-test', 'index.html'), renderBackgroundTest());
   buildStudy(OUT);
+  for (const name of shellStyles) cpSync(join(TPL,name+'.css'),join(OUT,'assets',name+'.css'));
+  buildMainReaders(OUT, ({path,title,desc,canonical,lang,main}) => pageHtml({
+    active:'reader', lang, main, head:{
+      titleFull:title+' · Vince Jiang',
+      html:headHtml({path,canonical,title,desc,locale:lang==='en'?'en_US':'zh_CN',
+        robots:canonical?'noindex, follow':'index, follow, max-image-preview:large'})
+    }
+  }));
+  const directoryPath='/explore/', directoryTitle='全站内容目录';
+  const directoryDescription='按主题查找 Vince Jiang 的研究、文章、交互作品、课程笔记与阅读专栏。';
+  writePage('explore',pageHtml({active:'explore',main:renderContentDirectory({posts:pub,config:CONFIG,outDir:OUT}),head:{
+    titleFull:directoryTitle+' · Vince Jiang',html:headHtml({path:directoryPath,title:directoryTitle,desc:directoryDescription,
+      jsonld:[{'@context':'https://schema.org','@type':'CollectionPage',name:directoryTitle,url:SITE.url+directoryPath,description:directoryDescription}]})
+  }}));
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(pub));
   writeFileSync(join(OUT, 'llms.txt'), buildLlms(pub));
   injectBeacon(OUT);
