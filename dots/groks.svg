@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="groks-mark-title">
+  <title id="groks-mark-title">groks. 标记</title>
+  <rect width="64" height="64" rx="14" fill="#17191f"/>
+  <path d="M15 18h34" stroke="#f3efe6" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M15 27h18" stroke="#f3efe6" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+  <circle cx="42" cy="45" r="10" fill="#2858e8"/>
+</svg>

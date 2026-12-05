@@ -3,8 +3,8 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {safeArtwork} from '../dots/media.mjs';
 
-// 公开 kind。hn / music 保持原契约；四栏简报使用 models / cuhk / politics / sophia。
-export const KINDS=['hn','music','models','cuhk','politics','sophia'];
+// 公开 kind。hn / music 留在归档；首页简报是 models / cuhk / sophia。
+export const KINDS=['hn','music','models','cuhk','sophia'];
 const keys=(value,allowed)=>{assert(value&&typeof value==='object'&&!Array.isArray(value));for(const k of Object.keys(value))assert(allowed.includes(k),`不允许的公开字段: ${k}`);};
 const text=(value)=>assert(typeof value==='string'&&value.trim().length>0,'缺少正文/标题');
 const date=(value)=>{assert(/^\d{4}-\d{2}-\d{2}$/.test(value),'日期格式');assert(new Date(value).toISOString().slice(0,10)===value,'日期无效');};

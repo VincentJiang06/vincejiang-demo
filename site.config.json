@@ -138,11 +138,11 @@
     },
     {
       "key": "dots",
-      "title": "Dots · Mandy 的云朵书桌",
+      "title": "groks.",
       "href": "https://dots.vincejiang.com/",
       "date": "2026-10-01",
-      "desc": "四栏公开简报：模型动态、港中大工程与 CSE、蒋中正、Sophia。往期精读和歌单仍可回看。",
-      "badge": "四栏简报",
+      "desc": "模型动态、港中大沙田工程与 CSE、Sophia。往期精读和歌单仍可回看。",
+      "badge": "公开简报",
       "hue": null,
       "topic": "audio"
     },

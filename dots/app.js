@@ -1,27 +1,58 @@
 import {FeedbackState} from './feedback-state.mjs';
 import {safeArtwork} from './media.mjs';
 // 所有内容用 textContent 装配；外部 URL 仅允许 HTTPS，不执行内容中的 HTML。
-let catalog; const feedback=new FeedbackState(); let activeFilter='all'; let search=''; let timer;
+const MARK='/groks.svg';
+let catalog;
+const feedback=new FeedbackState();
+let activeFilter='all';
+let search='';
+let timer;
 const $=s=>document.querySelector(s);
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function link(text,href,cls){const a=el('a',cls,text);a.href=href;return a;}
 function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch{return null;}}
-function toast(s){$('#toast').textContent=s;$('#toast').classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('visible'),4000);}
+function toast(s){const node=$('#toast');node.textContent=s;node.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('visible'),4000);}
 const KIND={
- models:{label:'模型动态',unit:'条',mark:'✦',sub:'每日约 21:00。模型与评测简报，保留来源。'},
- cuhk:{label:'CUHK info',unit:'条',mark:'⌂',sub:'港中大沙田本部，工程学院与 CSE。'},
- politics:{label:'蒋中正',unit:'条',mark:'▣',sub:'工作日大陆时政简报。没有公开期次时这里保持空白。'},
- sophia:{label:'Sophia',unit:'则',mark:'☰',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
- hn:{label:'每日精读',unit:'篇',mark:'↗',sub:'十个阅读入口，保留证据、争议与自己的判断。'},
- music:{label:'每周歌单',unit:'首',mark:'♫',sub:'以华语为主，也给陌生的声音留一个位置。'}
+ models:{label:'模型动态',unit:'条',index:'01',sub:'模型与评测简报。保留来源，事实以所链原文为准。'},
+ cuhk:{label:'CUHK info',unit:'条',index:'02',sub:'港中大沙田本部，工程学院与计算机科学与工程学系。'},
+ sophia:{label:'Sophia',unit:'则',index:'03',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
+ hn:{label:'每日精读',unit:'篇',index:'',sub:'十个阅读入口，保留证据、争议与判断。'},
+ music:{label:'每周歌单',unit:'首',index:'',sub:'以华语为主，也给陌生的声音留一个位置。'}
 };
-const BOARD=['models','cuhk','politics','sophia'];
-const POLITICS_EMPTY='目前没有公开期次。下一期工作日简报预计在 2026-12-07 前后、北京时间约 08:00。';
-function latest(kind){return catalog.editions.filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date)||0)[0];}
-function heading(title,sub){const wrap=el('div');const h=el('div','view-heading');h.append(el('h2','',title));wrap.append(h);if(sub)wrap.append(el('p','section-subtitle',sub));return wrap;}
-function editionList(editions){const wrap=el('div','edition-list');for(const e of editions){const meta=KIND[e.kind];const a=link('',`#edition/${e.id}`,'edition-link');a.append(el('span','edition-kind',meta.mark));const copy=el('div');copy.append(el('p','edition-meta',`${e.date} · ${meta.label} · ${e.items.length} ${meta.unit}`),el('h3','',e.title));a.append(copy,el('span','arrow','↗'));wrap.append(a);}return wrap;}
-function empty(kind){const box=el('div','empty');const img=el('img');img.src='/mandy.svg';img.alt='';const text=el('div');text.append(el('h3','',kind==='music'?'下一首好歌，还在路上。':'新的书签，还在整理。'),el('p','',kind==='music'?'正式歌单会出现在这里。每周日香港时间 19:00 左右，计划更新。':'正式精读会出现在这里。每日香港时间 10:00，计划更新。'));text.append(link('先看看内容会长什么样 →',`#edition/sample-${kind}`,'sample-link'));box.append(img,text);return box;}
-function privacy(){const box=el('div','reading');box.append(heading('关于这张云朵书桌','Dots 公开四栏简报，并保留往期精读与歌单。'));for(const [h,t] of [['内容与来源','模型动态保留日期与来源。港中大资讯写明汇总日期，并在各条里保留原发布日期。Sophia 只留下面向读者的文字，不附外部链接。蒋中正在没有公开期次时保持空白，不补写内容。往期精读与歌单仍可在归档阅读。这里不发布个人完整音乐库、原始听歌记录、账户信息或内部笔记。'],['匿名反馈','点击反馈后，本浏览器会保存一个仅本站使用、90 天有效的随机匿名 Cookie，用来避免同一浏览器重复计票。点赞和点踩互斥，爱心可以单独选择，再点一次可撤回。它不验证身份，也不能阻止清理 Cookie 或换设备重复投票。'],['存储与防刷','服务器保存随机浏览器标识、条目编号、选择和最后更新时间，不存姓名、邮箱、原始 IP 或自由文本。网络地址仅用于内存中的短时限流。Cloudflare 和现有服务器访问日志仍按基础设施原有策略处理。公开接口只提供条目汇总，不公开浏览器标识或个人投票明细。'],['反馈如何被看见','反馈提交成功后立即持久化并更新计数；可见页面约每 30 秒刷新一次公共计数。它不会自动唤醒助手。后续整理时可读取累计反馈，但匿名热度不会被当成你的个人偏好。'],['不想保留反馈？','重新打开对应条目，点击已选反馈即可撤回。清理 Cookie 只移除浏览器识别，不能撤回此前服务器上的匿名选择。本站不做跨站身份关联。']]){box.append(el('h3','',h),el('p','prose',t));}return box;}
+const BOARD=['models','cuhk','sophia'];
+function published(){return catalog.editions.filter(e=>KIND[e.kind]);}
+function latest(kind){return published().filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date))[0];}
+function heading(title,sub){const wrap=el('header','page-head');wrap.append(el('h1','',title));if(sub)wrap.append(el('p','dek',sub));return wrap;}
+function dateLink(edition){const a=link('',`#edition/${edition.id}`,'desk-date');const time=el('time','',edition.date);time.dateTime=edition.date;a.append(time);a.setAttribute('aria-label',`${edition.date} 的全文`);return a;}
+function editionList(editions){
+ const ul=el('ul','edition-list');
+ for(const e of editions){
+  const meta=KIND[e.kind];const li=el('li');const a=link('',`#edition/${e.id}`,'edition-link');
+  a.append(el('time','edition-date',e.date),el('span','edition-kind',meta.label),el('span','edition-title',e.title),el('span','edition-count',`${e.items.length} ${meta.unit}`));
+  a.querySelector('time').dateTime=e.date;li.append(a);ul.append(li);
+ }
+ return ul;
+}
+function emptyArchive(kind){
+ const box=el('div','desk-empty');const img=el('img');img.src=MARK;img.width=45;img.height=45;img.alt='groks. 标记';
+ const text=el('div');
+ text.append(el('h2','',kind==='music'?'下一首好歌，还在路上。':'新的书签，还在整理。'),el('p','',kind==='music'?'正式歌单会出现在这里。每周日香港时间 19:00 左右，计划更新。':'正式精读会出现在这里。每日香港时间 10:00，计划更新。'));
+ text.append(link('先看看内容会长什么样 →',`#edition/sample-${kind}`,'quiet-link'));
+ box.append(img,text);return box;
+}
+function emptyDesk(){const box=el('div','desk-empty');box.append(el('h2','','还没有公开期次'),el('p','','这一栏会在有审校后的内容时更新。'));return box;}
+function privacy(){
+ const box=el('div','reading');
+ box.append(heading('关于与隐私','groks. 公开三则简报，并保留往期精读与歌单。'));
+ for(const [h,t] of [
+  ['内容与来源','模型动态保留日期与来源。港中大资讯写明汇总日期，并在各条里保留原发布日期。Sophia 只留下面向读者的文字，不附外部链接。往期精读与歌单仍可在归档阅读。这里不发布个人完整音乐库、原始听歌记录、账户信息或内部笔记。'],
+  ['匿名反馈','点击反馈后，本浏览器会保存一个仅本站使用、90 天有效的随机匿名 Cookie，用来避免同一浏览器重复计票。点赞和点踩互斥，爱心可以单独选择，再点一次可撤回。它不验证身份，也不能阻止清理 Cookie 或换设备重复投票。'],
+  ['存储与防刷','服务器保存随机浏览器标识、条目编号、选择和最后更新时间，不存姓名、邮箱、原始 IP 或自由文本。网络地址仅用于内存中的短时限流。Cloudflare 和现有服务器访问日志仍按基础设施原有策略处理。公开接口只提供条目汇总，不公开浏览器标识或个人投票明细。'],
+  ['反馈如何被看见','反馈提交成功后立即持久化并更新计数；可见页面约每 30 秒刷新一次公共计数。它不会自动唤醒助手。后续整理时可读取累计反馈，但匿名热度不会被当成你的个人偏好。'],
+  ['不想保留反馈？','重新打开对应条目，点击已选反馈即可撤回。清理 Cookie 只移除浏览器识别，不能撤回此前服务器上的匿名选择。本站不做跨站身份关联。']
+ ]) box.append(el('h2','',h),el('p','prose',t));
+ return box;
+}
 const iconPaths={up:'M7 21H3V10h4m0 0 5-7c1-1 3 0 2.5 2L14 9h5a2 2 0 0 1 2 2l-1 7a3 3 0 0 1-3 3H7V10Z',down:'M7 3H3v11h4m0 0 5 7c1 1 3 0 2.5-2L14 15h5a2 2 0 0 0 2-2l-1-7a3 3 0 0 0-3-3H7v11Z',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z'};
 function reactionGroup(item){
  const row=el('div','reactions feedback-control');row.setAttribute('role','group');row.setAttribute('aria-label',`对“${item.title}”的反馈`);
@@ -32,8 +63,10 @@ function reactionGroup(item){
    const request=feedback.begin(item.id,type);if(!request)return;paint();
    try{const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error(r.status===429?'稍微慢一点，过一会儿再试。':'暂时没有记上，请稍后重试。');feedback.complete(item.id,await r.json());toast(request.value?'已保存。':'已撤回。');}
    catch(e){feedback.rollback(item.id);toast((e instanceof TypeError||e.name==='TimeoutError')?'连接中断，未确认保存，请重试。':e.message);}finally{paint();}
-  });row.append(b);
- }return row;
+  });
+  row.append(b);
+ }
+ return row;
 }
 function paint(){document.querySelectorAll('.reaction').forEach(b=>{
  const data=feedback.data.items[b.dataset.item], count=b.querySelector('.count'), next=data?String(data.counts[b.dataset.reaction]||0):'—', pressed=String(!!data?.mine?.[b.dataset.reaction]);
@@ -43,43 +76,154 @@ function paint(){document.querySelectorAll('.reaction').forEach(b=>{
 });}
 async function refresh(){const token=feedback.readToken();try{const r=await fetch('/api/feedback',{cache:'no-store'});if(!r.ok)throw Error();if(feedback.applySnapshot(await r.json(),token))paint();}catch{if(!Object.keys(feedback.data.items).length){paint();toast('暂时无法读取反馈计数，请稍后重试。');}}}
 function sourceLinks(item){const sources=el('div','sources');let n=0;for(const source of item.sources||[]){const url=safeURL(source.url);if(!url)continue;const a=link(source.label+' ↗',url);a.target='_blank';a.rel='noopener noreferrer';sources.append(a);n++;}return n?sources:null;}
+function proseBlocks(parent, blocks){const prose=el('div','prose');for(const block of blocks){if(block.heading)prose.append(el('h3','',block.heading));prose.append(el('p','',block.text));}parent.append(prose);}
+function takeaway(item){if(!item.takeaway)return null;const note=el('p','takeaway');note.append(el('span','takeaway-label','判断'));note.append(document.createTextNode(item.takeaway));return note;}
 function trackCard(item,i){
  const card=el('article','record-card');card.id=item.id;const details=el('details','record-details'), summary=el('summary','record-front');
- const art=el('span','record-art');art.setAttribute('aria-hidden','true');const vinyl=el('span','vinyl');vinyl.append(el('span','vinyl-label','dots'));const sleeve=el('span','record-sleeve');const fallback=el('span','cover-fallback',item.artist?.slice(0,2)||'♫');sleeve.append(fallback);
+ const art=el('span','record-art');art.setAttribute('aria-hidden','true');const vinyl=el('span','vinyl');vinyl.append(el('span','vinyl-label','g.'));const sleeve=el('span','record-sleeve');const fallback=el('span','cover-fallback',item.artist?.slice(0,2)||'♫');sleeve.append(fallback);
  const src=safeArtwork(item.artwork);if(src){const img=el('img');img.src=src;img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.remove(),{once:true});sleeve.append(img);}art.append(vinyl,sleeve);
  const copy=el('span','record-copy');copy.append(el('span','record-number',`${String(i+1).padStart(2,'0')} / ${item.category==='本期重点'?'精选':'SIDE B'}`),el('span','record-title',item.title),el('span','record-artist',item.artist||''),el('span','record-open','＋ 曲目笔记'));summary.append(art,copy);details.append(summary);
- const notes=el('div','record-notes');notes.append(el('p','track-album',`${item.album||''} · ${item.releaseDate||''}`));for(const block of item.body){if(block.heading)notes.append(el('h4','',block.heading));notes.append(el('p','',block.text));}if(item.takeaway)notes.append(el('p','',item.takeaway));details.append(notes);card.append(details);
+ const notes=el('div','record-notes');notes.append(el('p','track-album',`${item.album||''} · ${item.releaseDate||''}`));for(const block of item.body){if(block.heading)notes.append(el('h3','',block.heading));notes.append(el('p','',block.text));}const judged=takeaway(item);if(judged)notes.append(judged);details.append(notes);card.append(details);
  const controls=el('div','record-controls'), source=item.sources[0];if(source&&safeURL(source.url)){const a=link('Apple Music ↗',source.url,'listen-link');a.target='_blank';a.rel='noopener noreferrer';controls.append(a);}controls.append(reactionGroup(item));card.append(controls);return card;
 }
-function readEdition(e){const meta=KIND[e.kind];const wrap=el('div','reading');wrap.append(link('← 回到'+meta.label,`#${e.kind}`,'back'),el('p','eyebrow',e.sample?'STRUCTURE PREVIEW':`${e.date} · ${meta.label}`),el('h2','',e.title));const repeated=e.kind==='sophia'&&e.items.some(item=>item.body.some(block=>block.text.includes(e.intro)));if(!repeated)wrap.append(el('p','intro',e.intro));if(e.note)wrap.append(el('p','section-subtitle',e.note));if(e.sample)wrap.append(el('div','sample-banner','版式示例 · 以下不是实际新闻或选曲，反馈仅用于示例。'));const toc=el('nav','toc');toc.setAttribute('aria-label','本期目录');const ol=el('ol');e.items.forEach(item=>{const li=el('li');const a=link(item.title,`#edition/${e.id}`);a.addEventListener('click',ev=>{ev.preventDefault();document.getElementById(item.id).scrollIntoView({behavior:'smooth'});});li.append(a);ol.append(li);});toc.append(ol);wrap.append(toc);e.items.forEach((item,i)=>{if(e.kind==='music'){wrap.append(trackCard(item,i));return;}const article=el('article','article');article.id=item.id;article.append(el('div','article-kicker',`${String(i+1).padStart(2,'0')} / ${item.category||meta.label}`),el('h3','',item.title));if(item.artist)article.append(el('p','artist',`${item.artist} · ${item.album||''}`));if(item.releaseDate)article.append(el('p','edition-meta',`发行 ${item.releaseDate}${item.durationMs?' · '+Math.floor(item.durationMs/60000)+':'+String(Math.floor(item.durationMs/1000)%60).padStart(2,'0'):''}`));const prose=el('div','prose');item.body.forEach(block=>{if(block.heading)prose.append(el('h4','',block.heading));prose.append(el('p','',block.text));});article.append(prose);if(item.takeaway)article.append(el('div','takeaway','Mandy 的判断 · '+item.takeaway));const sources=sourceLinks(item);if(sources)article.append(sources);article.append(reactionGroup(item));wrap.append(article);});return wrap;}
-function briefCard(item){const card=el('article','news-item');card.id=item.id;if(item.category)card.append(el('p','item-meta',item.category));card.append(el('h3','',item.title));const prose=el('div','prose');for(const block of item.body){if(block.heading)prose.append(el('h4','',block.heading));prose.append(el('p','',block.text));}card.append(prose);const sources=sourceLinks(item);if(sources)card.append(sources);card.append(reactionGroup(item));return card;}
-function sophiaCard(item){const card=el('article','hexagram');card.id=item.id;for(const block of item.body)card.append(el('p','',block.text));card.append(reactionGroup(item));return card;}
-function emptyBoard(kind){const box=el('div','empty');const text=el('div');if(kind==='politics')text.append(el('h3','','还没有公开简报'),el('p','',POLITICS_EMPTY));else text.append(el('h3','','还没有公开期次'),el('p','','这一栏会在有审校后的内容时更新。'));box.append(text);return box;}
-function botSection(kind){
- const meta=KIND[kind];const section=el('section','bot-section bot-'+kind);section.id='board-'+kind;section.setAttribute('aria-labelledby','board-heading-'+kind);
- const edition=latest(kind);const h=el('div','feed-heading');const h2=el('h2','',meta.label);h2.id='board-heading-'+kind;h.append(h2);
- if(edition)h.append(link(edition.date+' →',`#edition/${edition.id}`,'feed-date'));else h.append(el('span','feed-date',kind==='politics'?'工作日上午':'尚未发布'));
- section.append(h);
- if(!edition){section.append(emptyBoard(kind));return section;}
- if(kind!=='sophia')section.append(el('p','feed-intro',edition.intro));
- if(kind==='sophia')edition.items.forEach(item=>section.append(sophiaCard(item)));else edition.items.forEach(item=>section.append(briefCard(item)));
- if(edition.note)section.append(el('p','reading-boundary',edition.note));
- if(catalog.editions.filter(e=>e.kind===kind).length>1)section.append(link('查看这一栏的往期 →',`#${kind}`,'sample-link'));
+function piece(item,i,mode){
+ const article=el('article',mode==='lead'?'lead-piece':mode==='brief'?'brief':'piece');article.id=item.id;
+ if(item.category)article.append(el('p','kicker',item.category));else if(mode==='piece')article.append(el('p','kicker',String(i+1).padStart(2,'0')));
+ article.append(el(mode==='piece'?'h2':'h3','',item.title));
+ if(item.artist)article.append(el('p','byline',`${item.artist} · ${item.album||''}`));
+ if(item.releaseDate)article.append(el('p','edition-meta',`发行 ${item.releaseDate}${item.durationMs?' · '+Math.floor(item.durationMs/60000)+':'+String(Math.floor(item.durationMs/1000)%60).padStart(2,'0'):''}`));
+ proseBlocks(article,item.body);const judged=takeaway(item);if(judged)article.append(judged);const sources=sourceLinks(item);if(sources)article.append(sources);article.append(reactionGroup(item));return article;
+}
+function letter(item){const article=el('article','letter');article.id=item.id;for(const block of item.body){if(block.heading)article.append(el('h3','',block.heading));article.append(el('p','',block.text));}article.append(reactionGroup(item));return article;}
+function deskHead(kind, edition, page){
+ const meta=KIND[kind];const head=el('header','desk-head');const title=el(page?'h1':'h2');title.id='heading-'+kind;
+ const index=el('span','desk-index',meta.index);index.setAttribute('aria-hidden','true');title.append(index,document.createTextNode(meta.label));head.append(title);
+ if(edition)head.append(dateLink(edition));return head;
+}
+function modelsDesk(edition, page){
+ const section=el('section','desk desk-models');if(!page)section.id='board-models';section.setAttribute('aria-labelledby','heading-models');section.append(deskHead('models',edition,page));
+ if(!edition){section.append(emptyDesk());return section;}
+ section.append(el('p','dek',edition.intro));
+ edition.items.forEach((item,i)=>section.append(piece(item,i,i===0?'lead':'brief')));
+ if(edition.note)section.append(el('p','boundary',edition.note));
  return section;
 }
-function homeView(){
- const outer=el('div','daily-home');const title=el('div','daily-heading');const titleText=el('div');titleText.append(el('p','eyebrow','FOUR DESKS'),el('h1','','四栏简报'));title.append(titleText,el('p','quiet','模型动态、港中大资讯、蒋中正、Sophia。往期精读和歌单在归档。'));outer.append(title);
- const jump=el('nav','board-jump');jump.setAttribute('aria-label','四栏');
- for(const kind of BOARD){const edition=latest(kind);const a=link('',`#board-${kind}`,'board-jump-card bot-'+kind);a.append(el('span','board-jump-kicker',KIND[kind].label),el('span','board-jump-status',edition?edition.date:'暂无期次'));a.addEventListener('click',ev=>{const target=document.getElementById('board-'+kind);if(!target)return;ev.preventDefault();target.scrollIntoView();history.replaceState(null,'','#board-'+kind);});jump.append(a);}
- outer.append(jump);const board=el('div','bot-board');for(const kind of BOARD)board.append(botSection(kind));outer.append(board);
- const strip=el('p','archive-strip');strip.append('往期精读与歌单仍在归档');
- const hn=latest('hn'), music=latest('music');
- if(hn){strip.append(' · ');strip.append(link(`${hn.date} 精读`,`#edition/${hn.id}`));}
- if(music){strip.append(' · ');strip.append(link(`${music.date} 歌单`,`#edition/${music.id}`));}
- strip.append(' · ');strip.append(link('全部归档','#archive'));outer.append(strip);return outer;
+function sophiaDesk(edition, page){
+ const section=el('section','desk desk-sophia');if(!page)section.id='board-sophia';section.setAttribute('aria-labelledby','heading-sophia');section.append(deskHead('sophia',edition,page));
+ if(!edition){section.append(emptyDesk());return section;}
+ edition.items.forEach(item=>section.append(letter(item)));
+ const older=published().filter(e=>e.kind==='sophia'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(!page&&older){const a=link(older.date,`#edition/${older.id}`,'quiet-link');a.setAttribute('aria-label',`另一则 ${older.date}`);section.append(a);}
+ return section;
 }
-function render(){if(!catalog)return;const raw=location.hash.slice(1)||'home';const boardJump=raw.startsWith('board-')&&BOARD.includes(raw.slice(6))?raw.slice(6):'';const path=boardJump?'home':raw;const view=$('#view');view.replaceChildren();const isHome=path==='home';$('#hero').hidden=true;$('#desk').hidden=true;document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(path===a.dataset.nav)a.setAttribute('aria-current','page');});if(path.startsWith('edition/')){const e=[...catalog.editions,...catalog.examples].find(x=>x.id===path.slice(8));view.append(e?readEdition(e):heading('这页还没有找到','可以从往期归档重新打开。'));document.title=e?`${e.title} · Dots`:'找不到这一页 · Dots';}else if(isHome){view.append(homeView());document.title='Dots · 四栏简报';if(boardJump)requestAnimationFrame(()=>document.getElementById('board-'+boardJump)?.scrollIntoView());}else if(path==='privacy'){view.append(privacy());document.title='关于与隐私 · Dots';}else if(path==='archive'){view.append(heading('往期归档','四栏简报、每日精读和每周歌单都留在这里。'));const input=el('input','search');input.type='search';input.placeholder='搜索标题或正文';input.setAttribute('aria-label','搜索归档');input.value=search;const filters=el('div','filters');const results=el('div');const update=()=>{const entries=catalog.editions.filter(e=>(activeFilter==='all'||e.kind===activeFilter)&&JSON.stringify(e).toLowerCase().includes(search.toLowerCase()));results.replaceChildren(entries.length?editionList(entries):el('p','section-subtitle','没有找到这一页，换个词试试。'));};input.addEventListener('input',()=>{search=input.value;update();});for(const [key,label] of [['all','全部'],['models','模型动态'],['cuhk','CUHK info'],['politics','蒋中正'],['sophia','Sophia'],['hn','每日精读'],['music','每周歌单']]){const b=el('button','filter',label);b.setAttribute('aria-pressed',String(activeFilter===key));b.addEventListener('click',()=>{activeFilter=key;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();});filters.append(b);}view.append(input,filters,results);update();document.title='往期归档 · Dots';}else if(KIND[path]){const meta=KIND[path];const entries=catalog.editions.filter(e=>e.kind===path).sort((a,b)=>b.date.localeCompare(a.date));view.append(heading(meta.label,meta.sub));view.append(entries.length?editionList(entries):BOARD.includes(path)?emptyBoard(path):empty(path));document.title=`${meta.label} · Dots`;}else{view.append(heading('这页还没有找到','可以从首页或往期归档重新打开。'));document.title='找不到这一页 · Dots';}paint();refresh();}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});fetch('/content/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{catalog=data;render();}).catch(()=>{$('#view').replaceChildren(heading('书桌暂时没打开','请刷新页面重试，内容仍会保留在这里。'));});setInterval(()=>{if(!document.hidden)refresh();},30000);
-
-// 跳过导航只移动焦点，不把正文锚点当作内容路由。
-document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();document.getElementById('content').focus();document.getElementById('content').scrollIntoView();});
+function cuhkDesk(edition, page){
+ const section=el('section','desk desk-cuhk');if(!page)section.id='board-cuhk';section.setAttribute('aria-labelledby','heading-cuhk');section.append(deskHead('cuhk',edition,page));
+ if(!edition){section.append(emptyDesk());return section;}
+ section.append(el('p','dek',edition.intro));
+ const list=el('ol','gazette');
+ edition.items.forEach((item,i)=>{
+  const li=el('li','gazette-item');li.id=item.id;const top=el('div','gazette-top');top.append(el('span','gazette-no',String(i+1).padStart(2,'0')),el('h3','',item.title));li.append(top);
+  if(item.category)li.append(el('p','kicker',item.category));proseBlocks(li,item.body);const sources=sourceLinks(item);if(sources)li.append(sources);li.append(reactionGroup(item));list.append(li);
+ });
+ section.append(list);if(edition.note)section.append(el('p','boundary',edition.note));return section;
+}
+function desk(kind, edition, page){if(kind==='models')return modelsDesk(edition,page);if(kind==='sophia')return sophiaDesk(edition,page);return cuhkDesk(edition,page);}
+function archiveStrip(){
+ const p=el('p','archive-strip');p.append(document.createTextNode('往期精读与歌单仍在归档'));
+ const hn=latest('hn'), music=latest('music');
+ if(hn){p.append(document.createTextNode(' · '));p.append(link(`${hn.date} 精读`,`#edition/${hn.id}`));}
+ if(music){p.append(document.createTextNode(' · '));p.append(link(`${music.date} 歌单`,`#edition/${music.id}`));}
+ p.append(document.createTextNode(' · '));p.append(link('全部归档','#archive'));return p;
+}
+function homeModels(edition){
+ const section=el('section','desk desk-models');section.id='board-models';section.setAttribute('aria-labelledby','heading-models');section.append(deskHead('models',edition,false));
+ const rest=el('div','model-rest');
+ if(!edition){section.append(emptyDesk());return {lead:section,rest};}
+ section.append(el('p','dek',edition.intro),piece(edition.items[0],0,'lead'));
+ edition.items.slice(1).forEach((item,i)=>rest.append(piece(item,i+1,'brief')));
+ if(edition.note)rest.append(el('p','boundary',edition.note));
+ return {lead:section,rest};
+}
+function homeView(){
+ const outer=el('div','issue');const dates=BOARD.map(kind=>latest(kind)?.date).filter(Boolean).sort();const issueDate=dates[dates.length-1]||'';
+ const head=el('header','issue-head');head.append(el('p','eyebrow','公开简报 · 香港'));
+ const h1=el('h1','issue-date');if(issueDate){const time=el('time','',issueDate);time.dateTime=issueDate;h1.append(time);}else h1.textContent='groks.';
+ head.append(h1,el('p','dek','模型动态、港中大资讯，与一则 Sophia。往期精读和歌单在归档。'));
+ const jump=el('nav','issue-jump');jump.setAttribute('aria-label','本期栏目');
+ for(const kind of BOARD){
+  const a=link(KIND[kind].label,`#board-${kind}`);
+  a.addEventListener('click',ev=>{const target=document.getElementById('board-'+kind);if(!target)return;ev.preventDefault();target.scrollIntoView();history.replaceState(null,'','#board-'+kind);});
+  jump.append(a);
+ }
+ head.append(jump);outer.append(head);
+ const models=homeModels(latest('models'));
+ const folio=el('div','folio');const lead=el('div','folio-lead');lead.append(models.lead);const side=el('div','folio-side');side.append(sophiaDesk(latest('sophia'),false));folio.append(lead,side);
+ outer.append(folio,models.rest,cuhkDesk(latest('cuhk'),false),archiveStrip());return outer;
+}
+function readEdition(e){
+ const meta=KIND[e.kind];const wrap=el('div',`reading reading-${e.kind}`);
+ wrap.append(link('← '+meta.label,`#${e.kind}`,'quiet-link'),el('p','eyebrow',e.sample?'版式示例':`${e.date} · ${meta.label}`));
+ const h1=el('h1','',e.title);wrap.append(h1);
+ const repeated=e.kind==='sophia'&&e.items.some(item=>item.body.some(block=>block.text.includes(e.intro)));
+ if(!repeated)wrap.append(el('p','dek',e.intro));
+ if(e.note)wrap.append(el('p','boundary',e.note));
+ if(e.sample)wrap.append(el('div','sample-banner','版式示例 · 以下不是实际新闻或选曲，反馈仅用于示例。'));
+ if(e.items.length>1&&e.kind!=='music'){
+  const toc=el('nav','toc');toc.setAttribute('aria-label','本期目录');const ol=el('ol');
+  e.items.forEach(item=>{const li=el('li');const a=link(item.title,`#${item.id}`);a.addEventListener('click',ev=>{ev.preventDefault();document.getElementById(item.id)?.scrollIntoView({behavior:'smooth',block:'start'});});li.append(a);ol.append(li);});
+  toc.append(ol);wrap.append(toc);
+ }
+ e.items.forEach((item,i)=>{
+  if(e.kind==='music'){wrap.append(trackCard(item,i));return;}
+  if(e.kind==='sophia'){wrap.append(letter(item));return;}
+  wrap.append(piece(item,i,'piece'));
+ });
+ return wrap;
+}
+function columnView(kind){
+ const meta=KIND[kind];const entries=published().filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date));const wrap=el('div','column-page');
+ if(!entries.length){wrap.append(heading(meta.label,meta.sub),BOARD.includes(kind)?emptyDesk():emptyArchive(kind));return wrap;}
+ if(!BOARD.includes(kind)){wrap.append(heading(meta.label,meta.sub),editionList(entries));return wrap;}
+ wrap.append(desk(kind,entries[0],true));
+ if(entries.length>1){const older=el('section','older');older.append(el('h2','','更早'),editionList(entries.slice(1)));wrap.append(older);}
+ return wrap;
+}
+function render(){
+ if(!catalog)return;
+ const raw=location.hash.slice(1)||'home';
+ const boardJump=raw.startsWith('board-')&&BOARD.includes(raw.slice(6))?raw.slice(6):'';
+ const path=boardJump?'home':raw;
+ const view=$('#view');view.replaceChildren();
+ let current=path;
+ if(path.startsWith('edition/')){
+  const found=[...catalog.editions,...catalog.examples].find(x=>x.id===path.slice(8));
+  const e=found&&KIND[found.kind]?found:null;
+  view.append(e?readEdition(e):heading('这页还没有找到','可以从归档重新打开。'));
+  document.title=e?`${e.title} · groks.`:'找不到这一页 · groks.';
+  current=e?e.kind:'';
+ }else if(path==='home'){
+  view.append(homeView());document.title='groks.';
+  if(boardJump)requestAnimationFrame(()=>document.getElementById('board-'+boardJump)?.scrollIntoView());
+  current='';
+ }else if(path==='privacy'){view.append(privacy());document.title='关于与隐私 · groks.';}
+ else if(path==='archive'){
+  view.append(heading('归档','三则简报、每日精读和每周歌单都留在这里。'));
+  const input=el('input','search');input.type='search';input.placeholder='搜索标题或正文';input.setAttribute('aria-label','搜索归档');input.value=search;
+  const filters=el('div','filters');const results=el('div');
+  const update=()=>{const entries=published().filter(e=>(activeFilter==='all'||e.kind===activeFilter)&&JSON.stringify(e).toLowerCase().includes(search.toLowerCase()));results.replaceChildren(entries.length?editionList(entries):el('p','dek','没有找到这一页，换个词试试。'));};
+  input.addEventListener('input',()=>{search=input.value;update();});
+  for(const [key,label] of [['all','全部'],['models','模型动态'],['cuhk','CUHK info'],['sophia','Sophia'],['hn','每日精读'],['music','每周歌单']]){
+   const b=el('button','filter',label);b.type='button';b.setAttribute('aria-pressed',String(activeFilter===key));
+   b.addEventListener('click',()=>{activeFilter=key;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();});
+   filters.append(b);
+  }
+  view.append(input,filters,results);update();document.title='归档 · groks.';
+ }else if(KIND[path]){view.append(columnView(path));document.title=`${KIND[path].label} · groks.`;}
+ else{view.append(heading('这页还没有找到','可以从首页或归档重新打开。'));document.title='找不到这一页 · groks.';current='';}
+ document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(current&&current===a.dataset.nav)a.setAttribute('aria-current','page');});
+ paint();refresh();
+}
+window.addEventListener('hashchange',()=>{render();if(!location.hash.startsWith('#board-'))window.scrollTo(0,0);});
+fetch('/content/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{catalog=data;render();}).catch(()=>{$('#view').replaceChildren(heading('这一期暂时没有打开','请刷新页面重试。内容仍会留在这里。'));});
+setInterval(()=>{if(!document.hidden)refresh();},30000);
+document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();const content=document.getElementById('content');content.focus();content.scrollIntoView();});
