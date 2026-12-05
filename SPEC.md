@@ -280,13 +280,14 @@ docker build -t svc-vincejiang . && docker run --rm -p 8080:80 svc-vincejiang
 curl -s localhost:8080/health          # → ok
 ```
 
-## 14. Dots — Mandy 的云朵书桌（2026-10-01）
+## 14. groks
 
 - 独立公开子域 `https://dots.vincejiang.com`；静态源 `dots/` 随当前网站镜像发布，nginx 专用 server root。已有 wildcard Tunnel/Traefik 已可到达，无需新 DNS/隧道/凭证。
 - 旧浏览器若把上线前根路径的 301 缓存为跳主站，可打开 `https://dots.vincejiang.com/refresh`：此专用入口发送 `Clear-Site-Data: "cache"` 与 no-store，再 302 到已确认可访问的 `/index.html`。只请求清当前 HTTPS origin 的缓存，不清 Cookie/DOM storage；不支持该头的浏览器仍可使用 `/index.html` 或带版本参数的入口。不得用全站 Cookie 清理或改无关 Cloudflare 规则解决。
-- 角色：钴蓝云朵、黑色画师帽、大竖胶囊眼与白色高光，云内少量笔触和星点；首页是四栏简报，无大 Hero；不依赖远程头像或过期签名 URL。Dots 不注入本站 analytics beacon。
-- 构建 `tools/dots-build.mjs` 从同一已验证内容生成 `/editions/` 与 `/editions/<id>/`：完整正文、香港日期、来源链接和 CollectionPage 数据均来自正式期次，不发布 examples。首页 HTML 含可抓取的四栏目录，JS 启动后换成互动四栏；页脚保留文章目录链接。静态期次提供返回互动版的入口，不加载反馈或分析脚本。Dots 独立生成 robots.txt 与 sitemap.xml；CDN 附加的 robots 规则仍需线上检查。
-- 内容真源 `dots/content/index.json`，`dots.content/1`，香港日期。首页四栏为模型动态、CUHK info、蒋中正、Sophia；每日 HN 十篇与每周歌单保留在 `/editions/` 和归档，不删除。正文以纯文本段落渲染；公开字段白名单由 `tools/dots-validate.mjs` 校验。内容只能包含审校后的公开材料。
+- 公开名称是 groks.。字标是紧排重体 `groks` 加蓝色句点，页眉、页脚和静态期次同一处理：`.brand{font-size:29px;font-weight:800;letter-spacing:-1.7px}`，`.brand-dot{color:#2858e8}`。不换成通用锁形标志。
+- 标记是 `dots/groks.svg`：约 45px，放在字标旁，并用作 favicon。图形是黑底短行加一枚 `#2858e8` 句点，SVG 带 `<title>groks. 标记</title>`。不使用远程头像，不注入本站 analytics beacon，不新增第三方字体或统计。
+- 构建 `tools/dots-build.mjs` 从同一已验证内容生成 `/editions/` 与 `/editions/<id>/`：完整正文、香港日期、来源链接和 CollectionPage 数据均来自正式期次，不发布 examples。首页 HTML 含可抓取的三栏目录，JS 启动后换成互动版；页脚保留文章目录链接。静态期次提供返回互动版的入口，不加载反馈或分析脚本。Dots 独立生成 robots.txt 与 sitemap.xml；CDN 附加的 robots 规则仍需线上检查。
+- 内容真源 `dots/content/index.json`，`dots.content/1`，香港日期。首页三栏为模型动态、CUHK info、Sophia，版式各自不同，不合成一条信息流。每日 HN 十篇与每周歌单保留在 `/editions/` 和归档，不删除。正文以纯文本段落渲染；公开字段白名单由 `tools/dots-validate.mjs` 校验。内容只能包含审校后的公开材料。
 - 发布时间由调用方现有任务管理：每日香港 10:00、周日香港 19:00 左右。本仓库没有新增内容调度，也不能自行读取 ChatGPT 聊天。
 - `node tools/dots-publish.mjs /path/to/edition.json` 导入已审校单期；修订保留期次和条目 ID。`node tools/dots-validate.mjs` 校验；仅提交 `dots/content/index.json`，推 `main` 即运行现有 CI。
 - 反馈服务 `tools/dots-service/` 构建同一 GHCR package 的 `feedback-<sha>` 镜像。`platform` 新增 `svc-dots-feedback` 和 `dots-feedback` 持久卷；仅 `Host(dots.vincejiang.com) && PathPrefix(/api/)`，优先级 1100，无宿主机公开端口。不改 status/cus 等服务。
@@ -301,7 +302,7 @@ curl -s localhost:8080/health          # → ok
 
 ### 14.1 精读与唱片架 UI 契约
 
-- HN 首页用 `preview`（可选；默认正文首段）作短预览，展开完整剩余段落；独立期次保留全部正文。首次十篇各四节，保持原 ID 与排序。
+- HN 期次在独立页保留全部正文；`preview` 若存在可作摘要。首次十篇各四节，保持原 ID 与排序。首页不再把精读当成主栏。
 - 音乐 `artwork` 可选，只接受 `https://is1-ssl.mzstatic.com/image/thumb/.../320x320bb.jpg` 固定图片地址，无查询参数。需人工核验曲目/专辑匹配；字段白名单不等于内容真实性核验。图片失败显示艺人文字封套，链接和介绍仍可用。
 - 唱片架使用 CSS 透视、封套侧边、唱片和层板阴影；原生 details/summary 支持触屏与键盘。减少动态效果设置关闭倾斜和动画。必要阅读局限留在期次正文/说明，重复功能介绍移到关于页。
 - `dots/feedback.css` 为独立 SVG 反馈组件，`feedback-state.mjs` 管理乐观更新、同条目 pending、失败回滚、排除写入前已开始的旧读取；后台回执才提示保存完成。公开 API 契约不变。请求超时提示未确认，后续读服务器状态收敛。
@@ -309,20 +310,23 @@ curl -s localhost:8080/health          # → ok
 
 - 构建在新拷贝的 Dots 产物中为 JS/CSS/SVG 及两个模块 import 加同一 SHA256 内容版本参数；资源内容变化即换 URL，不依赖访问者清理旧版缓存。源码不写死版本。HTML 和资源继续发送 no-cache 以复核；新页面引用版本 URL，避开此前已永久缓存的无版本资产。
 
-### 14.2 四栏简报（2026-12-05）
+### 14.2 三栏简报（2026-12-05）
 
-首页同时展示四个独立栏目，而不是把全部期次混成一条信息流。导航和归档筛选使用同一组 kind：
+首页同时展示三个独立栏目，而不是把全部期次混成一条信息流，也不是等宽看板。导航和归档筛选使用同一组 kind：
 
 | kind | 公开名称 | 契约 |
 | --- | --- | --- |
-| `models` | 模型动态 | 每日约 21:00。条目数量不固定，每条须有 HTTPS 来源。不要求 Hacker News 链接。 |
-| `cuhk` | CUHK info | 港中大沙田本部工程学院与 CSE。期次日期是汇总日；条目原发布日期留在 `category` 或正文。每条须有 HTTPS 来源。 |
-| `politics` | 蒋中正 | 工作日大陆时政简报。没有审校期次时不发布占位条目，页面只显示下一次预计时间。 |
-| `sophia` | Sophia | 每日一则面向读者的文字。正式条目的 `sources` 必须为空，不发明外部占卜链接。公开页不写幸运数字、分数或推导过程。 |
+| `models` | 模型动态 | 每日约 21:00。首页主栏：导语、第一条作头条，其余为短文。条目数量不固定，每条须有 HTTPS 来源。不要求 Hacker News 链接。 |
+| `cuhk` | CUHK info | 港中大沙田本部工程学院与 CSE。通栏编号公报。期次日期是汇总日；条目原发布日期留在 `category` 或正文。每条须有 HTTPS 来源。 |
+| `sophia` | Sophia | 侧栏静读，只用面向读者的文字。正式条目的 `sources` 必须为空。公开页不写幸运数字、分数或推导过程。 |
 | `hn` | 每日精读 | 归档。正式期次仍须十篇，且每篇保留 `news.ycombinator.com` 讨论。 |
 | `music` | 每周歌单 | 归档。正式曲目仍须 Apple Music 链接与核验封面规则。 |
 
-香港与北京同为 UTC+8。模型动态正文里的「北京时间」和蒋中正空白态的「北京时间约 08:00」按简报自身的时间窗口书写，不另造时差。`node tools/dots-publish.mjs` 可导入上述新 kind；已发布期次仍不得改 kind、日期或条目 ID。主站目录按 kind 分到人工智能、校园或人文，不再把非歌单期次一律标成科技精读。
+公开 kind 只有上表五类。`node tools/dots-publish.mjs` 可导入这些 kind；已发布期次仍不得改 kind、日期或条目 ID。主站目录按 kind 分到人工智能、校园或人文，不再把非歌单期次一律标成科技精读。
+
+香港与北京同为 UTC+8。模型动态正文里的「北京时间」按简报自身的时间窗口书写，不另造时差。
+
+版式用系统字体栈：界面是苹方 / 冬青黑 / Noto Sans CJK / 微软雅黑，正文是宋体 / Noto Serif CJK，不加载远程字体。纸色 `#f3efe6`，字色 `#1c1915`，句点蓝 `#2858e8`。正文仍用 textContent 与既有 HTTPS 校验。
 
 ## 15. Study 课程笔记
 

@@ -22,7 +22,7 @@ test('pending blocks duplicate clicks and stale polling; failed requests restore
  assert.equal(s.applySnapshot({items:{}},oldRead),false);assert.equal(s.applySnapshot(before,s.readToken()),true);
  assert.equal(s.begin('unknown','up'),null);
 });
-test('board editions keep verified dates, an honest politics gap, and the old archive',()=>{
+test('board editions keep verified dates and the old archive',()=>{
  const data=content();
  assert.equal(validate(data).editions,8);
  const by=(kind,date)=>data.editions.find(e=>e.kind===kind&&e.date===date);
@@ -42,6 +42,9 @@ test('board editions keep verified dates, an honest politics gap, and the old ar
  assert.equal(data.editions.filter(e=>e.kind==='hn').length,3);
  assert.equal(data.editions.find(e=>e.id==='hn-2026-10-03').items.length,10);
  assert.equal(data.editions.find(e=>e.id==='music-2026-10-01').items.length,10);
+ const rejected=content();
+ rejected.editions.push({id:'politics-2026-12-07',kind:'politics',date:'2026-12-07',title:'不公开',intro:'不公开',items:[{id:'politics-2026-12-07-a',title:'不公开',body:[{text:'不公开'}],sources:[{label:'来源',url:'https://example.com/'}]}]});
+ assert.throws(()=>validate(rejected),/未知类型/);
 });
 test('hn still requires ten items and a HN link; sophia stays sourceless; models may be shorter',()=>{
  const hn=content();hn.editions.find(e=>e.kind==='hn').items.pop();assert.throws(()=>validate(hn),/十篇/);
@@ -49,23 +52,29 @@ test('hn still requires ten items and a HN link; sophia stays sourceless; models
  const sophia=content();sophia.editions.find(e=>e.kind==='sophia').items[0].sources=[{label:'外部',url:'https://example.com/fortune'}];assert.throws(()=>validate(sophia),/Sophia/);
  const bare=content();bare.editions.find(e=>e.kind==='models').items[0].sources=[];assert.throws(()=>validate(bare),/来源/);
 });
-test('static pages render four sections, the politics gap, and the old editions',()=>{
+test('static pages render three sections, the wordmark, and the old editions',()=>{
  const root=mkdtempSync(join(tmpdir(),'dots-board-'));
  try{
   const dir=join(root,'dots');cpSync(new URL('../dots/',import.meta.url),dir,{recursive:true});buildDots(dir);
   const home=readFileSync(join(dir,'index.html'),'utf8');
-  for(const name of ['模型动态','CUHK info','蒋中正','Sophia'])assert.ok(home.includes('>'+name+'<'),name);
-  assert.ok(home.includes('目前没有公开期次。下一期工作日简报预计在 2026-12-07 前后、北京时间约 08:00。'));
+  for(const name of ['模型动态','CUHK info','Sophia'])assert.ok(home.includes('>'+name+'<'),name);
+  assert.match(home,/groks<span class="brand-dot">\.<\/span>/);
+  assert.match(home,/\/groks\.svg/);
+  assert.doesNotMatch(home,/mandy\.svg|蒋中正|四栏/);
   assert.ok(home.includes('/editions/hn-2026-10-03/'));
   assert.ok(home.includes('/editions/music-2026-10-01/'));
   assert.ok(home.includes('href="/editions/"'));
   assert.doesNotMatch(home,/beacon\.js/);
+  const index=readFileSync(join(dir,'editions/index.html'),'utf8');
+  assert.doesNotMatch(index,/蒋中正|mandy\.svg/);
+  assert.match(index,/groks<span class="brand-dot">\.<\/span>/);
   const sophia=readFileSync(join(dir,'editions/sophia-2026-12-05/index.html'),'utf8');
   assert.match(sophia,/不是预测/);
   assert.doesNotMatch(sophia,/<h3>来源<\/h3>/);
   assert.doesNotMatch(sophia,/beacon\.js|<script[^>]+src=/);
   const archive=readFileSync(join(dir,'editions/hn-2026-10-03/index.html'),'utf8');
   assert.match(archive,/news\.ycombinator\.com/);
+  assert.doesNotMatch(archive,/mandy\.svg|beacon\.js/);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test('artwork allows only normalized Apple catalog CDN images; other public fields remain gated',()=>{

@@ -1,6 +1,18 @@
-.static-reading{max-width:880px;margin:36px auto;padding:0 24px;line-height:1.85;overflow-wrap:anywhere}
-.static-reading h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.35}
-.static-reading h2{line-height:1.5;margin-top:2em}
-.static-reading article{border-top:1px solid #d8dce5;margin-top:2.5rem;padding-top:1rem}
-.static-reading a{text-decoration:underline;text-underline-offset:3px}
-.static-reading li{margin:.7em 0}.static-reading p{margin:1em 0}
+/* 静态期次与无脚本首页共用同一套字标和栏式。这里只补正文节奏。 */
+.static-reading{padding-top:12px;padding-bottom:72px}
+.static-reading.static-wide{width:min(1120px,calc(100% - 32px))}
+.static-reading:not(.static-wide){width:min(46rem,calc(100% - 32px))}
+.static-reading h1,.issue-head h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.03em;line-height:1.2}
+.issue-head h1{font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.05}
+.static-reading .piece{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line);scroll-margin-top:96px}
+.static-reading .piece h2{margin:6px 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,2.5vw,1.9rem);letter-spacing:-.02em;line-height:1.35}
+.static-reading .piece.letter h2{font-size:1.2rem}
+.static-reading .sources{list-style:none;padding:0}
+.static-reading li{margin:.35em 0}
+.edition-groups .desk-head{margin-top:36px}
+.edition-index{list-style:none;margin:0;padding:0}
+.edition-index>li{padding:14px 0;border-top:1px solid var(--line);line-height:1.6}
+.edition-index a{color:var(--link);font-family:var(--serif);font-size:1.15rem;text-decoration:underline;text-underline-offset:3px}
+.edition-index p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.static-reading .lead-piece h3 a,.static-reading .brief h3 a,.static-reading .gazette-item h3 a{text-decoration:underline;text-underline-offset:3px}
+.skip:focus{top:12px}
