@@ -783,7 +783,7 @@ ${research ? `\n## Research(/research/)\n每组研究在站内 Research 页以�
 ## 全站目录
 - [按主题查找全部公开内容](${SITE.url}/explore/)
 - [REACTOR 课程阅读室](${SITE.url}/reading/reactor/)
-- [Dots 精读与歌单](${SITE.url}/reading/dots/)
+- [Dots 简报与往期](${SITE.url}/reading/dots/)
 
 ## Blog(/blog/)
 ${recent || '(暂无)'}

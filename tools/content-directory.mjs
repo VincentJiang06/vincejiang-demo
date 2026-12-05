@@ -122,11 +122,21 @@ export function collectDirectoryEntries({posts, config, outDir}) {
   const dotRoot=join(outDir,'dots/content/index.json');
   if (existsSync(dotRoot)) {
     const listed=new Set(publishedSubdomain(outDir,'dots','https://dots.vincejiang.com').map(u=>u.pathname));
-    add('audio','作品与入口',{title:'Dots · 精读与歌单往期',href:'/reading/dots/',desc:'按期阅读 Hacker News 精读和华语歌单。'});
+    add('audio','作品与入口',{title:'Dots · 简报与往期',href:'/reading/dots/',desc:'按期阅读模型动态、港中大资讯、Sophia，以及往期 Hacker News 精读和华语歌单。'});
+    const dotsKind={
+      music:['audio','Dots · 每周歌单'],
+      hn:['ai','Dots · 科技精读'],
+      models:['ai','Dots · 模型动态'],
+      cuhk:['campus','Dots · CUHK info'],
+      politics:['culture','Dots · 蒋中正'],
+      sophia:['culture','Dots · Sophia']
+    };
     for(const e of JSON.parse(readFileSync(dotRoot,'utf8')).editions){
       const route='/editions/'+encodeURIComponent(e.id)+'/';
-      if (!e.sample && listed.has(route)) add(e.kind==='music'?'audio':'ai',e.kind==='music'?'Dots · 每周歌单':'Dots · 科技精读',
-        {title:e.title,href:'/reading/dots'+route,desc:e.intro,search:[e.date,...e.items.map(i=>i.title)].join(' ')});
+      if (e.sample || !listed.has(route)) continue;
+      const placed=dotsKind[e.kind];
+      if (!placed) throw new Error('Dots 期次缺少目录分类：'+e.kind);
+      add(placed[0],placed[1],{title:e.title,href:'/reading/dots'+route,desc:e.intro,search:[e.date,...e.items.map(i=>i.title)].join(' ')});
     }
   }
   return [...entries.values()];
