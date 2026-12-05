@@ -10,7 +10,7 @@
 
 [全站目录](https://vincejiang.com/explore/) 按七个内容主题组织作品、随笔、研究、课程与公开专题。首页搜索使用 `/explore/?q=关键词`，主题锚点可以分享。作品在 `site.config.json` 的 `gallery[].topic` 选择主题，目录会在构建时收集已发布的文章与课程。
 
-主域也提供 [REACTOR 中英课程正文](https://vincejiang.com/reading/reactor/) 和 [Dots 各期精读与歌单](https://vincejiang.com/reading/dots/)。实验、图谱和反馈使用各自的互动原站。
+主域也提供 [REACTOR 中英课程正文](https://vincejiang.com/reading/reactor/) 和 [Dots 各期简报](https://vincejiang.com/reading/dots/)。实验、图谱和反馈使用各自的互动原站。
 
 ## 加一个 demo
 
@@ -22,7 +22,7 @@
 
 ## Dots 云朵书桌
 
-`https://dots.vincejiang.com`：每日 HN 精读、每周歌单、归档与匿名反馈。公开内容在 `dots/content/index.json`；反馈汇总在同仓库 `dots-feedback` 分支的 `feedback/latest.json`。沿用本仓库 CI/CD，无新凭证。内容发布、Mac 同步和接口约定见 [SPEC §14](SPEC.md#14-dots--mandy-的云朵书桌2026-10-01)。
+`https://dots.vincejiang.com`：模型动态、港中大资讯、蒋中正、Sophia 四栏简报，以及往期 HN 精读、每周歌单、归档与匿名反馈。公开内容在 `dots/content/index.json`；反馈汇总在同仓库 `dots-feedback` 分支的 `feedback/latest.json`。沿用本仓库 CI/CD，无新凭证。内容发布、Mac 同步和接口约定见 [SPEC §14](SPEC.md#14-dots--mandy-的云朵书桌2026-10-01)。
 
 ## Study 课程笔记
 

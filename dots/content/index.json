@@ -3,6 +3,385 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-05",
+      "kind": "models",
+      "date": "2026-12-05",
+      "title": "模型动态｜2026-12-05",
+      "intro": "北京时间 2026-12-05 约 18:00 为止：当天主要实验室没有可核对的重大新模型发布。近两天主线是开源一侧的 Qwen4-35B-A3B，以及闭源一侧的 MiniMax M4；同窗口还有 MedGemma 2、Crashtral、SOV-Omni-1-Mini、MAI Transcribe 2.5。",
+      "note": "当日未检出重大新模型；补遗 12 月 3–4 日已核对条目。事实以官方公告为准；汇总简报仅作线索。跑分以 Artificial Analysis 与 Arena 为主。",
+      "items": [
+        {
+          "id": "models-2026-12-05-minimax-m4",
+          "title": "MiniMax M4",
+          "category": "闭源·权重待开放 · MiniMax · 12 月 3–4 日",
+          "body": [
+            {
+              "text": "原生多模态对话模型，面向长程编程和 agent。总参数约 2.74T、激活约 66B，上下文 1M；官方用 MSA2 和 MFlashKV 降低对显存的依赖。API 已上线，权重称安全评估后数周内开放，Artificial Analysis 目前仍标为 Proprietary。公开 Intelligence Index 得分 47，处在当前公开榜的中上水平。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "minimax.io",
+              "url": "https://www.minimax.io/blog/m4"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/changelog"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-medgemma-2-26b",
+          "title": "MedGemma 2 26B MoE",
+          "category": "开源 · Google · 12 月 3 日",
+          "body": [
+            {
+              "text": "基于 Gemma 4 的开放医疗对话模型服务端档，26B MoE，推理时激活约 4B。支持原生医疗工具调用（如 FHIR、临床评分代码、指南引用），可本地托管。Artificial Analysis 主榜尚未收录；官方引用 MedAgentBench、MedCalc-Bench 等医疗评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-qwen4",
+          "title": "Qwen4-35B-A3B",
+          "category": "开源 · 阿里 Qwen · 12 月 4 日",
+          "body": [
+            {
+              "text": "首个开放权重的 Qwen4：原生多模态 MoE，主参数约 35B、每 token 激活约 3.8B（另有约 20.5B PLE，合计约 56B），原生约 1M 上下文，Apache-2.0。Hugging Face 博文定位为 on-device、适合本地部署。Artificial Analysis Intelligence Index（Xhigh）得分 25。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/qwen4"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-medgemma-2-e4b",
+          "title": "MedGemma 2 E4B",
+          "category": "开源 · Google · 12 月 3 日",
+          "body": [
+            {
+              "text": "MedGemma 2 端侧档，官方定位手机、平板和笔记本上的离线护理点推理。Artificial Analysis 主榜尚未收录该型号。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-crashtral",
+          "title": "Crashtral",
+          "category": "闭源预览 · Mistral · 12 月 3 日",
+          "body": [
+            {
+              "text": "Mistral Forged 家族首个物理基础模型，最大规格 1.5B，用于秒级预测整车正面碰撞形变等场量。early preview；权重计划 2027 年 1 月开放。不适用通用文本榜。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "mistral.ai",
+              "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+            },
+            {
+              "label": "arxiv.org",
+              "url": "https://arxiv.org/abs/2612.04257"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-sov-omni",
+          "title": "SOV-Omni-1-Mini",
+          "category": "开源 · Salesforce · 12 月 3 日",
+          "body": [
+            {
+              "text": "开放权重语音理解与语音 agent：Whisper 类编码器加 Gemma 4 31B 骨干。官方称截至 12 月 3 日在若干语音评测开源权重中靠前；不是通用 Intelligence Index。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-mai-transcribe",
+          "title": "MAI Transcribe 2.5",
+          "category": "闭源 · Microsoft AI · 12 月 3 日",
+          "body": [
+            {
+              "text": "多语语音转写，支持 65 语种、最高 1 万词关键词偏置，说话人分离改进。官方称 FLEURS 64 语平均 WER 4.5%，约 0.10 美元/音频小时。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "microsoft.ai",
+              "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-evals",
+          "title": "评测与其他",
+          "category": "12 月 3–4 日",
+          "body": [
+            {
+              "text": "AA 12 月 4 日纳入 MiniMax-M4（Index 47）；12 月 3 日记录 Qwen4-35B-A3B Xhigh=25。"
+            },
+            {
+              "text": "Arena 12 月 3 日 Safety Leaderboard Preview。"
+            },
+            {
+              "text": "Anthropic 12 月 4 日 Claude Inference hooks 可检查上传文件。"
+            },
+            {
+              "text": "OpenAI 扩大加州公务员 ChatGPT 准入；News RSS 2026-12-04 16:00 GMT ≈ 北京时间 12 月 5 日 00:00。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/changelog"
+            },
+            {
+              "label": "arena.ai",
+              "url": "https://arena.ai/blog"
+            },
+            {
+              "label": "claude.com",
+              "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
+            },
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/expanding-ai-access-california-government"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-05",
+      "kind": "cuhk",
+      "date": "2026-12-05",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-05）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。",
+      "note": "本期日期是汇总日期 2026-12-05，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-05-huawei-ict",
+          "title": "华为 ICT 竞赛香港区决赛",
+          "category": "颁奖典礼 11 月 28 日；系方 12 月 1 日发布",
+          "body": [
+            {
+              "text": "本科生在 2026–2027 香港特别行政区决赛中，创新 AI 赛道凭 FireSight 火灾安全 AI 系统获二等奖，云赛道获三等奖。颁奖典礼于 11 月 28 日举行，系方 12 月 1 日发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/huawei-ict-competition-2026-2027-hksar/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-emnlp",
+          "title": "EMNLP 2026 SAC Highlight",
+          "category": "系方发布于 11 月 30 日",
+          "body": [
+            {
+              "text": "Lyu 教授指导下的博士生高树正，凭论文 SWE-MeM: Learning Adaptive Memory Management for Long-Horizon Coding Agents 获奖。系方发布于 11 月 30 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/emnlp2026/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-irwin-king",
+          "title": "金国庆教授当选香港工程科学院院士",
+          "category": "系方发布于 11 月 24 日",
+          "body": [
+            {
+              "text": "表彰其在社交计算、推荐系统及大规模 AI 教育与学术诚信平台方面的贡献。系方发布于 11 月 24 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/prof-irwin-king-elected-as-hkae-fellow/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-iccad",
+          "title": "ICCAD 2026 ACM 学生研究竞赛",
+          "category": "系方发布于 11 月 23 日",
+          "body": [
+            {
+              "text": "余备教授指导的博士生吉宇豪，凭 Unlocking Timing Closure from 2D to 3D ICs 获研究生组第二名。系方发布于 11 月 23 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/acm-student-research-competition-at-iccad-2026/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-rhoagent",
+          "title": "RhoAgent 研究亮点",
+          "category": "系方发布于 11 月 20 日",
+          "body": [
+            {
+              "text": "李煜教授团队发布可程序化设计功能 RNA 的「虚拟科学家」，相关工作发表于 Nature Biotechnology。系方发布于 11 月 20 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/rhoagent-a-virtual-scientist-for-the-programmable-design-of-functional-rna/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-yao",
+          "title": "姚期智教授讲座",
+          "category": "演讲 11 月 19 日；系方 11 月 20 日发布",
+          "body": [
+            {
+              "text": "11 月 19 日以 “Some Thoughts on Computer Science Research in the AI Era” 为题演讲。系方 11 月 20 日发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/prof-andrew-chi-chih-yao-talk-shb1037/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-ase",
+          "title": "ASE 2026 Distinguished Paper",
+          "category": "系方发布于 11 月 18 日",
+          "body": [
+            {
+              "text": "Lyu 教授实验室博士生苏子珊（与黄俊杰合作）凭 MicroAgent 获 ACM SIGSOFT Distinguished Paper Award。系方发布于 11 月 18 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/ase2026/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-highly-cited",
+          "title": "工程学院六位学者入选高被引",
+          "category": "科睿唯安 11 月 18 日公布；学院稿 11 月 19 日；校方稿 11 月 27 日",
+          "body": [
+            {
+              "text": "工程学院六位学者入选高被引。校方新闻稿（全校 23 人）。科睿唯安「高被引科学家 2026」于 11 月 18 日公布，工程学院上榜包括 CSE 的王平安等；学院稿 11 月 19 日，校方稿 11 月 27 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "erg.cuhk.edu.hk",
+              "url": "https://www.erg.cuhk.edu.hk/erg/node/3122"
+            },
+            {
+              "label": "cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/23-cuhk-scholars-named-clarivate-highly-cited-researchers-2026/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-aeii",
+          "title": "亚洲创新发明展 14 项殊荣",
+          "category": "校方发布于 11 月 29 日",
+          "body": [
+            {
+              "text": "机械与自动化工程学系陈飞团队的具身 AI 机器人技能学习技术获奖，港中大共获 14 项。校方发布于 11 月 29 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhk-shines-with-14-accolades-at-sixth-asia-exhibition-of-innovations-and-inventions-hong-kong/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-05-anniversary",
+          "title": "工程学院 35 周年庆祝",
+          "category": "晚宴 10 月 30 日；学院 11 月 4 日发布",
+          "body": [
+            {
+              "text": "10 月 30 日举办晚宴，学院 11 月 4 日发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "erg.cuhk.edu.hk",
+              "url": "https://www.erg.cuhk.edu.hk/erg/node/3121"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sophia-2026-12-05",
+      "kind": "sophia",
+      "date": "2026-12-05",
+      "title": "Sophia｜2026-12-05",
+      "intro": "这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "sophia-2026-12-05-note",
+          "title": "2026-12-05",
+          "body": [
+            {
+              "text": "今天适合把已经在进行的事核对、收尾、把口径对齐，把该说的话说清楚，但点到为止；也适合做需要耐心调和的小安排。不太适合新开大场面，或硬推还没谈拢的事情，也不宜在情绪里做了断、翻旧账。若上午先把清单和边界摆明白，下午只处理具体细节，会更稳。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "sophia-2026-12-04",
+      "kind": "sophia",
+      "date": "2026-12-04",
+      "title": "Sophia｜2026-12-04",
+      "intro": "以上只是关于今日节奏的假设，供你对照，不是预测，也不构成投资、医疗或法律方面的建议。",
+      "items": [
+        {
+          "id": "sophia-2026-12-04-note",
+          "title": "2026-12-04",
+          "body": [
+            {
+              "text": "今天比较适合做清理和收束：把进行中的事减一减、改清楚，把已经有的条件整理成可以用的一版。对外说话宜短，约定最好留一点修改空间；有分歧时先把利害和边界写下来，不适合当场硬碰或一次拍板定死。不太适合新开一大摊、在情绪高点加压，或把话一次说满。以上只是关于今日节奏的假设，供你对照，不是预测，也不构成投资、医疗或法律方面的建议。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
       "id": "hn-2026-10-03",
       "kind": "hn",
       "date": "2026-10-03",

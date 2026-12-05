@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,cpSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {FeedbackState} from '../dots/feedback-state.mjs';
 import {validate} from './dots-validate.mjs';
+import {buildDots} from './dots-build.mjs';
+const content=()=>JSON.parse(readFileSync(new URL('../dots/content/index.json',import.meta.url),'utf8'));
 const state=()=>{const s=new FeedbackState();s.applySnapshot({items:{a:{counts:{up:7,down:2,heart:3},mine:{up:false,down:true,heart:false}}}},s.readToken());return s;};
 test('optimistic opinion switching and independent heart use the same stable item',()=>{
  const s=state();assert.deepEqual(s.begin('a','up'),{id:'a',reaction:'up',value:true});
@@ -18,8 +22,54 @@ test('pending blocks duplicate clicks and stale polling; failed requests restore
  assert.equal(s.applySnapshot({items:{}},oldRead),false);assert.equal(s.applySnapshot(before,s.readToken()),true);
  assert.equal(s.begin('unknown','up'),null);
 });
+test('board editions keep verified dates, an honest politics gap, and the old archive',()=>{
+ const data=content();
+ assert.equal(validate(data).editions,8);
+ const by=(kind,date)=>data.editions.find(e=>e.kind===kind&&e.date===date);
+ assert.equal(by('models','2026-12-05').title,'模型动态｜2026-12-05');
+ assert.equal(by('models','2026-12-05').items.length,8);
+ assert.equal(by('cuhk','2026-12-05').title,'港中大工程与 CSE｜近况一览（2026-12-05）');
+ assert.equal(by('cuhk','2026-12-05').items.length,10);
+ assert.equal(by('sophia','2026-12-05').items[0].sources.length,0);
+ assert.equal(by('sophia','2026-12-04').items[0].sources.length,0);
+ assert.match(by('sophia','2026-12-05').items[0].body[0].text,/不是预测，也不构成投资、医疗或法律建议/);
+ assert.match(by('sophia','2026-12-04').items[0].body[0].text,/不是预测，也不构成投资、医疗或法律方面的建议/);
+ for(const edition of data.editions.filter(e=>e.kind==='sophia')){
+  const blob=JSON.stringify(edition);
+  assert.doesNotMatch(blob,/幸运数字|推导过程|routine|task key/i);
+ }
+ assert.equal(data.editions.some(e=>e.kind==='politics'),false);
+ assert.equal(data.editions.filter(e=>e.kind==='hn').length,3);
+ assert.equal(data.editions.find(e=>e.id==='hn-2026-10-03').items.length,10);
+ assert.equal(data.editions.find(e=>e.id==='music-2026-10-01').items.length,10);
+});
+test('hn still requires ten items and a HN link; sophia stays sourceless; models may be shorter',()=>{
+ const hn=content();hn.editions.find(e=>e.kind==='hn').items.pop();assert.throws(()=>validate(hn),/十篇/);
+ const models=content();models.editions.find(e=>e.kind==='models').items=models.editions.find(e=>e.kind==='models').items.slice(0,3);assert.doesNotThrow(()=>validate(models));
+ const sophia=content();sophia.editions.find(e=>e.kind==='sophia').items[0].sources=[{label:'外部',url:'https://example.com/fortune'}];assert.throws(()=>validate(sophia),/Sophia/);
+ const bare=content();bare.editions.find(e=>e.kind==='models').items[0].sources=[];assert.throws(()=>validate(bare),/来源/);
+});
+test('static pages render four sections, the politics gap, and the old editions',()=>{
+ const root=mkdtempSync(join(tmpdir(),'dots-board-'));
+ try{
+  const dir=join(root,'dots');cpSync(new URL('../dots/',import.meta.url),dir,{recursive:true});buildDots(dir);
+  const home=readFileSync(join(dir,'index.html'),'utf8');
+  for(const name of ['模型动态','CUHK info','蒋中正','Sophia'])assert.ok(home.includes('>'+name+'<'),name);
+  assert.ok(home.includes('目前没有公开期次。下一期工作日简报预计在 2026-12-07 前后、北京时间约 08:00。'));
+  assert.ok(home.includes('/editions/hn-2026-10-03/'));
+  assert.ok(home.includes('/editions/music-2026-10-01/'));
+  assert.ok(home.includes('href="/editions/"'));
+  assert.doesNotMatch(home,/beacon\.js/);
+  const sophia=readFileSync(join(dir,'editions/sophia-2026-12-05/index.html'),'utf8');
+  assert.match(sophia,/不是预测/);
+  assert.doesNotMatch(sophia,/<h3>来源<\/h3>/);
+  assert.doesNotMatch(sophia,/beacon\.js|<script[^>]+src=/);
+  const archive=readFileSync(join(dir,'editions/hn-2026-10-03/index.html'),'utf8');
+  assert.match(archive,/news\.ycombinator\.com/);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
 test('artwork allows only normalized Apple catalog CDN images; other public fields remain gated',()=>{
- const data=JSON.parse(readFileSync(new URL('../dots/content/index.json',import.meta.url)));
+ const data=content();
  const track=data.editions.find(e=>e.kind==='music').items[0];
  track.artwork='https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/fe/75/eefe75fe-7fe7-0dc4-d27d-9afc05527560/4712862000680.jpg/320x320bb.jpg';
  assert.doesNotThrow(()=>validate(data));
