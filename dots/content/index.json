@@ -3,6 +3,116 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-06",
+      "kind": "models",
+      "date": "2026-12-06",
+      "title": "模型动态｜2026-12-06",
+      "intro": "今日没有发现新的模型发布。评测方面，下午已经报过：Artificial Analysis 把蚂蚁百灵的闭源模型 Ling 3.2 Flash 纳入 Intelligence Index，得分为 33。另外需要补记的是，中国电信官网今天刊发了 12 月 4 日发布的开源模型星辰 Xing4.1-Preview；Black Forest Labs 在 12 月 3–4 日发布的语言流模型 FLUNG 8B 此前也未写入简报；昨天 OpenAI 与 Anthropic 的密码学联合声明一并补在下面。",
+      "note": "Ling 3.2 Flash 的 Changelog 日期为 05 Dec 2026，已在当日约 13:20 的实时提醒中报过。Xing4.1-Preview 于 12 月 4 日大会正式发布，中国电信官网报道日期为 2026-12-06。FLUNG 官方研究页为 12 月 3 日，Hugging Face 权重上传时间为 2026-12-04 09:20 UTC（北京时间 17:20）。OpenAI 与 Anthropic 联合声明的 RSS 时间为 2026-12-05 09:00 GMT，约合北京时间 12 月 5 日 17:00，昨晚日报漏收。事实以官方公告为准；汇总简报仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-06-xing4-1-preview",
+          "title": "Xing4.1-Preview",
+          "category": "补录，非今日新发布 · 开源 · 中国电信星辰 · 12 月 4 日",
+          "body": [
+            {
+              "text": "中国电信星辰（原 TeleChat）系列的新一代开源对话模型，面向代码编程和长程复杂智能体任务。总参数 285B、每 token 激活 17B，原生 1M 上下文，采用 MLA 与 DeepSeek Sparse Attention 的 MoE 架构，在 8,192 张昇腾 910C 和 MindSpore 上训练，权重以 Apache-2.0 开放。12 月 4 日在数智科技生态大会上正式发布；中国电信官网报道发布于 12 月 6 日，Hugging Face 上的转换权重仓库创建于 11 月 25 日。官方模型卡的自测成绩里，MMLU-Pro 为 85.2、GPQA Diamond 为 89.34，SWE-Bench Pro V2（Hard51）为 74.5，和 DeepSeek-V4-Flash、GLM-5.3-Flash 处在相近区间，但低于 DeepSeek-V4.1-Flash-1017 和 GLM-5.3；Artificial Analysis 主指数尚未收录。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.chinatelecom.com.cn",
+              "url": "https://www.chinatelecom.com.cn/ct/news/jtxw/169810.html"
+            },
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-06-flung-8b",
+          "title": "FLUNG 8B",
+          "category": "补录，非今日新发布 · 开源研究权重 · Black Forest Labs · 12 月 3–4 日",
+          "body": [
+            {
+              "text": "Black Forest Labs 把 FLUX 所用的流模型思路做到语言上的第一次尝试：不是逐 token 自回归，而是一次把 128 个 token 当作噪声起草、再并行细化。模型约 7.9B 参数（含词嵌入约 9.0B），用 variational flow matching 在约 1T 开源文本上从头训练，并做了对话后训练。官方研究页发布于 12 月 3 日，Hugging Face 权重上传时间为 12 月 4 日 09:20 UTC（北京时间 17:20），许可为 CC BY-NC 4.0，明确只供非商业研究、不适合生产部署。在官方 Table 1 里，64 步加 early stopping 时 GSM8K 为 87.9、MATH 为 50.5、HumanEval 为 70.7、IFEval 为 76.0、MT-Bench 为 5.68，与开源离散扩散模型大体相当，并能到约 4.8–6.5 tokens/forward；和训练数据更多的自回归模型 OLMo 3 7B 相比，多数基准仍有明显差距。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "bfl.ai",
+              "url": "https://bfl.ai/research/flung"
+            },
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/black-forest-labs/flung-8b"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-06-ling-3-2-flash",
+          "title": "Ling 3.2 Flash",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 5 日",
+          "body": [
+            {
+              "text": "下午的实时提醒里已经写过：Artificial Analysis 把蚂蚁百灵（InclusionAI）的闭源模型 Ling 3.2 Flash 纳入了 Intelligence Index，得分为 33。它略高于同系列开源的 Ling 3.1 Flash 1019（30），也略高于当前全部模型的中位数 31，是该实验室目前在这一指数上最高的一档，但和日前上榜的 MiniMax-M4（47）相比还有一段距离。这不是今天的新发布：模型已在 11 月 5 日上线，560B 总参数、25B 激活，上下文 1M，原生支持图像、文本和视频输入，权重未开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/models/ling-3-2-flash"
+            },
+            {
+              "label": "artificialanalysis.ai/changelog",
+              "url": "https://artificialanalysis.ai/changelog"
+            },
+            {
+              "label": "developer.ant-ling.com",
+              "url": "https://developer.ant-ling.com/zh-CN/docs/models/ling/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-06-crypto-statement",
+          "title": "OpenAI 与 Anthropic 密码学联合声明",
+          "category": "其他动态 · OpenAI / Anthropic · 12 月 5 日",
+          "body": [
+            {
+              "text": "OpenAI 与 Anthropic 在 12 月 5 日发表联合声明：两边在测试未发布模型时，分别发现现有互联网密码学中一些原本就存在的数学弱点。声明称这不影响 NIST 的后量子标准，也不是对公众的眼前威胁；两家已向美国政府报告，并把自身系统的迁移计划提前到 2027 年上半年，关键系统更早完成。OpenAI 公告的 RSS 时间为 2026-12-05 09:00 GMT，约合北京时间 12 月 5 日 17:00，昨晚日报漏收。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+            },
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-06-teleagent-3",
+          "title": "TeleAgent 3.0",
+          "category": "其他动态 · 中国电信星辰 · 产品更新，不是新模型",
+          "body": [
+            {
+              "text": "同一篇中国电信报道里，还提到星辰超级智能体 TeleAgent 3.0 升级，把云电脑、云盘和多端协同收成一个「数字工位」。这是产品更新，不是新模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.chinatelecom.com.cn",
+              "url": "https://www.chinatelecom.com.cn/ct/news/jtxw/169810.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sophia-2026-12-06",
       "kind": "sophia",
       "date": "2026-12-06",
