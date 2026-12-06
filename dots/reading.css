@@ -7,6 +7,7 @@
 .static-reading .piece{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line);scroll-margin-top:96px}
 .static-reading .piece h2{margin:6px 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,2.5vw,1.9rem);letter-spacing:-.02em;line-height:1.35}
 .static-reading .piece.letter h2{font-size:1.2rem}
+.static-reading .piece.letter-structured h2{margin:.2em 0 .45em;color:var(--sophia);font-family:var(--sans);font-size:1.05rem;font-weight:750;letter-spacing:.04em;line-height:1.4}
 .static-reading .sources{list-style:none;padding:0}
 .static-reading li{margin:.35em 0}
 .edition-groups .desk-head{margin-top:36px}

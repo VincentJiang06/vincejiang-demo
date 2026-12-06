@@ -3,167 +3,207 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "sophia-2026-12-06",
+      "kind": "sophia",
+      "date": "2026-12-06",
+      "title": "Sophia｜2026-12-06",
+      "intro": "主题：会友。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "sophia-2026-12-06-theme",
+          "title": "会友",
+          "body": [
+            {
+              "text": "今天气场偏暖，适合和熟识的人见面说几句实话；但又有点紧，话一松就容易失分寸。宜小聚、把口头约定写成几条，不宜一早就硬碰，也不宜把未完成的事对外宣布收工。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-06-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "约一位朋友或家人喝杯热茶，把近况和一件具体的事谈清楚"
+            },
+            {
+              "text": "把已经说过却还没写下的一条规矩，补进一页备忘"
+            },
+            {
+              "text": "把一份对别人有用的资料转出去，或帮一个正在进行的小忙"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-06-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "凑一场没有主题的热闹饭局，把话说得又松又满"
+            },
+            {
+              "text": "上午强行敲定已经显得别扭的安排"
+            },
+            {
+              "text": "把还没做完的事对外说成已经收官"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-06-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：先写下今天要见谁、要问的一两件事，不急着出门争论"
+            },
+            {
+              "text": "下午：见面或通话，把谈拢的几点写成可执行的句子"
+            },
+            {
+              "text": "晚上：早些结束社交，把白天说妥的内容再看一遍"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-06",
+      "kind": "cuhk",
+      "date": "2026-12-06",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-06）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。CSE 与工程学院官方新闻页自 12 月 5 日摘要以来没有新帖；本期主要是机械与自动化工程学系近日发布，以及系统工程与工程管理学系此前未写入摘要的条目。",
+      "note": "本期日期是汇总日期 2026-12-06，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-06-iena",
+          "title": "机械系团队在德国 iENA 2026 获多项奖项",
+          "category": "系方发布于 2026 年 12 月 2 日；校方新闻稿 11 月 15 日",
+          "body": [
+            {
+              "text": "港中大作为中国发明协会代表团成员，参加在德国纽伦堡举行的第 78 届国际创意发明新产品展（iENA 2026，10 月 31 日至 11 月 2 日），共获 6 项殊荣（2 金、2 银及 2 项特别奖）。其中机械与自动化工程学系占 5 项：陈飞教授团队与衍生公司 Sota Robotics 的「具身管弦演奏人形机器人」获金奖，以及 IFIA 最佳发明奖和 AFAG 奖；Zhang Li 教授团队的血管内治疗磁控微纳机器人获金奖；Liao Wei-Hsin 教授团队的轻量低成本跨关节辅助外骨骼获银奖。另有医学院团队的腔内组织操作装置获银奖。这与 12 月 5 日摘要中的香港亚洲创新发明展不是同一活动。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www4.mae.cuhk.edu.hk",
+              "url": "https://www4.mae.cuhk.edu.hk/newsnawards/teams-of-prof-chen-fei-prof-zhang-li-and-prof-liao-wei-hsin-garner-5-major-accolades-at-iena-2026-in-germany/"
+            },
+            {
+              "label": "cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhk-garners-6-major-accolades-at-iena-2026-in-germany-won-2-international-special-awards-showcasing-excellence-in-ai-robotics-and-smart-healthcare-innovation/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-06-pazhou",
+          "title": "Yue Chen 教授团队获琶洲算法大赛量子计算赛道冠军",
+          "category": "系方发布于 2026 年 11 月 30 日",
+          "body": [
+            {
+              "text": "11 月 25 日，机械与自动化工程学系 Yue Chen 教授带领的 ElectricQ 团队（博士生 Yingshuo Gu、Yuji Cao 及研究助理 Yijie Yang）在第五届琶洲算法大赛量子计算赛道夺冠。该赛事由广州市政府主办，吸引全球 100 余支队伍；获奖项目把量子优化与真实量子硬件验证结合起来，用于协调多数据中心的 AI 算力与绿电。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www4.mae.cuhk.edu.hk",
+              "url": "https://www4.mae.cuhk.edu.hk/newsnawards/prof-yue-chens-team-wins-championship-at-the-5th-pazhou-algorithm-competition-quantum-computing-track/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-06-liu-informs",
+          "title": "Liu Weiliang 教授获 2026 INFORMS Service Science Best Cluster Paper Award",
+          "category": "补遗；系方于 11 月 18 日发布",
+          "body": [
+            {
+              "text": "社会责任研究赛道，论文为 “Community Responder Crowdsourcing for Time-Sensitive Medical Emergencies”。系方于 11 月 18 日发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.se.cuhk.edu.hk",
+              "url": "https://www.se.cuhk.edu.hk/prof-liu-weiliang-has-received-the-2026-informs-service-science-best-cluster-paper-award/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-06-jia-informs",
+          "title": "贾颜玮教授获 2026 INFORMS 金融工程与金融科技早期职业奖",
+          "category": "补遗；系方于 11 月 18–19 日发布",
+          "body": [
+            {
+              "text": "系方于 11 月 18–19 日发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.se.cuhk.edu.hk",
+              "url": "https://www.se.cuhk.edu.hk/prof-jia-yanwei-was-awarded-the-2026-informs-early-career-award-in-financial-engineering-and-fintech/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-05",
       "kind": "models",
       "date": "2026-12-05",
       "title": "模型动态｜2026-12-05",
-      "intro": "北京时间 2026-12-05 约 18:00 为止：当天主要实验室没有可核对的重大新模型发布。近两天主线是开源一侧的 Qwen4-35B-A3B，以及闭源一侧的 MiniMax M4；同窗口还有 MedGemma 2、Crashtral、SOV-Omni-1-Mini、MAI Transcribe 2.5。",
-      "note": "当日未检出重大新模型；补遗 12 月 3–4 日已核对条目。事实以官方公告为准；汇总简报仅作线索。跑分以 Artificial Analysis 与 Arena 为主。",
+      "intro": "今天比较值得看的是两头：Amazon 把新一代时间序列模型 Chronos-3 做成了开放权重，最大档 1.5B，可以用自然语言来引导预测；MagicPath 则上线了闭源设计模型 Juice-1，按提示直接生成带配图的完整 HTML 页面。评测方面，MiniMax 发布了面向机构金融工作的新基准 Finance Last Exam，八个前沿模型在「MD 终审」红线门禁下整体分数差不多腰斩。",
+      "note": "近两天已核对过的 Qwen4-35B-A3B、MiniMax M4、MedGemma 2 等不再当作今日新发布。事实以官方公告为准；汇总简报仅作线索。",
       "items": [
         {
-          "id": "models-2026-12-05-minimax-m4",
-          "title": "MiniMax M4",
-          "category": "闭源·权重待开放 · MiniMax · 12 月 3–4 日",
+          "id": "models-2026-12-05-chronos-3",
+          "title": "Chronos-3",
+          "category": "开源 · Amazon · 12 月 5 日",
           "body": [
             {
-              "text": "原生多模态对话模型，面向长程编程和 agent。总参数约 2.74T、激活约 66B，上下文 1M；官方用 MSA2 和 MFlashKV 降低对显存的依赖。API 已上线，权重称安全评估后数周内开放，Artificial Analysis 目前仍标为 Proprietary。公开 Intelligence Index 得分 47，处在当前公开榜的中上水平。"
+              "text": "Amazon 的新一代时间序列基础模型，支持零样本单变量、多变量和协变量预测，也可以用自然语言描述节假日、营业变更、流量切换这类文本上下文来引导预测。家族共五档：Tiny 25M、Mini 46M、Small 156M、Base 473M、Large 1.5B，官方把 Tiny 和 Mini 定位给端侧和 CPU。上下文最长 32,768 步，还能直接预测区间内的合计、最大或最小值。官方称 Large 在 fev-bench、GIFT-Eval 和 TIME 上排第一；Base 在这些基准 90% 的任务上优于 Chronos-2；即便最小的 Tiny 也超过 Chronos-2。在官方给出的概率预测技能分数上，Large 分别为 53.5、56.9 和 48.5，Chronos-2 则是 47.3、51.5 和 44.4。权重以 Apache-2.0 开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "amazon.science",
+              "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-juice-1",
+          "title": "Juice-1",
+          "category": "闭源 · MagicPath · 12 月 5 日",
+          "body": [
+            {
+              "text": "MagicPath 称为 design taste model 的设计模型：输入一段简报，输出一份带自生成配图的完整 HTML 页面，也可作为 Claude、ChatGPT 等编程助手的设计技能来调用。目前通过研究预览应用和 API 提供，未开放权重。官方称在自建的 Slop Off 设计基准上持续优于 Opus、Fable、Astra 和 Gemini 4；这是厂商自己的评测，不是通用公开榜。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "tryjuice.ai",
+              "url": "https://tryjuice.ai/manifesto"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-05-fle",
+          "title": "Finance Last Exam（FLE）v1.0",
+          "category": "评测与榜单 · MiniMax · 12 月 5 日",
+          "body": [
+            {
+              "text": "MiniMax 发布的基准，用来衡量前沿 agent 能不能交出经得起董事总经理终审的机构金融交付物。基准覆盖 5 个高杠杆业务条线、28 个工作流、1,335 项二元检查和 89 道 MD 级红线门禁，在八个前沿模型、超过 1,300 次离线沙箱运行上评测。传统无门禁加权分 S⁻ 的八模型均值为 49.8（五个闭源旗舰在 54.0–59.4），加上 89 道硬门禁后，Brief 得分下降 19.8 到 24.8 分，均值降到 27.6，八个模型都没有达到 40/100，最高为 38.3。项目页另给出分条线最好的门禁短简报成绩为 51.5/100。方法论、任务脱敏画像和 v1.0 榜单已公开，可执行评测包仍是受控的私有套件。"
             }
           ],
           "sources": [
             {
               "label": "minimax.io",
-              "url": "https://www.minimax.io/blog/m4"
+              "url": "https://www.minimax.io/blog/finance-last-exam"
             },
             {
-              "label": "artificialanalysis.ai",
-              "url": "https://artificialanalysis.ai/changelog"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-medgemma-2-26b",
-          "title": "MedGemma 2 26B MoE",
-          "category": "开源 · Google · 12 月 3 日",
-          "body": [
-            {
-              "text": "基于 Gemma 4 的开放医疗对话模型服务端档，26B MoE，推理时激活约 4B。支持原生医疗工具调用（如 FHIR、临床评分代码、指南引用），可本地托管。Artificial Analysis 主榜尚未收录；官方引用 MedAgentBench、MedCalc-Bench 等医疗评测。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "blog.google",
-              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-qwen4",
-          "title": "Qwen4-35B-A3B",
-          "category": "开源 · 阿里 Qwen · 12 月 4 日",
-          "body": [
-            {
-              "text": "首个开放权重的 Qwen4：原生多模态 MoE，主参数约 35B、每 token 激活约 3.8B（另有约 20.5B PLE，合计约 56B），原生约 1M 上下文，Apache-2.0。Hugging Face 博文定位为 on-device、适合本地部署。Artificial Analysis Intelligence Index（Xhigh）得分 25。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "huggingface.co",
-              "url": "https://huggingface.co/blog/qwen4"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-medgemma-2-e4b",
-          "title": "MedGemma 2 E4B",
-          "category": "开源 · Google · 12 月 3 日",
-          "body": [
-            {
-              "text": "MedGemma 2 端侧档，官方定位手机、平板和笔记本上的离线护理点推理。Artificial Analysis 主榜尚未收录该型号。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "blog.google",
-              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-crashtral",
-          "title": "Crashtral",
-          "category": "闭源预览 · Mistral · 12 月 3 日",
-          "body": [
-            {
-              "text": "Mistral Forged 家族首个物理基础模型，最大规格 1.5B，用于秒级预测整车正面碰撞形变等场量。early preview；权重计划 2027 年 1 月开放。不适用通用文本榜。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "mistral.ai",
-              "url": "https://mistral.ai/news/mistral-crash-dynamics/"
-            },
-            {
-              "label": "arxiv.org",
-              "url": "https://arxiv.org/abs/2612.04257"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-sov-omni",
-          "title": "SOV-Omni-1-Mini",
-          "category": "开源 · Salesforce · 12 月 3 日",
-          "body": [
-            {
-              "text": "开放权重语音理解与语音 agent：Whisper 类编码器加 Gemma 4 31B 骨干。官方称截至 12 月 3 日在若干语音评测开源权重中靠前；不是通用 Intelligence Index。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "huggingface.co",
-              "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-mai-transcribe",
-          "title": "MAI Transcribe 2.5",
-          "category": "闭源 · Microsoft AI · 12 月 3 日",
-          "body": [
-            {
-              "text": "多语语音转写，支持 65 语种、最高 1 万词关键词偏置，说话人分离改进。官方称 FLEURS 64 语平均 WER 4.5%，约 0.10 美元/音频小时。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "microsoft.ai",
-              "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
-            }
-          ]
-        },
-        {
-          "id": "models-2026-12-05-evals",
-          "title": "评测与其他",
-          "category": "12 月 3–4 日",
-          "body": [
-            {
-              "text": "AA 12 月 4 日纳入 MiniMax-M4（Index 47）；12 月 3 日记录 Qwen4-35B-A3B Xhigh=25。"
-            },
-            {
-              "text": "Arena 12 月 3 日 Safety Leaderboard Preview。"
-            },
-            {
-              "text": "Anthropic 12 月 4 日 Claude Inference hooks 可检查上传文件。"
-            },
-            {
-              "text": "OpenAI 扩大加州公务员 ChatGPT 准入；News RSS 2026-12-04 16:00 GMT ≈ 北京时间 12 月 5 日 00:00。"
-            }
-          ],
-          "sources": [
-            {
-              "label": "artificialanalysis.ai",
-              "url": "https://artificialanalysis.ai/changelog"
-            },
-            {
-              "label": "arena.ai",
-              "url": "https://arena.ai/blog"
-            },
-            {
-              "label": "claude.com",
-              "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
-            },
-            {
-              "label": "openai.com",
-              "url": "https://openai.com/index/expanding-ai-access-california-government"
+              "label": "financelastexam.ai",
+              "url": "https://financelastexam.ai"
             }
           ]
         }

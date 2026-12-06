@@ -70,6 +70,13 @@ main{padding:8px 4px 64px}
 .lead-piece .prose{font-size:1.12rem}
 
 .letter{margin:8px 0 4px;font-size:1.16rem;line-height:2}
+.letter-label{margin:1.15em 0 .35em;color:var(--sophia);font-family:var(--sans);font-weight:750;letter-spacing:.04em;line-height:1.4}
+h2.letter-label{margin:.15em 0 .4em;font-size:1.05rem}
+h3.letter-label{font-size:.92rem}
+.desk-sophia .letter-structured:first-of-type .letter-label{margin-top:.15em}
+.reading .letter-structured+.letter-structured,.desk-sophia .letter-structured+.letter-structured{margin-top:.35em;padding-top:.85em;border-top:1px solid var(--line)}
+.letter-points{margin:.1em 0 .7em;padding-left:1.2rem;font-size:.98rem;line-height:1.75}
+.letter-points li{margin:.35em 0}
 .desk-sophia .quiet-link{display:inline-block;margin-top:8px}
 .quiet-link{color:var(--link);font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
 
