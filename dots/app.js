@@ -94,7 +94,14 @@ function piece(item,i,mode){
  if(item.releaseDate)article.append(el('p','edition-meta',`发行 ${item.releaseDate}${item.durationMs?' · '+Math.floor(item.durationMs/60000)+':'+String(Math.floor(item.durationMs/1000)%60).padStart(2,'0'):''}`));
  proseBlocks(article,item.body);const judged=takeaway(item);if(judged)article.append(judged);const sources=sourceLinks(item);if(sources)article.append(sources);article.append(reactionGroup(item));return article;
 }
-function letter(item){const article=el('article','letter');article.id=item.id;for(const block of item.body){if(block.heading)article.append(el('h3','',block.heading));article.append(el('p','',block.text));}article.append(reactionGroup(item));return article;}
+function letter(item, headingTag){
+ const article=el('article','letter'+(headingTag?' letter-structured':''));article.id=item.id;
+ if(headingTag)article.append(el(headingTag,'letter-label',item.title));
+ const listed=headingTag&&item.body.length>1&&item.body.every(block=>!block.heading);
+ if(listed){const ul=el('ul','letter-points');for(const block of item.body)ul.append(el('li','',block.text));article.append(ul);}
+ else{for(const block of item.body){if(block.heading)article.append(el('h3','',block.heading));article.append(el('p','',block.text));}}
+ article.append(reactionGroup(item));return article;
+}
 function deskHead(kind, edition, page){
  const meta=KIND[kind];const head=el('header','desk-head');const title=el(page?'h1':'h2');title.id='heading-'+kind;
  const index=el('span','desk-index',meta.index);index.setAttribute('aria-hidden','true');title.append(index,document.createTextNode(meta.label));head.append(title);
@@ -111,7 +118,11 @@ function modelsDesk(edition, page){
 function sophiaDesk(edition, page){
  const section=el('section','desk desk-sophia');if(!page)section.id='board-sophia';section.setAttribute('aria-labelledby','heading-sophia');section.append(deskHead('sophia',edition,page));
  if(!edition){section.append(emptyDesk());return section;}
- edition.items.forEach(item=>section.append(letter(item)));
+ const multi=edition.items.length>1;
+ const repeated=edition.items.some(item=>item.body.some(block=>block.text.includes(edition.intro)));
+ if(multi&&!repeated)section.append(el('p','dek',edition.intro));
+ const headingTag=multi?(page?'h2':'h3'):'';
+ edition.items.forEach(item=>section.append(letter(item,headingTag)));
  const older=published().filter(e=>e.kind==='sophia'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  if(!page&&older){const a=link(older.date,`#edition/${older.id}`,'quiet-link');a.setAttribute('aria-label',`另一则 ${older.date}`);section.append(a);}
  return section;
@@ -175,7 +186,7 @@ function readEdition(e){
  }
  e.items.forEach((item,i)=>{
   if(e.kind==='music'){wrap.append(trackCard(item,i));return;}
-  if(e.kind==='sophia'){wrap.append(letter(item));return;}
+  if(e.kind==='sophia'){wrap.append(letter(item,e.items.length>1?'h2':''));return;}
   wrap.append(piece(item,i,'piece'));
  });
  return wrap;

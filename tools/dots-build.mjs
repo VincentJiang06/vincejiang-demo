@@ -16,6 +16,10 @@ const latest=(editions,kind)=>editions.filter(e=>e.kind===kind).sort((a,b)=>b.da
 const blocks=item=>item.body.map(b=>`${b.heading?`<h3>${esc(b.heading)}</h3>`:''}<p>${esc(b.text)}</p>`).join('');
 const sourceList=item=>item.sources.length?`<ul class="sources">${item.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>`:'';
 const kicker=item=>item.category?`<p class="kicker">${esc(item.category)}</p>`:'';
+function sophiaBody(item){
+ if(item.body.length>1&&item.body.every(b=>!b.heading))return `<ul class="letter-points">${item.body.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`;
+ return blocks(item);
+}
 const editionItems=editions=>editions.map(e=>`<li><time datetime="${esc(e.date)}">${esc(e.date)}</time> · ${LABELS[e.kind]} · <a href="${editionPath(e)}">${esc(e.title)}</a><p>${esc(e.intro)}</p></li>`).join('');
 function grouped(editions){
  return INDEX.map(kind=>{
@@ -40,9 +44,14 @@ function sophiaStatic(edition, editions){
  const head=datedHead('Sophia',edition);
  if(!edition)return `<section class="desk desk-sophia" id="board-sophia">${head}<p class="desk-empty">这一栏会在有审校后的内容时更新。</p></section>`;
  const older=editions.filter(e=>e.kind==='sophia'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
- const letter=edition.items.map(item=>`<article class="letter">${item.body.map(b=>`<p>${esc(b.text)}</p>`).join('')}</article>`).join('');
+ const multi=edition.items.length>1;
+ const repeated=edition.items.some(i=>i.body.some(b=>b.text.includes(edition.intro)));
+ const letter=multi
+  ? edition.items.map(item=>`<article class="letter letter-structured"><h3 class="letter-label">${esc(item.title)}</h3>${sophiaBody(item)}</article>`).join('')
+  : edition.items.map(item=>`<article class="letter">${item.body.map(b=>`<p>${esc(b.text)}</p>`).join('')}</article>`).join('');
  const prev=older?`<p><a class="quiet-link" href="${editionPath(older)}">${esc(older.date)}</a></p>`:'';
- return `<section class="desk desk-sophia" id="board-sophia">${head}${letter}${prev}</section>`;
+ const dek=multi&&!repeated?`<p class="dek">${esc(edition.intro)}</p>`:'';
+ return `<section class="desk desk-sophia" id="board-sophia">${head}${dek}${letter}${prev}</section>`;
 }
 function cuhkStatic(edition){
  const head=datedHead('CUHK info',edition);
@@ -76,7 +85,7 @@ export function buildDots(dir){
   const url=ORIGIN+editionPath(e);
   const label=LABELS[e.kind];
   const repeated=e.kind==='sophia'&&e.items.some(i=>i.body.some(b=>b.text.includes(e.intro)));
-  const body=`<p class="eyebrow">${esc(label)} · <time datetime="${esc(e.date)}">${esc(e.date)}</time>（香港时间）</p><h1>${esc(e.title)}</h1>${repeated?'':`<p class="dek">${esc(e.intro)}</p>`}${e.note?`<p class="boundary">${esc(e.note)}</p>`:''}<p><a class="quiet-link" href="/#edition/${encodeURIComponent(e.id)}">打开互动版与反馈</a></p>${e.items.length>1?`<nav class="toc" aria-label="本期目录"><ol>${e.items.map(i=>`<li><a href="#${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ol></nav>`:''}${e.items.map((i,n)=>`<article class="piece${e.kind==='sophia'?' letter':''}" id="${esc(i.id)}">${e.kind==='sophia'?'':`<p class="kicker">${esc(String(n+1).padStart(2,'0'))}${i.category?' · '+esc(i.category):''}</p>`}<h2>${esc(i.title)}</h2>${i.artist?`<p class="byline">${esc(i.artist)} · ${esc(i.album||'')} · 发行 ${esc(i.releaseDate||'')}</p>`:''}${i.preview?`<p class="dek">${esc(i.preview)}</p>`:''}${blocks(i)}${i.takeaway?`<p class="takeaway">${esc(i.takeaway)}</p>`:''}${sourceList(i)}</article>`).join('')}`;
+  const body=`<p class="eyebrow">${esc(label)} · <time datetime="${esc(e.date)}">${esc(e.date)}</time>（香港时间）</p><h1>${esc(e.title)}</h1>${repeated?'':`<p class="dek">${esc(e.intro)}</p>`}${e.note?`<p class="boundary">${esc(e.note)}</p>`:''}<p><a class="quiet-link" href="/#edition/${encodeURIComponent(e.id)}">打开互动版与反馈</a></p>${e.items.length>1?`<nav class="toc" aria-label="本期目录"><ol>${e.items.map(i=>`<li><a href="#${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ol></nav>`:''}${e.items.map((i,n)=>`<article class="piece${e.kind==='sophia'?' letter':''}${e.kind==='sophia'&&e.items.length>1?' letter-structured':''}" id="${esc(i.id)}">${e.kind==='sophia'?'':`<p class="kicker">${esc(String(n+1).padStart(2,'0'))}${i.category?' · '+esc(i.category):''}</p>`}<h2>${esc(i.title)}</h2>${i.artist?`<p class="byline">${esc(i.artist)} · ${esc(i.album||'')} · 发行 ${esc(i.releaseDate||'')}</p>`:''}${i.preview?`<p class="dek">${esc(i.preview)}</p>`:''}${e.kind==='sophia'&&e.items.length>1?sophiaBody(i):blocks(i)}${i.takeaway?`<p class="takeaway">${esc(i.takeaway)}</p>`:''}${sourceList(i)}</article>`).join('')}`;
   write('editions/'+e.id,shell(e.title,e.intro,url,body,{'@context':'https://schema.org','@type':'CollectionPage',name:e.title,description:e.intro,url,inLanguage:'zh-Hans',datePublished:e.date,hasPart:e.items.map(i=>({'@type':'CreativeWork',name:i.title,url:url+'#'+i.id,citation:i.sources.map(s=>s.url)}))}));
  }
  const desc='已发布的模型动态、港中大资讯与 Sophia，以及往期每日精读与每周歌单。每期保留正文、香港日期与允许公开的来源。';
