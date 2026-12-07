@@ -3,6 +3,48 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-07",
+      "kind": "models",
+      "date": "2026-12-07",
+      "title": "模型动态｜2026-12-07",
+      "intro": "今日没有发现新的模型发布，公开评测榜也没有新分数。比较值得看的是 ElevenLabs 给语音和 Flows 工作流做的产品更新：生成时就能加上环境音效，还可以在画布里直接剪视频、为角色固定音色。",
+      "note": "北京时间 2026-12-07 20:36（Asia/Shanghai）。这是产品更新，不是新的语音模型。事实以官方公告为准；汇总简报仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-07-audio-effects",
+          "title": "Audio Effects",
+          "category": "其他动态 · ElevenLabs · 12 月 7 日",
+          "body": [
+            {
+              "text": "ElevenLabs 今天在 ElevenCreative 上线了 Audio Effects。生成语音时可以直接选择声音经过什么通道（电话、对讲机、老式收音机等）、周围有什么噪声、处在多大的空间、离麦克风有多远；API 还可以做左右声像。同一套效果可用于 Text to Speech、Agents、Flows 和 API，不必再导出到独立的音频编辑器里后期处理。这是产品能力，不是新的语音模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "elevenlabs.io",
+              "url": "https://elevenlabs.io/blog/introducing-audio-effects"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-07-flows",
+          "title": "Flows 画布内视频剪辑与 Voice Design",
+          "category": "其他动态 · ElevenLabs · 12 月 7 日",
+          "body": [
+            {
+              "text": "同一天的 Flows 更新里，Studio 的视频编辑器可以直接放进画布：把视频、图像、音频和文本接到 Studio 节点后，就能在多轨时间线上剪辑并导出。Flows Agent 可以根据描述自动铺轨；新增的 Voice Design 节点能从文字或角色图片创建音色，并在整条 Flow 里保持一致。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "elevenlabs.io",
+              "url": "https://elevenlabs.io/blog/whats-new-in-flows"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sophia-2026-12-07",
       "kind": "sophia",
       "date": "2026-12-07",
