@@ -1,0 +1,10 @@
+<svg viewBox="0 0 260 124" xmlns="http://www.w3.org/2000/svg" fill="none" aria-label="从数据拟合、神经网络到路径搜索" role="img">
+<g stroke="#d2dbd0" stroke-dasharray="3 4"><path d="M83 10v101M178 10v101"/></g>
+<g stroke="#4f7266" stroke-width="1.3"><path d="M4 20v64h68"/><path d="M6 74 70 28" stroke="#ad4d27" stroke-width="2.4"/>
+<path d="M101 34 130 16 159 51 130 86 101 68 130 51 101 34 130 86M101 68 130 16M130 51H159"/>
+<path d="m217 19-23 31 10 32m-10-32 31 32 20-32-28-31m28 31 10 32"/>
+<path d="m217 19 28 31-20 32" stroke="#ad4d27" stroke-width="3"/></g>
+<g fill="#126653"><circle cx="14" cy="62" r="3.5"/><circle cx="23" cy="68" r="3.5"/><circle cx="32" cy="50" r="3.5"/><circle cx="45" cy="54" r="3.5"/><circle cx="52" cy="34" r="3.5"/><circle cx="60" cy="41" r="3.5"/><circle cx="67" cy="23" r="3.5"/></g>
+<g fill="#e4efe6" stroke="#126653" stroke-width="2"><circle cx="101" cy="34" r="5"/><circle cx="101" cy="68" r="5"/><circle cx="130" cy="16" r="5"/><circle cx="130" cy="51" r="5"/><circle cx="130" cy="86" r="5"/><circle cx="159" cy="51" r="6" fill="#126653"/>
+<circle cx="194" cy="50" r="5"/><circle cx="204" cy="82" r="5"/><circle cx="255" cy="82" r="4"/><circle cx="217" cy="19" r="5" fill="#126653"/></g><g fill="#ad4d27"><circle cx="245" cy="50" r="5"/><circle cx="225" cy="82" r="6"/></g>
+<g text-anchor="middle" font-size="11" fill="#526a62"><text x="37" y="110">拟合</text><text x="130" y="110">网络</text><text x="225" y="110">搜索</text></g></svg>

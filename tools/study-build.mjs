@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {renderDocuments,esc,url,BASE} from './study.mjs';
 import {localAssignment} from './study-homework.mjs';
 import {COURSES} from './study-import.mjs';
+import {renderQuickReview} from './study-final/quick3230.mjs';
 import {metadata} from './seo.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const assetVersion=f=>createHash('sha256').update(readFileSync(path.join(ROOT,'templates',f))).digest('hex').slice(0,12);
@@ -65,8 +66,9 @@ const finalReviewHub = `<main id="main" class="landing">
     <p><a href="${BASE}CSCI3160/">返回 CSCI3160 课程目录 →</a></p>
   </section>
   <section class="note-group"><h2>CSCI3230 · 人工智能</h2>
-    <p>从十三讲的原理与例题开始，或按年份练习试题。</p>
+    <p>先过十讲速览，也可以查阅十三讲详解或按年份练习试题。</p>
     <ul class="note-list midterm-docs">
+      <li><a href="${aiFinalPath}quick/"><strong>L01–L10 考前速览</strong> <span>按主题查概念、算法步骤、计算方法和时空复杂度。</span></a></li>
       <li><a href="${aiFinalPath}"><strong>期末复习笔记</strong> <span>逐讲推导、自编练习与跨讲关系。</span></a></li>
       <li><a href="${aiFinalPath}#paperbank"><strong>历年试题解析</strong> <span>2023、2024 ESTR 卷，2025 联合卷节选，以及学期未核的联合样题。</span></a></li>
       <li><a href="${aiFinalPath}#sheet"><strong>两面速查</strong> <span>考前核对公式与适用条件。</span></a></li>
@@ -157,6 +159,7 @@ export function buildStudy(out,{check=false}={}){
  write('CSCI3160/quiz3/index.html',readFileSync(path.join(ROOT,'tools/study-quiz/csci3160-3.html'),'utf8'));
  write('final/csci3130/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3130.html'),'utf8'));
  write('final/csci3150/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'));
+ write('final/csci3230/quick/index.html',renderQuickReview());
  write('final/csci3230/index.html',readFileSync(path.join(ROOT,'tools/study-final/csci3230.html'),'utf8'));
  write('final/index.html',shell('期末复习',finalReviewHub,'',false,{path:FINAL_PATH,description:'CSCI3130 计算理论、CSCI3150 操作系统、CSCI3160 算法设计与分析和 CSCI3230 人工智能的逐讲复习、历年试题讲解与自测。'}));
  write('CSCI3150/handbook/index.html', `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://vincejiang.com/study/csci3150-neo/"><title>操作系统图解课堂</title><script>location.replace('/study/csci3150-neo/'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=/study/csci3150-neo/"><p><a href="/study/csci3150-neo/">进入操作系统图解课堂</a></p></html>`);

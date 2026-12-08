@@ -95,6 +95,15 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(entryHtml.includes('href="'+aiFinal+'"'),entry);
   }
   const aiFinalReader = readFileSync(join(out,aiFinal.slice(1),'index.html'),'utf8');
+  const quickPath = aiFinal+'quick/';
+  for(const page of [finalHub,aiFinalReader]) assert.ok(page.includes('href="'+quickPath+'"'));
+  const quick = readFileSync(join(out,quickPath.slice(1),'index.html'),'utf8');
+  for(let n=1;n<=10;n++){
+   const num=String(n).padStart(2,'0');
+   assert.ok(quick.includes('id="L'+num+'"') && quick.includes(aiFinal+'#lec'+num));
+  }
+  assert.ok(quick.includes('id="search-cost"') && quick.includes('id="model-cost"'));
+  assert.doesNotMatch(quick,/katex-error|file:\/\/|\/Users\//);
   for(const id of ['paperbank','sheet']){
    assert.ok(finalHub.includes('href="'+aiFinal+'#'+id+'"'));
    assert.ok(aiFinalReader.includes('id="'+id+'"'));
