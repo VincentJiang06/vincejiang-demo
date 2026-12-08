@@ -73,6 +73,14 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(theoryReader.includes('id="'+id+'"'));
   }
   assert.equal(theoryReader,readFileSync(new URL('./study-final/csci3130.html',import.meta.url),'utf8'));
+  assert.equal((theoryReader.match(/class="lecturepart"/g)||[]).length,15);
+  assert.equal((theoryReader.match(/class="parttoc"/g)||[]).length,5);
+  assert.equal((theoryReader.match(/class="answer"/g)||[]).length,9);
+  assert.equal((theoryReader.match(/class="sheetface"/g)||[]).length,2);
+  for(const anchor of ['l06-page-57','l08-page-132','l09-page-110','l10-page-130','l10-page-131']) {
+   assert.ok(theoryReader.includes('id="'+anchor+'"') && theoryReader.includes('href="#'+anchor+'"'));
+  }
+  assert.doesNotMatch(theoryReader, /class="original"|href="[^"]*\.pdf/);
   const finalReader = readFileSync(join(out,osFinal.slice(1),'index.html'),'utf8');
   for(const id of ['past-exams','exercises']){
    assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));

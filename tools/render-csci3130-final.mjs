@@ -27,14 +27,22 @@ for (const type of Object.keys(md.renderer.rules).filter(k=>k.startsWith('math_'
 md.renderer.rules.link_open = (tokens,i,opts,env,self) => {
   const token=tokens[i], href=decodeURI(token.attrGet('href'));
   if (links.has(href)) token.attrSet('href',links.get(href));
-  if (!local && !token.attrGet('href').startsWith('#')) throw new Error('Unmapped public link '+href);
+  if (!local && !token.attrGet('href').startsWith('#')) {
+    if (!href.startsWith('../')) throw new Error('Unmapped public link '+href);
+    return '<span class="source-label">';
+  }
   return self.renderToken(tokens,i,opts);
+};
+md.renderer.rules.link_close = (tokens,i,opts,env,self) => {
+  const open=tokens.slice(0,i).findLast(t=>t.type==='link_open');
+  return !local && decodeURI(open.attrGet('href')).startsWith('../')?'</span>':self.renderToken(tokens,i,opts);
 };
 md.renderer.rules.table_open=()=>'<div class="tablewrap"><table>';
 md.renderer.rules.table_close=()=>'</table></div>';
 const seenIds = new Set();
-function render(s) {
-  return md.render(s).replace(/〔([^〕]*#[^〕]+)〕/g,(_,ref)=>{
+const render = s => withRefs(md.render(s));
+function withRefs(html) {
+  return html.replace(/〔([^〕]*#[^〕]+)〕/g,(_,ref)=>{
     const inside=ref.replace(/#(L\d\d-\d\d)/g,(label,id)=>{
       if(seenIds.has(id)) return label;
       seenIds.add(id);
@@ -54,22 +62,47 @@ const btn = '<button type="button" class="printbtn" onclick="window.print()">打
 const previousAnchors=JSON.parse(readFileSync(new URL('./study-final/csci3130-anchors.json',import.meta.url),'utf8'));
 const sections=[];
 const [overview, overviewSources] = parts(read('复习导航'));
-const shortOverview = overview.slice(overview.indexOf('\n## ')).trim();
-const overviewEvidence = local ? overviewSources : 'LEC6–9 采用 2026T1 课件。LEC10 采用 131 页资料包。2025T1 Final 第 2–3 页为整套例题的依据。';
-sections.push('<section class="chapter" id="overview"><span class="chapter-label">LEC6–10</span><h2>从题目找到方法</h2>'+render(shortOverview.replace(/^## 按讲次复习\n+/,'').replace(/^## /gm,'### '))+sourceBox(overviewEvidence)+'</section>');
+sections.push('<section class="chapter" id="overview"><span class="chapter-label">LEC6–10 · 阅读路线</span><h2>五讲怎样连起来</h2>'+render(overview.replace(/^## /gm,'### '))+sourceBox(overviewSources)+'</section>');
 
+// The older topic had fewer headings. Keep its public bookmarks at their source pages.
+const oldPages={l06:[4,8,32,47,53],l07:[7,47,98,121,148],l08:[24,44,137,173],l09:[6,41,65,98,104],l10:[3,19,56,82,125]};
 for(const [id,title] of lectures) {
-  let [body,evidence]=parts(read(id.toUpperCase()));
-  if(!local) body=body.replace(/^> \*\*p.63\*\* Convert the grammar (.+) into Chomsky normal form\.$/m,'**讲义 p.63**　把文法 $1 化成 CNF。')
-    .replace(/^> \*\*p.57\*\* Input example: Grammar (.+)\. String (.+)\.$/m,'**讲义 p.57**　给定文法 $1，判断输入 $2。');
-  const chunks=body.split(/^## /m), intro=render(chunks.shift());
-  const content=chunks.map((chunk,i)=>{
-    const split=chunk.indexOf('\n');
-    const unit=id+'-unit-'+(i+1);
-    const anchors=(previousAnchors[unit]||[]).map(old=>'<span class="anchor" id="'+old+'"></span>').join('');
-    return '<h3 id="'+unit+'">'+anchors+esc(chunk.slice(0,split).replace(/^\d+　/,''))+'</h3>'+render(chunk.slice(split));
-  }).join('');
-  sections.push('<section class="chapter" id="'+id+'"><span class="chapter-label">LECTURE '+id.slice(1)+'</span><h2>'+title+'</h2>'+intro+content+sourceBox(evidence)+'</section>');
+  const code=id.toUpperCase();
+  const [index,evidence]=parts(read(code));
+  const blocks=index.split(/^## /m);
+  const intro=render(blocks.shift().trim()), list=blocks.shift();
+  if(!list.startsWith('逐 Part 阅读')) throw Error(code+' needs a Part index');
+  const partsList=[...list.matchAll(/^- \[([^\n]+)\]\((L\d\d-P\d+)\.md\)$/gm)];
+  if(partsList.length<2) throw Error(code+' missing Part files');
+  const units=[], details=[];
+  for(const [,label,file] of partsList) {
+    const partID=file.toLowerCase()+'-start';
+    const [fragment]=parts(read(file));
+    const lectureText = local ? fragment : fragment.replace(/^> \*\*p\.\d+\*\*[^\S\n]*[A-Z][^\n]*\n?/gm,'');
+    const text=lectureText.replace(/^.*\[本讲目录\][^\n]*\n+/, '');
+    const split=text.split(/^## /m);const leading=split.shift().trim();
+    const items=split.map((chunk)=>{
+      const nl=chunk.indexOf('\n'), head=chunk.slice(0,nl), text=chunk.slice(nl+1).trim();
+      const page=head.match(/p\.\s*(\d+)/i); if(!page) throw Error(code+' missing physical page '+head);
+      const first=Number(page[1]), uid=id+'-page-'+first;
+      return {head,text,first,uid,aliases:[]};
+    });
+    units.push(...items);details.push({partID,label,leading,items});
+  }
+  oldPages[id].forEach((n,i)=>{
+    const near=units.filter(x=>x.first<=n).at(-1)||units[0];
+    const old=id+'-unit-'+(i+1);
+    near.aliases.push(old,...(previousAnchors[old]||[]));
+  });
+  const clean = h=>h.replace(/〔[^〕]*〕/g,'').trim();
+  const toc='<nav class="parttoc" aria-label="'+code+' 分篇目录"><strong>本讲目录</strong><ol>'+details.map(p=>
+    '<li><a href="#'+p.partID+'">'+md.renderInline(clean(p.label))+'</a><details><summary>本部分 '+p.items.length+' 节</summary><ul>'+p.items.map(s=>'<li><a href="#'+s.uid+'">'+md.renderInline(clean(s.head))+'</a></li>').join('')+'</ul></details></li>').join('')+'</ol></nav>';
+  const content=details.map((p,pi)=>'<section class="lecturepart" id="'+p.partID+'"><h3>'+md.renderInline(clean(p.label))+'</h3>'+render(p.leading)+p.items.map(s=>{
+    const aliases=s.aliases.map(a=>'<span class="anchor" id="'+a+'"></span>').join('');
+    return '<div class="passage" id="'+s.uid+'">'+aliases+'<h4>'+withRefs(md.renderInline(s.head))+'</h4>'+render(s.text)+'</div>';
+  }).join('')+'<nav class="partnext"><a href="#'+id+'">返回本讲目录</a>'+(details[pi+1]?'<a href="#'+details[pi+1].partID+'">下一部分 →</a>':'')+'</nav></section>').join('');
+  const extras=blocks.map(chunk=>{const pos=chunk.indexOf('\n');return '<details class="extras"><summary>'+esc(chunk.slice(0,pos))+'</summary>'+render(chunk.slice(pos))+'</details>';}).join('');
+  sections.push('<section class="chapter" id="'+id+'"><span class="chapter-label">LECTURE '+id.slice(1)+'</span><h2>'+title+'</h2>'+intro+toc+content+extras+sourceBox(evidence)+'</section>');
 }
 
 const [paper,paperSource]=parts(read('例题全解'));
@@ -106,6 +139,6 @@ const mathCSS=readFileSync(path.join(dist,'katex.min.css'),'utf8').replace(/src:
 if(/url\(fonts\//.test(mathCSS)) throw new Error('External font left in offline stylesheet');
 const css=readFileSync(new URL('./study-final/csci3130-reader.css',import.meta.url),'utf8');
 const home=local?'../../INDEX.html':'/study/2026T1/final/';
-const page='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSCI3130 期末复习 · LEC6–10 | VinceJiang Study</title><meta name="description" content="CSCI3130 LEC6–10 复习讲义、2025T1 期末真题逐问解析和双面 A4 核心公式。"><link rel="canonical" href="'+canonical+'"><style>'+mathCSS+'\n'+css+'</style></head><body><header class="bar"><div class="shell"><a class="brand" href="'+home+'">VinceJiang Study</a><nav aria-label="快捷入口"><a href="#overview">讲义</a><a href="#exams">真题</a><a href="#sheets">双面 A4</a></nav></div></header><header class="hero" id="top"><div class="shell"><small>CSCI3130　/　2026T1</small><h1>计算理论期末复习</h1><p>LEC6–10 · 从文法与下推自动机，到图灵机与可数性。</p><nav><a href="#l06">从 LEC6 开始</a><a href="#exams">做 2025T1 真题</a></nav></div></header><div class="shell layout"><aside class="side"><div class="navtitle">本页目录</div><nav>'+nav+'</nav></aside><details class="mobilemenu"><summary>跳到讲次、真题或速查</summary><nav>'+nav+'</nav></details><main>'+sections.join('\n')+'</main></div><script>const menu=document.querySelector(".mobilemenu");menu.querySelector("nav").addEventListener("click",()=>{menu.open=false});const chapters=[...document.querySelectorAll("main>.chapter")];const links=[...document.querySelectorAll(".side a")];function position(){const active=chapters.filter(x=>x.getBoundingClientRect().top<=110).pop()||chapters[0];for(const a of links)a.setAttribute("aria-current",String(a.hash==="#"+active.id))}document.addEventListener("scroll",position,{passive:true});position();</script></body></html>';
+const page='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSCI3130 期末复习 · LEC6–10 | VinceJiang Study</title><meta name="description" content="CSCI3130 LEC6–10 复习讲义、2025T1 期末真题逐问解析和双面 A4 核心公式。"><link rel="canonical" href="'+canonical+'"><style>'+mathCSS+'\n'+css+'</style></head><body><header class="bar"><div class="shell"><a class="brand" href="'+home+'">VinceJiang Study</a><nav aria-label="快捷入口"><a href="#overview">讲义</a><a href="#exams">真题</a><a href="#sheets">双面 A4</a></nav></div></header><header class="hero" id="top"><div class="shell"><small>CSCI3130　/　2026T1</small><h1>计算理论期末复习</h1><p>LEC6–10 · 沿正式讲义逐步推导。五讲自学讲解、一套完整真题、两面手抄速查。</p><nav><a href="#l06">从 LEC6 开始</a><a href="#exams">做 2025T1 真题</a></nav></div></header><div class="shell layout"><aside class="side"><div class="navtitle">本页目录</div><nav>'+nav+'</nav></aside><details class="mobilemenu"><summary>跳到讲次、真题或速查</summary><nav>'+nav+'</nav></details><main>'+sections.join('\n')+'</main></div><script>const menu=document.querySelector(".mobilemenu");menu.querySelector("nav").addEventListener("click",()=>{menu.open=false});const chapters=[...document.querySelectorAll("main>.chapter")];const links=[...document.querySelectorAll(".side a")];function position(){const active=chapters.filter(x=>x.getBoundingClientRect().top<=110).pop()||chapters[0];for(const a of links)a.setAttribute("aria-current",String(a.hash==="#"+active.id))}document.addEventListener("scroll",position,{passive:true});position();</script></body></html>';
 writeFileSync(destination,page);
 console.log(mode,destination,seenIds.size+' indexed concepts');

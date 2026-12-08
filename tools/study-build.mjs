@@ -28,7 +28,7 @@ const algorithmsQuiz3Entry = `<a class="handbook-entry" href="${algorithmsQuiz3P
 const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
 const algorithmsFinalDescription = '逐讲复习算法与证明，按题号复做三届期末的 33 道题，并对照每道题的推导与来源。';
 const finalReviewBooks = [
-  {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'LEC6–10 逐讲做题方法、2025T1 整卷解析和双面 A4'},
+  {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'LEC6–10 自学讲义（15 篇）、2025T1 全卷 9 问与双面 A4'},
   {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '逐讲原理、历年试题讲解与闭卷自测'},
   {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '73 张概念卡、三届真题与跨卷方法对照'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
