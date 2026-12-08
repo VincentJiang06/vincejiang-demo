@@ -3,6 +3,146 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-08",
+      "kind": "models",
+      "date": "2026-12-08",
+      "title": "模型动态｜2026-12-08",
+      "intro": "今天上午到此刻的实时更新：Subquadratic 发布了面向结构化决策的 SubQ Snap 1.3；Artificial Analysis 把智谱 GLM-5.4 的 Low 与 High 推理设置记入 Intelligence Index；昨晚日报发出后，Cohere 还发布了开源语音转写模型 Transcribe 2 及其端侧 Nano。今晚约 21:00 的正式日报出来后会再整期替换。",
+      "note": "北京时间 2026-12-08 约 13:54 对照聊天原文打包（含 12-07 22:52 的 Transcribe 2）。这是日报前的实时快照，不是正式日报。事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-08-subq-snap-1-3",
+          "title": "SubQ Snap 1.3",
+          "category": "通用与对话 · Subquadratic · 12 月 7 日",
+          "body": [
+            {
+              "text": "Subquadratic 发布了面向企业智能体工作流的结构化决策模型新版本 SubQ Snap 1.3。它不生成长文，而是对给定的文本或图片，按预设的是/否、选项或打分题给出带概率的判断，上下文 384K，适合工具选择、审核和排序这类需要快速判断的环节。单次调用最多可带 256 个问题、2,500 个选项和 16 张图片；官方还加入后训练校准，让给出的概率更贴近实际正确率。Artificial Analysis 的 Decision Index v2.1 给它 77 分，列为决策模型第一，略高于 Liquid AI 的 d1.3-ultra 和 Base Labs 的 Bison 31B（均为 76），比上一代 Snap 1.2 的 73 高 4 分。官方称单任务约 136 毫秒，比 Snap 1.2 的 166 毫秒快约 18%。若只看不计置信度的 headline 指标，它是 64，与 d1.3-ultra 持平；Artificial Analysis 也指出，它在 HLE-MultiChoice 上的提升来自更多弃答，尝试作答的比例从 50% 降到 22%，准确率从 9% 降到 2%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "subq.ai",
+              "url": "https://subq.ai/subq-snap-1-3"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-glm-5-4-scores",
+          "title": "GLM-5.4 Low / High 记入 Intelligence Index",
+          "category": "评测与榜单 · 智谱 · 12 月 8 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 把智谱 GLM-5.4 的 Low 与 High 推理设置纳入了 Intelligence Index：Low 为 31，High 为 36；此前已报过同一模型的 Max 为 42。High 落在 Low 与 Max 之间，比 Low 高 5 分、比 Max 低 6 分，已经高于上一代 GLM-5.3 的 Max（32），也高于日前上榜的 Ling 3.2 Flash（33），但仍低于 Amazon Ergo（38）和 Step 5（40）。这不是新的模型发布：GLM-5.4 是闭源旗舰，官方介绍为 750B 的 Loop Transformer，上下文 1M，支持图像和视频输入，权重尚未开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "z.ai",
+              "url": "https://z.ai/blog/glm-5.4"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/models/glm-5-4"
+            },
+            {
+              "label": "Artificial Analysis Changelog",
+              "url": "https://artificialanalysis.ai/changelog"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-transcribe-2",
+          "title": "Transcribe 2 / Nano",
+          "category": "图像、语音与视频 · Cohere · 12 月 7 日",
+          "body": [
+            {
+              "text": "昨晚约 21:00 的日报发出后，Cohere 发布了新一代开放权重语音识别模型 Transcribe 2（2B 参数），覆盖英语、普通话、日语、韩语、阿拉伯语等 14 种语言，权重以 Apache-2.0 开放。相比今年 3 月的一代，它补上了词级时间戳、自动语种检测，还可以在逐字稿和去掉口头禅的清洁稿之间切换。官方给出的 Hugging Face Open ASR Leaderboard 英语七项平均词错误率是 4.39%，比上一代的 6.26% 低 1.87 个百分点，也低于 Whisper large-v3；FLEURS 14 语平均为 2.99%。在远场和嘈杂音频上，官方评测里它也是开源模型里最准确的一档，CHiME-6 词错误率为 13.26%。它不做人声分离，也没有原生流式识别。"
+            },
+            {
+              "text": "同系列还有面向端侧的 Transcribe 2 Nano（450M），功能与 2B 版相同，官方主打笔记本、手机和边缘设备，以及高吞吐场景。参数只有上一代 2B 模型的四分之一，官方称它在 14 种语言的平均成绩上已经超过上一代，并且是他们测过的 10 亿参数以下开源模型里，六项基准中五项最准确的。英语七项平均词错误率为 5.22%，长音频六项平均为 8.20%；在语码转换上明显弱于 2B 版，SwitchLingua 词错误率是 14.91%，对 2B 版的 7.05%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cohere.com",
+              "url": "https://cohere.com/blog/transcribe-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sophia-2026-12-08",
+      "kind": "sophia",
+      "date": "2026-12-08",
+      "title": "Sophia｜2026-12-08",
+      "intro": "主题：理顺。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "sophia-2026-12-08-theme",
+          "title": "理顺",
+          "body": [
+            {
+              "text": "今天的气偏沉、偏稳，像用了几天、桌面开始歪斜的屋子。适合把摆着的东西归回原位，把一处说拧了的范围改清楚；不宜另起话题，也不宜翻旧账。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-08-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "挑一件已在推进却有点跑偏的事，只改正其中一处范围或顺序"
+            },
+            {
+              "text": "把这处改正写成一两句别人也能照着做的话，放回原文档"
+            },
+            {
+              "text": "把桌上或文件夹里最碍事的一小堆归位，腾出一块干净地方"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-08-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "另开一个新题目，把力气摊到还没开始的事上"
+            },
+            {
+              "text": "为了证明谁对，把过去的分歧翻出来争一遍"
+            },
+            {
+              "text": "一次改动太多条款，让原本还能用的安排对不上"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "sophia-2026-12-08-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：找出最别扭的那一处偏差，先标出来，不急着大改"
+            },
+            {
+              "text": "下午：只改这一处，写成清楚的一两句，必要时请相关的人确认"
+            },
+            {
+              "text": "晚上：不再加新事，把改过的地方再读一遍，早点休息"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-07",
       "kind": "models",
       "date": "2026-12-07",
