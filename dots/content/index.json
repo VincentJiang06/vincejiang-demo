@@ -7,16 +7,80 @@
       "kind": "models",
       "date": "2026-12-08",
       "title": "模型动态｜2026-12-08",
-      "intro": "今天上午到此刻的实时更新：Subquadratic 发布了面向结构化决策的 SubQ Snap 1.3；Artificial Analysis 把智谱 GLM-5.4 的 Low 与 High 推理设置记入 Intelligence Index；昨晚日报发出后，Cohere 还发布了开源语音转写模型 Transcribe 2 及其端侧 Nano。今晚约 21:00 的正式日报出来后会再整期替换。",
-      "note": "北京时间 2026-12-08 约 13:54 对照聊天原文打包（含 12-07 22:52 的 Transcribe 2）。这是日报前的实时快照，不是正式日报。事实以官方公告为准；汇总仅作线索。",
+      "intro": "今天比较值得看的是两头：阿里 ATH 发布闭源视频模型 HappyWan，官方称可以一次生成最长 45 秒的视频；Reflection 则宣布完成下一代基座 Beam 2 的预训练，总参数 839B、激活 39B，但权重还没开放，中训练和后训练也还在做。另外，Hi3D 发布了面向桌面 3D 打印的 Hi3D AI V3.0 Flash。评测方面，Artificial Analysis 今天发文说，他们自建的浏览器办公任务已经被头部模型做到接近满分，因此没有把这套基准作为公开榜单放出。凌晨已经报过的 SubQ Snap 1.3，以及 GLM-5.4 的 High 36、Low 31，这里只回顾一句。",
+      "note": "北京时间 2026-12-08 20:57 对照聊天原文（正式日报）整期替换午间快照。事实以官方公告为准；汇总仅作线索。",
       "items": [
+        {
+          "id": "models-2026-12-08-beam-2",
+          "title": "Beam 2",
+          "category": "通用与对话 · Reflection · 12 月 8 日",
+          "body": [
+            {
+              "text": "Reflection 今天说明已经完成 Beam 2 的预训练。这是稀疏 MoE 基座，总参数 839B、每 token 激活 39B，预训练 30.7T token；上一代 Beam 是 501B 总参数、23B 激活、23.8T token。官方在自建的三组留出集（私有代码、近期论文、近期网页）上用 bits per byte 比较基座，称 Beam 2 Base 相对 Beam Base 有 2.03× 的算力效率提升，并超过他们评测的其他开放权重基座。他们同时提醒，验证集的污染和输入格式会改变模型排序，因此呼吁建立独立、统一的困惑度评测。官方写明仍在做中训练和后训练，没有给出权重、许可证或可用日期。所以这是基座预训练完成的公告，还不是可以下载或调用的成品模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "reflection.ai",
+              "url": "https://reflection.ai/blog/pretraining-beam2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-happywan",
+          "title": "HappyWan",
+          "category": "图像、语音与视频 · 阿里 ATH · 12 月 8 日",
+          "body": [
+            {
+              "text": "这是阿里 ATH 的新一代视频生成模型，建立在 Wan 和 HappyHorse 之上，覆盖文生视频、图生视频、多模态参考生视频和指定时段的编辑。官方称它能一次生成最长 45 秒的连续视频，比常见的几秒到 30 秒更长，并支持最多 70 个图像、视频或音频参考，用来保持角色、服装和场景一致。它还能同步对白、背景音乐和画面文字，支持英语、普通话、日语、韩语、西班牙语、法语、德语、葡萄牙语等。已在阿里云 Model Studio、Qwen Cloud 和 happywan.com 提供；官方 GitHub 仓库只有说明和 API 入口，没有开放权重。公开材料没有给出第三方榜单分数。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "alibabacloud.com",
+              "url": "https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-hi3d-v3-flash",
+          "title": "Hi3D AI V3.0 Flash",
+          "category": "图像、语音与视频 · Math Magic / Hi3D · 12 月 8 日",
+          "body": [
+            {
+              "text": "这是 Hi3D 面向桌面 3D 打印和快速设计验证的图像转 3D 模型，12 月 8 日通过公司新闻稿发布。官方称完整几何网格平均 18 秒生成，最低成本约每个模型 0.003 美元，几何加贴图约 0.006 美元。相对自家 V3.0 Quality 和 V3.0 Master，官方说整体形状和比例大体保住，差别主要在细部；与其他高速模型 Tripo 2.5、Meshy 6 Lite、Rodin Gen-2.5 Extreme-Low 相比，官方称综合最好，尤其是打印稳定性和去支撑。这是厂商自评，没有独立榜单。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "prtimes.jp",
+              "url": "https://prtimes.jp/main/html/rd/p/000000009.000188344.html"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-aa-browser-office",
+          "title": "Artificial Analysis：浏览器办公任务接近满分",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 8 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 8 日发文介绍一套浏览器办公任务：共 52 道，覆盖网页版 Excel、Word 和 PowerPoint，模型只能看截图、点击和按键。GPT-6 Astra（max）、GPT-6.1 Terra（max）和 Claude Opus 5.5（max）都是 98%，GPT-6.1 Sol（max）是 97%。他们试过把任务加难，但没有做出既能公平、又能把头部模型区分开的浏览器任务，所以选择公开这些发现，而不是把这套基准当成新的公开榜。换成代码工具后，头部模型分数高 2 到 3 分；单次尝试成本大约是浏览器的一半（Terra、Astra、GPT-6.1 Sol）到三分之一（Opus）。文中举例：Terra 用代码约 0.087 美元、用浏览器约 0.17 美元；Opus 用代码约 0.94 美元、用浏览器约 2.90 美元。丢分主要来自看错屏幕，而不是点错或打错：他们抽查的七个模型里，阅读错误占各自丢分的 48% 到 100%。在 400 次已经结束但仍丢分的尝试里，349 次仍报告任务已完成。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser"
+            }
+          ]
+        },
         {
           "id": "models-2026-12-08-subq-snap-1-3",
           "title": "SubQ Snap 1.3",
           "category": "通用与对话 · Subquadratic · 12 月 7 日",
           "body": [
             {
-              "text": "Subquadratic 发布了面向企业智能体工作流的结构化决策模型新版本 SubQ Snap 1.3。它不生成长文，而是对给定的文本或图片，按预设的是/否、选项或打分题给出带概率的判断，上下文 384K，适合工具选择、审核和排序这类需要快速判断的环节。单次调用最多可带 256 个问题、2,500 个选项和 16 张图片；官方还加入后训练校准，让给出的概率更贴近实际正确率。Artificial Analysis 的 Decision Index v2.1 给它 77 分，列为决策模型第一，略高于 Liquid AI 的 d1.3-ultra 和 Base Labs 的 Bison 31B（均为 76），比上一代 Snap 1.2 的 73 高 4 分。官方称单任务约 136 毫秒，比 Snap 1.2 的 166 毫秒快约 18%。若只看不计置信度的 headline 指标，它是 64，与 d1.3-ultra 持平；Artificial Analysis 也指出，它在 HLE-MultiChoice 上的提升来自更多弃答，尝试作答的比例从 50% 降到 22%，准确率从 9% 降到 2%。"
+              "text": "凌晨实时提醒已报：Subquadratic 面向企业智能体工作流的结构化决策模型新版本 SubQ Snap 1.3。它不生成长文，而是对给定的文本或图片，按预设的是/否、选项或打分题给出带概率的判断，上下文 384K，适合工具选择、审核和排序这类需要快速判断的环节。单次调用最多可带 256 个问题、2,500 个选项和 16 张图片；官方还加入后训练校准，让给出的概率更贴近实际正确率。Artificial Analysis 的 Decision Index v2.1 给它 77 分，列为决策模型第一，略高于 Liquid AI 的 d1.3-ultra 和 Base Labs 的 Bison 31B（均为 76），比上一代 Snap 1.2 的 73 高 4 分。官方称单任务约 136 毫秒，比 Snap 1.2 的 166 毫秒快约 18%。若只看不计置信度的 headline 指标，它是 64，与 d1.3-ultra 持平；Artificial Analysis 也指出，它在 HLE-MultiChoice 上的提升来自更多弃答，尝试作答的比例从 50% 降到 22%，准确率从 9% 降到 2%。"
             }
           ],
           "sources": [
@@ -36,7 +100,7 @@
           "category": "评测与榜单 · 智谱 · 12 月 8 日",
           "body": [
             {
-              "text": "Artificial Analysis 把智谱 GLM-5.4 的 Low 与 High 推理设置纳入了 Intelligence Index：Low 为 31，High 为 36；此前已报过同一模型的 Max 为 42。High 落在 Low 与 Max 之间，比 Low 高 5 分、比 Max 低 6 分，已经高于上一代 GLM-5.3 的 Max（32），也高于日前上榜的 Ling 3.2 Flash（33），但仍低于 Amazon Ergo（38）和 Step 5（40）。这不是新的模型发布：GLM-5.4 是闭源旗舰，官方介绍为 750B 的 Loop Transformer，上下文 1M，支持图像和视频输入，权重尚未开放。"
+              "text": "凌晨实时提醒已报：Artificial Analysis 把智谱 GLM-5.4 的 Low 与 High 推理设置纳入了 Intelligence Index：Low 为 31，High 为 36；此前已报过同一模型的 Max 为 42。High 落在 Low 与 Max 之间，比 Low 高 5 分、比 Max 低 6 分，已经高于上一代 GLM-5.3 的 Max（32），也高于日前上榜的 Ling 3.2 Flash（33），但仍低于 Amazon Ergo（38）和 Step 5（40）。这不是新的模型发布：GLM-5.4 是闭源旗舰，官方介绍为 750B 的 Loop Transformer，上下文 1M，支持图像和视频输入，权重尚未开放。"
             }
           ],
           "sources": [
@@ -70,6 +134,22 @@
             {
               "label": "cohere.com",
               "url": "https://cohere.com/blog/transcribe-2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-08-hf-ssh-pq",
+          "title": "Hugging Face SSH 主机密钥轮换（含后量子）",
+          "category": "其他动态 · Hugging Face · 12 月 8 日",
+          "body": [
+            {
+              "text": "Hugging Face 在 12 月 8 日宣布，将于 12 月 9 日 09:00 UTC（北京时间 17:00）轮换 hf.co、ssh.hf.space 和 ssh.hf.jobs 的 SSH 主机密钥，新密钥包含后量子主机密钥。只通过 HTTPS 访问 Hub 的用户不受影响。这是平台安全更新，不是新模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/ssh-post-quantum"
             }
           ]
         }
