@@ -68,19 +68,19 @@ test('generated study pages version their UI assets so updated styles reach retu
    const page = readFileSync(join(out,entry),'utf8');
    assert.ok(page.includes('href="'+theoryFinal+'"') && page.includes('href="'+finals+'"'),entry);
   }
-  for (const id of ['exams','sheets']) {
-   assert.ok(finalHub.includes('href="'+theoryFinal+'#'+id+'"'));
-   assert.ok(theoryReader.includes('id="'+id+'"'));
-  }
+  assert.ok(finalHub.includes('href="'+theoryFinal+'#practice"'));
   assert.equal(theoryReader,readFileSync(new URL('./study-final/csci3130.html',import.meta.url),'utf8'));
-  assert.equal((theoryReader.match(/class="lecturepart"/g)||[]).length,15);
-  assert.equal((theoryReader.match(/class="parttoc"/g)||[]).length,5);
-  assert.equal((theoryReader.match(/class="answer"/g)||[]).length,9);
-  assert.equal((theoryReader.match(/class="sheetface"/g)||[]).length,2);
-  for(const anchor of ['l06-page-57','l08-page-132','l09-page-110','l10-page-130','l10-page-131']) {
-   assert.ok(theoryReader.includes('id="'+anchor+'"') && theoryReader.includes('href="#'+anchor+'"'));
-  }
-  assert.doesNotMatch(theoryReader, /class="original"|href="[^"]*\.pdf/);
+  const theoryChapters=theoryReader.split('<article class="chapter" id="').slice(1);
+  assert.deepEqual(theoryChapters.map(c=>[c.slice(0,3),(c.match(/class="katex"/g)||[]).length,(c.match(/<table>/g)||[]).length]),
+    [['l06',428,3],['l07',963,21],['l08',692,9],['l09',747,14],['l10',506,10]]);
+  assert.equal((theoryReader.match(/class="tablewrap"/g)||[]).length,57);
+  assert.equal((theoryReader.match(/class="unit"/g)||[]).length,113);
+  const ids=Array.from(theoryReader.matchAll(/ id="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const [,anchor] of theoryReader.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor),anchor);
+  for(const anchor of ['practice','l06-s16','exam-2025-q2','exam-2025-q3','exam-2025-q4','exam-2025-q5','exam-2025-q6','exam-2025-q7','l10-s25'])
+    assert.ok(ids.includes(anchor) && theoryReader.includes('href="#'+anchor+'"'),anchor);
+  assert.ok(!/class="(?:original|sheetface|katex-error)"|href="[^"]*\.pdf|\/Users\/|\.md"|15 篇/.test(theoryReader));
   const finalReader = readFileSync(join(out,osFinal.slice(1),'index.html'),'utf8');
   for(const id of ['past-exams','exercises']){
    assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
