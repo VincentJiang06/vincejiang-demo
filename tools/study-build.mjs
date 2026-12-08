@@ -27,7 +27,7 @@ const algorithmsQuiz3Entry = `<a class="handbook-entry" href="${algorithmsQuiz3P
 const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
 const algorithmsFinalDescription = '逐讲复习算法与证明，按题号复做三届期末的 33 道题，并对照每道题的推导与来源。';
 const finalReviewBooks = [
-  {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: '语言与自动机的原理、四年真题逐问讲解和双面速查'},
+  {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'LEC6–10 逐讲做题方法、2025T1 整卷解析和双面 A4'},
   {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '逐讲原理、历年试题讲解与闭卷自测'},
   {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '73 张概念卡、三届真题与跨卷方法对照'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
@@ -40,11 +40,11 @@ const finalReviewOverview = (course) => `<section class="midterm-overview" aria-
 const finalReviewHub = `<main id="main" class="landing">
   <p class="eyebrow">STUDY / 2026T1</p><h1>期末复习</h1>
   <section class="note-group"><h2>CSCI3130 · 计算理论</h2>
-    <p>从有限状态、栈与纸带的差别出发，练习机器构造、非成员证明与归约。</p>
+    <p>本次范围是 LEC6–10。用文法转换、栈和纸带构造解决题目，再练泵引理与对角证明。</p>
     <ul class="note-list midterm-docs">
       <li><a href="${theoryFinalPath}"><strong>期末复习笔记</strong><span>按讲次复习定义、构造和证明。</span></a></li>
-      <li><a href="${theoryFinalPath}#exams"><strong>四年期末真题</strong><span>按原题号核对题意、解法与边界条件。</span></a></li>
-      <li><a href="${theoryFinalPath}#sheets"><strong>双面速查</strong><span>两页 A4 回顾语言层级、证明条件和常用构造。</span></a></li>
+      <li><a href="${theoryFinalPath}#exams"><strong>2025T1 期末真题</strong><span>7 道大题、9 个计分小问，可逐问展开解析。</span></a></li>
+      <li><a href="${theoryFinalPath}#sheets"><strong>双面速查</strong><span>正反两面整理核心定义、公式、构造和证明条件。</span></a></li>
     </ul>
   </section>
   <section class="note-group"><h2>CSCI3150 · 操作系统</h2>
