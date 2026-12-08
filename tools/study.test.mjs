@@ -111,6 +111,12 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(quick.includes('id="L'+num+'"') && quick.includes(aiFinal+'#lec'+num));
   }
   assert.ok(quick.includes('id="search-cost"') && quick.includes('id="model-cost"'));
+  assert.doesNotMatch(quick,/ESTR|Hessian|拉格朗日|KKT|迁移学习|正交投影/);
+  assert.equal((quick.match(/class="notes"/g)||[]).length,42);
+  assert.ok((quick.match(/class="method"/g)||[]).length>=30);
+  for(const n of ['01','02','03','04','05','06','07','08','09','10']){
+   assert.ok(quick.includes('class="method" id="L'+n+'-'));
+  }
   assert.doesNotMatch(quick,/katex-error|file:\/\/|\/Users\//);
   for(const id of ['paperbank','sheet']){
    assert.ok(finalHub.includes('href="'+aiFinal+'#'+id+'"'));

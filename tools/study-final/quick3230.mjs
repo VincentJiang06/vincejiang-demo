@@ -4,11 +4,13 @@ import {esc} from '../study.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 const lectures = JSON.parse(read('quick3230.json'));
+const guides = JSON.parse(read('quick3230-steps.json'));
+const guideCount = Object.values(guides).flat().length;
 const num = n => String(n).padStart(2,'0');
 const base = '/study/2026T1/final/csci3230/';
 const canonical = 'https://vincejiang.com'+base+'quick/';
 const title = 'L01–L10 考前速览 · CSCI3230 人工智能 · Study';
-const description = '十讲人工智能的概念、计算步骤和算法时空复杂度。按讲次阅读，也可按中英文术语查找。';
+const description = 'CSCI3230 ENGG LEC 十讲复习。按主题查概念和时空复杂度，逐步练习计算、算法执行与验算。';
 const math = tex => katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
 function inline(text){
   const parts=text.split('$');
@@ -56,6 +58,14 @@ function costs(){
   <p>${inline(String.raw`**补充 · L02–L03** 对 $m$ 个样本、$n$ 个特征，逐条累加稠密线性或逻辑回归的整批梯度，一次更新用 $O(mn)$ 时间、$O(n)$ 额外空间。若显式构造并直接求解满秩正规方程，用 $O(mn^2+n^3)$ 时间、$O(n^2)$ 额外空间。`)}</p>
   </div></section>`;
 }
+function instructions(key){
+  return (guides[key]||[]).map(({title,steps,check},j)=>`
+    <details class="method" id="${key}-how-${j+1}">
+      <summary><span>${esc(title)}</span><small>${steps.length} 步</small></summary>
+      <ol>${steps.map(s=>`<li>${inline(s)}</li>`).join('')}</ol>
+      <p class="check"><strong>核对</strong> ${inline(check)}</p>
+    </details>`).join('');
+}
 function lecture({n,title,en,lead,topics}){
   const id='L'+num(n);
   return `<section class="unit" id="${id}"><header><span class="no">${num(n)}</span><div>
@@ -63,7 +73,7 @@ function lecture({n,title,en,lead,topics}){
   <a class="more" href="${base}#lec${num(n)}">本讲详解 ↗</a></header>
   ${topics.map(({name,p,items},i)=>`<div class="topic" id="${id}-${i+1}">
   <h3><a href="#${id}-${i+1}">${esc(name)}</a><small>TOPIC ${num(i+1)}　·　p. ${esc(p)}</small></h3>
-  <ul>${items.map(s=>`<li>${inline(s)}</li>`).join('')}</ul></div>`).join('')}
+  <div class="notes"><ul>${items.map(s=>`<li>${inline(s)}</li>`).join('')}</ul>${instructions(id+'-'+(i+1))}</div></div>`).join('')}
   </section>`;
 }
 export function renderQuickReview(){
@@ -81,8 +91,14 @@ export function renderQuickReview(){
 <select aria-label="跳转到讲次" id="jump"><option value="top">讲次目录</option>${links.map(([id,s])=>`<option value="${id}">${id==='cost'?'Σ':id}　${esc(s)}</option>`).join('')}</select>
 <nav aria-label="讲次目录">${links.map(([id,s])=>`<a href="#${id}"><span>${id==='cost'?'Σ':id}</span>${esc(s)}</a>`).join('')}</nav>
 <a class="back" href="${base}#paperbank">历年试题解析 ↗</a></div></aside>
-<main><div class="intro"><div><div class="overline">CSCI3230　/　2026 T1</div><h1>L01–L10 考前速览</h1>
-<p>按主题复习概念、算法步骤与计算方法。页码对应本学期课件。</p></div>${read('quick3230.svg')}</div>
+<main><div class="intro"><div><div class="overline">CSCI3230　/　ENGG LEC　/　2026 T1</div><h1>L01–L10 考前速览</h1>
+<p>按讲次查概念和复杂度。展开算法步骤，看每一步怎么算、何时停、怎样验算。</p></div>${read('quick3230.svg')}</div>
+<div class="modes">
+  <div role="group" aria-label="阅读方式"><button data-mode="quick" aria-pressed="true">概念速览</button>
+  <button data-mode="steps" aria-pressed="false">只看算法</button>
+  <button data-mode="full" aria-pressed="false">全部展开</button></div>
+  <span>${guideCount} 组操作步骤　·　页码对应课件</span>
+</div>
 <div id="status" hidden><span role="status"></span><button id="clear">清除搜索</button></div>
 ${lectures.map(lecture).join('')}${costs()}
 <footer><a href="${base}">← 期末复习笔记</a><a href="${base}#paperbank">历年试题解析 ↗</a><a href="#top">回到顶部 ↑</a></footer>
