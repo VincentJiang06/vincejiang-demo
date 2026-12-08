@@ -40,7 +40,7 @@ md.renderer.rules.link_close = (tokens,i,opts,env,self) => {
 md.renderer.rules.table_open=()=>'<div class="tablewrap"><table>';
 md.renderer.rules.table_close=()=>'</table></div>';
 const seenIds = new Set();
-const render = s => withRefs(md.render(s));
+const render = s => withRefs(md.render(s)).replace(/<blockquote>\n<p><strong>p\.(\d+)<\/strong>([\s\S]*?)<\/blockquote>/g,(_,p,body)=>'<details class="source-question"><summary>查看讲义原题 · p.'+p+'</summary><blockquote><p>'+body+'</blockquote></details>');
 function withRefs(html) {
   return html.replace(/〔([^〕]*#[^〕]+)〕/g,(_,ref)=>{
     const inside=ref.replace(/#(L\d\d-\d\d)/g,(label,id)=>{
@@ -78,7 +78,7 @@ for(const [id,title] of lectures) {
   for(const [,label,file] of partsList) {
     const partID=file.toLowerCase()+'-start';
     const [fragment]=parts(read(file));
-    const lectureText = local ? fragment : fragment.replace(/^> \*\*p\.\d+\*\*[^\S\n]*[A-Z][^\n]*\n?/gm,'');
+    const lectureText = local ? fragment : fragment.replace(/^> \*\*p\.\d+\*\*[^\n]*(?:\n>[^\n]*)*/gm,'');
     const text=lectureText.replace(/^.*\[本讲目录\][^\n]*\n+/, '');
     const split=text.split(/^## /m);const leading=split.shift().trim();
     const items=split.map((chunk)=>{
