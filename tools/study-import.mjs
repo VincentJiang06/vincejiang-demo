@@ -8,6 +8,7 @@ export const isNote=p=>p.endsWith('.md')&&!localAssignment(p)&&!p.split('/').som
 export function publicText(s){
  return publicStudySections(s).split('\n').filter(l=>!/^(- 编写：|本次来源核对范围|本次范围内索引共有|原件已归档，工作包已解压|.*`study\/exercise\/` 是用户明确指定)/.test(l))
  .join('\n')
+ .replace(/^\[在 Quiz 3 手册里[^\n]+\]\(https:\/\/vincejiang\.com\/study\/2026T1\/CSCI3160\/quiz3\/#cover-lab\)\n\n/gm,'')
  .replace(/^本轮替换前的稿件和导航保存在.*$/gm,'')
  .replace(/^2026-10-19 已依据原始课件从头重写三稿。替换前稿件保存在.*$/gm,'')
  .replace(/现存 PDF 导出属于旧快照；(?:本轮重写以 Markdown 为准，网站尚未同步本轮内容。|现行复习文档以 Markdown 为准。)/g,'')

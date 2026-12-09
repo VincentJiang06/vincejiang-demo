@@ -43,7 +43,7 @@ test('source catalog rejects duplicate output keys rather than silently overwrit
 });
 
 test('generated study pages version their UI assets so updated styles reach returning readers', async () => {
- const {mkdtempSync,readFileSync,rmSync}=await import('node:fs');
+ const {mkdtempSync,readFileSync,rmSync,existsSync}=await import('node:fs');
  const {tmpdir}=await import('node:os');
  const {join}=await import('node:path');
  const {buildStudy}=await import('./study-build.mjs');
@@ -69,7 +69,7 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(page.includes('href="'+theoryFinal+'"') && page.includes('href="'+finals+'"'),entry);
   }
   assert.ok(finalHub.includes('href="'+theoryFinal+'#practice"'));
-  assert.equal(theoryReader,readFileSync(new URL('./study-final/csci3130.html',import.meta.url),'utf8'));
+  assert.ok(theoryReader.includes('data-study-reader="csci3130"'));
   const theoryChapters=theoryReader.split('<article class="chapter" id="').slice(1);
   assert.deepEqual(theoryChapters.map(c=>[c.slice(0,3),(c.match(/class="katex"/g)||[]).length,(c.match(/<table>/g)||[]).length]),
     [['l06',428,3],['l07',963,21],['l08',692,9],['l09',747,14],['l10',506,10]]);
@@ -141,7 +141,15 @@ test('generated study pages version their UI assets so updated styles reach retu
   const redirects=JSON.parse(readFileSync(new URL('./study-redirects.json',import.meta.url),'utf8'));
   const nginx=readFileSync(new URL('../docker/site.conf',import.meta.url),'utf8');
   const course3160=decodeURI(readFileSync(join(out,'study/2026T1/CSCI3160/index.html'),'utf8'));
-  assert.match(course3160,/Quiz 3 · L15–L18/);
+  for(const old of ['study/csci3150-neo','study/csci3230-neo','study/2026T1/CSCI3150/handbook','study/2026T1/CSCI3160/quiz3']){
+   assert.equal(existsSync(join(out,old)),false,old);
+  }
+  for(const page of [theoryReader,quick,aiFinalReader,algorithmReader,finalReader]){
+   assert.equal((page.match(/id="study-theme"/g)||[]).length,1);
+   assert.equal((page.match(/const key = 'vince-study-theme'/g)||[]).length,1);
+   assert.ok(page.indexOf('vince-study-theme')<page.indexOf('<style'));
+   assert.match(page,/study-appearance\.css\?v=[a-f0-9]{12}/);
+  }
   for(const ordered of [['L01-P1','L01-P2','L01-P3'],['L15-最大流','L16-顶点覆盖','L17-旅行商','L18-集合覆盖','L19-k-center'],['T08-白路径','T09-SCC','T10-负环检测','T10-补充','T11-最大流','T12-NP','T13-覆盖']]){
    const offsets=ordered.map(k=>course3160.indexOf('/CSCI3160/'+k));
    assert.ok(offsets.every((v,i)=>v>=0&&(!i||v>offsets[i-1])),ordered.join(' → '));
@@ -150,7 +158,7 @@ test('generated study pages version their UI assets so updated styles reach retu
    const catalog=readFileSync(join(out,'study/2026T1',old.split('/')[0],'index.html'),'utf8');
    const [key,fragment]=destination.split('#');
    const oldUrl='/study/2026T1/'+old.replace(/\.md$/,'.html');
-   const target=key.startsWith('/study/csci3230-neo/')?key:'/study/2026T1/'+key.replace(/\.md$/,'.html');
+   const target=key.startsWith('/study/')?key:'/study/2026T1/'+key.replace(/\.md$/,'.html');
    const page=readFileSync(join(out,oldUrl.slice(1)),'utf8');
    assert.match(page,/noindex,follow/);assert.doesNotMatch(page,/<article>/);
    assert.ok(decodeURI(page).includes('href="'+target+(fragment?'#'+fragment:'')+'"'));
@@ -160,11 +168,11 @@ test('generated study pages version their UI assets so updated styles reach retu
   const aiCatalog=readFileSync(join(out,'study/2026T1/CSCI3230/index.html'),'utf8');
   assert.doesNotMatch(aiCatalog,/ESTR|拓展阅读/);
   for(let i=1;i<=12;i++){
-   const id='unit-L'+String(i).padStart(2,'0');
-   assert.ok(aiCatalog.includes('/study/csci3230-neo/read.html#'+id));
+   const id='lec'+String(i).padStart(2,'0');
+   assert.ok(aiCatalog.includes(aiFinal+'#'+id));
   }
   const aiTutorial=readFileSync(join(out,'study/2026T1/CSCI3230/T03-支持向量机实践.html'),'utf8');
-  assert.ok(aiTutorial.includes('href="/study/csci3230-neo/read.html#L04-kernel"'));
+  assert.ok(aiTutorial.includes('href="/study/2026T1/final/csci3230/#lec04"'));
   const retired=readFileSync(join(out,'study/2026T1/CSCI3130/L00-L06-期中全面复习.html'),'utf8');
   assert.match(retired,/noindex,follow/);
   assert.ok(decodeURI(retired).includes('url=/study/2026T1/CSCI3130/L01-L06-期中详细复习.html'));

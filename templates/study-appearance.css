@@ -1,0 +1,99 @@
+/* Native picker shared by the course shell and the five independent readers. */
+.study-appearance {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  gap: .35rem;
+  min-height: 32px;
+  padding: 0 .42rem;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: inherit;
+  font: 500 14px/1.3 system-ui,sans-serif;
+}
+.study-appearance > span {display: inline; font: 18px/1 system-ui; color: inherit}
+.study-appearance #study-theme {
+  display: block; width: auto; max-width: none; height: 30px; margin: 0;
+  padding: 0; border: 0; font: inherit; color: inherit;
+  background: transparent; cursor: pointer;
+}
+.study-appearance option {color: CanvasText; background: Canvas}
+.study-appearance:focus-within {outline: 2px solid currentColor; outline-offset: 2px}
+html:not([data-study-reader]) header > .study-appearance {margin-inline-start: auto}
+@media (max-width:700px) {
+  .study-appearance {width:34px; min-height:34px; padding:0; justify-content:center}
+  .study-appearance #study-theme {position:absolute; inset:0; width:100%; height:100%; opacity:0}
+  .bar .study-appearance > span {display:inline}
+}
+@media print {.study-appearance {display:none !important}}
+
+@media screen {
+  html[data-study-redirect][data-theme="dark"] {color-scheme:dark; color:#e2e8ee; background:#141b22}
+  html[data-study-redirect][data-theme="dark"] a {color:#8fcbea}
+
+  /* The books use different names for the same roles. Keep their typography,
+     math metrics and document scans, and change the reading surfaces. */
+  html[data-study-reader][data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#121b1b; --paper:#192323; --card:#202e2d; --surface:#233230;
+    --ink:#e6efeb; --muted:#b4c7bf; --soft:var(--muted); --hint:var(--muted);
+    --secondary:var(--muted); --line:#455852; --wash:#293e37; --tint:var(--wash);
+    --pine:#87d9bd; --teal:var(--pine); --accent:var(--pine); --tone-a:var(--pine);
+    --rust:#f5b488; --gold:var(--rust); --copper:var(--rust); --tone-b:var(--rust);
+    --dark:var(--pine);
+  }
+  [data-study-reader][data-theme="dark"] :is(input,select,dialog) {color:var(--ink)}
+  [data-study-reader][data-theme="dark"] :is(:focus-visible) {outline-color:#f3bd86}
+  [data-study-reader][data-theme="dark"] ::selection {background:#326552; color:#fff}
+
+  [data-study-reader="csci3130"][data-theme="dark"] :is(.hero,.toc,.tablewrap,pre,code,th) {
+    background:var(--surface); color:var(--ink); border-color:var(--line)
+  }
+  [data-study-reader="csci3130"][data-theme="dark"] .practice {border-color:var(--line)}
+  [data-study-reader="csci3130"][data-theme="dark"] .practice a {background:var(--card); border-color:var(--line)}
+  [data-study-reader="csci3130"][data-theme="dark"] .bar nav [aria-current] {background:var(--pine);color:#102b23}
+  [data-study-reader="csci3130"][data-theme="dark"] .prompt {background:#322c25; border-color:var(--copper)}
+  [data-study-reader="csci3130"][data-theme="dark"] td {border-color:var(--line)}
+  [data-study-reader="csci3130"][data-theme="dark"] tbody tr:nth-child(even) {background:#1c2927}
+  [data-study-reader="csci3130"][data-theme="dark"] tbody tr:hover {background:var(--wash)}
+
+  [data-study-reader="csci3150"][data-theme="dark"] :is(aside.sidebar,.js aside.sidebar.shown,button,select,.atlas,.experiment,
+    .recall,.journey>div,.exam-answer,#vm-out,.skip,th) {background:var(--surface); color:var(--ink)}
+  [data-study-reader="csci3150"][data-theme="dark"] .top button {background:transparent; color:white}
+  [data-study-reader="csci3150"][data-theme="dark"] :is(.lead,.chapter>h2+p,.navlist p,.folio>summary small) {color:var(--muted)}
+  [data-study-reader="csci3150"][data-theme="dark"] :is(.recall>summary,.exam-answer h4) {color:var(--pine)}
+  [data-study-reader="csci3150"][data-theme="dark"] :is(.navlist a[aria-current=true],.navlist a:hover,.results a:hover) {background:var(--wash)}
+  [data-study-reader="csci3150"][data-theme="dark"] :is(p,li,td,summary,h3) code {background:var(--surface);color:var(--ink)}
+  [data-study-reader="csci3150"][data-theme="dark"] .study-routes a:first-child {background:#255546;color:white}
+  [data-study-reader="csci3150"][data-theme="dark"] .journey {background:var(--line);border-color:var(--line)}
+
+  [data-study-reader="csci3230"][data-theme="dark"] :is(.side,.routes a,th,pre,blockquote,details,.orig,.reading .practice,
+    .studycalc,.mastfigure,.editionlabel,.reader button,.reader input,.btn2,.dialoghead button,#zoomlevel,.scan-open,
+    .scan-tools button,.scan-tools select,.scan-close,.studycalc select,.skip:focus,.skip-reader) {background:var(--surface);color:var(--ink)}
+  [data-study-reader="csci3230"][data-theme="dark"] :is(.chapter>h2+.lead,.side span,.paperq .qsource,.scan-head) {color:var(--muted)}
+  [data-study-reader="csci3230"][data-theme="dark"] :is(.side a:hover,.side a[aria-current],details[open]>summary,.routes a:hover,
+    .paperlist a:hover,.paperq details[open]>summary,.edition details[open]>summary) {background:var(--wash);color:var(--ink)}
+  [data-study-reader="csci3230"][data-theme="dark"] details>summary {color:var(--teal)}
+  [data-study-reader="csci3230"][data-theme="dark"] tr:nth-child(even) td {background:#1e2b28}
+  [data-study-reader="csci3230"][data-theme="dark"] .paper-stage {background:#121a19}
+  [data-study-reader="csci3230"][data-theme="dark"] .scan-tools button:disabled {color:var(--muted);background:var(--bg)}
+  [data-study-reader="csci3230"][data-theme="dark"] svg[style*="background:#fff"] {background:var(--paper) !important}
+  [data-study-reader="csci3230"][data-theme="dark"] svg [stroke^="#"] {stroke:#91c9cc}
+  [data-study-reader="csci3230"][data-theme="dark"] svg [stroke="#c6cdd1"] {stroke:var(--line)}
+  [data-study-reader="csci3230"][data-theme="dark"] svg [stroke="#a63c28"] {stroke:var(--rust)}
+  [data-study-reader="csci3230"][data-theme="dark"] svg :is([fill="#243a47"],[fill="#1f4052"]) {fill:var(--ink)}
+  [data-study-reader="csci3230"][data-theme="dark"] svg :is([fill="#175d74"],[fill="#536b78"]) {fill:#91c9cc}
+  [data-study-reader="csci3230"][data-theme="dark"] svg [fill="white"] {fill:var(--surface)}
+  [data-study-reader="csci3160"][data-theme="dark"] svg [fill="#fffaf0"] {fill:var(--paper)}
+
+  [data-study-reader="quick"][data-theme="dark"] :is(.find,.modes>div,.method,.method[open],thead,tbody th) {
+    background:var(--surface);color:var(--ink);border-color:var(--line)
+  }
+  [data-study-reader="quick"][data-theme="dark"] :is(strong,.katex,.method summary) {color:var(--ink)}
+  [data-study-reader="quick"][data-theme="dark"] :is(.method summary:hover,.method[open] summary,tbody tr:hover) {
+    background:var(--wash);color:var(--teal)
+  }
+  [data-study-reader="quick"][data-theme="dark"] .method li::before {background:var(--wash);color:var(--teal)}
+  [data-study-reader="quick"][data-theme="dark"] .method .check {color:var(--muted)}
+}

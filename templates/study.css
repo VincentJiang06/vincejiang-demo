@@ -126,8 +126,6 @@ article .katex-display>.katex{display:block;max-width:none;overflow:visible;vert
 .study-hint .study-hint{background:var(--paper);margin:.8rem 0;padding:0 .75rem}
 @media(max-width:760px){.study-hint{padding:0 .65rem}.study-hint .study-hint{padding:0 .5rem}}
 
-.theme-control{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}
-.theme-control select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--field);border-radius:4px;padding:7px;min-height:36px}
 ::selection{background:var(--selected);color:var(--ink)}
 @media print{
  :root,:root[data-theme="dark"]{color-scheme:light;--ink:#222a32;--muted:#5c6873;--line:#e1e5e8;--accent:#245a79;--paper:#fff;--surface:#f7f9fa;--code:#f1f4f6;--selected:#eef4f7;--quote:#455765;--keyword:#81498e;--string:#257050;--comment:#64717c;--number:#966017}
@@ -140,18 +138,3 @@ article .katex-display>.katex{display:block;max-width:none;overflow:visible;vert
 .midterm-course{scroll-margin-top:24px;margin-top:42px}
 .midterm-docs a{padding:18px 0}
 .midterm-docs a span{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
-
-.handbook-entry {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  margin: 26px 0 34px; padding: clamp(18px, 3vw, 28px);
-  border: 1px solid var(--line); border-inline-start: 4px solid var(--accent);
-  background: var(--surface); color: var(--ink); text-decoration: none;
-}
-.handbook-entry:hover { background: var(--selected); }
-.handbook-entry small { color: var(--muted); font-weight: 650; letter-spacing: .08em; }
-.handbook-entry strong { display: block; margin: 5px 0 6px; font-size: clamp(22px, 3vw, 28px); }
-.handbook-entry > span > span { color: var(--muted); line-height: 1.65; }
-.handbook-entry b { color: var(--accent); white-space: nowrap; }
-@media (max-width: 540px) {
-  .handbook-entry { align-items: flex-start; flex-direction: column; gap: 12px; }
-}

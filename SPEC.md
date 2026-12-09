@@ -336,7 +336,7 @@ curl -s localhost:8080/health          # → ok
 
 ### 期末复习专栏
 
-`/study/2026T1/final/` 收录 CSCI3150 操作系统复习笔记，Study 首页、学期目录和课程页均链接专栏与正文。独立公开稿 `tools/study-final/csci3150.html` 原样构建到 `/study/2026T1/final/csci3150/`。专栏按原理、历年真题、闭卷推演提供入口，真题和自编练习在正文标明来源。仅部署公开稿，原始课件、试卷扫描和个人作答留在本地。
+`/study/2026T1/final/` 收录 CSCI3150 操作系统复习笔记，Study 首页、学期目录和课程页均链接专栏与正文。独立公开稿 `tools/study-final/csci3150.html` 接入 Study 外观控件后构建到 `/study/2026T1/final/csci3150/`。专栏按原理、历年真题、闭卷推演提供入口，真题和自编练习在正文标明来源。仅部署公开稿，原始课件、试卷扫描和个人作答留在本地。
 
 ### CSCI3160 期末复习
 
@@ -344,7 +344,7 @@ CSCI3160 期末专栏与其他课程共用学期期末目录。Study 首页、�
 
 ### CSCI3130 期末复习
 
-Study 首页、学期首页、CSCI3130 课程目录和共享期末专栏均提供 `/study/2026T1/final/csci3130/`。公开单页源为 `tools/study-final/csci3130.html`。Study 生成器原样写入，随后主站构建统一加入 `/assets/beacon.js`。2026T1 本次考试范围为 LEC6–10。专题只读取 L06 至 L10 的五份「对话复习」Markdown，沿用讲内考点、真题与附录。题号索引链接各讲正文。用 `node tools/render-csci3130-final.mjs <期末复习文件夹> public tools/study-final/csci3130.html` 生成公开版，模式 `local` 生成带英文题面和 PDF 链接的离线版。公开题面由 `tools/study-final/csci3130-prompts.mjs` 中文重述，逐个填入原公式。两版均预渲染 KaTeX 并内嵌字体，发布前对照五份源稿核对公式、表格与锚点。
+Study 首页、学期首页、CSCI3130 课程目录和共享期末专栏均提供 `/study/2026T1/final/csci3130/`。公开单页源为 `tools/study-final/csci3130.html`。Study 生成器接入统一外观，随后主站构建统一加入 `/assets/beacon.js`。2026T1 本次考试范围为 LEC6–10。专题只读取 L06 至 L10 的五份「对话复习」Markdown，沿用讲内考点、真题与附录。题号索引链接各讲正文。用 `node tools/render-csci3130-final.mjs <期末复习文件夹> public tools/study-final/csci3130.html` 生成公开版，模式 `local` 生成带英文题面和 PDF 链接的离线版。公开题面由 `tools/study-final/csci3130-prompts.mjs` 中文重述，逐个填入原公式。两版均预渲染 KaTeX 并内嵌字体，发布前对照五份源稿核对公式、表格与锚点。
 
 ### CSCI3230 期末复习
 
@@ -352,18 +352,9 @@ Study 首页、学期首页和 CSCI3230 课程页从同一「期末复习」专�
 
 十讲速览单独发布到 `/study/2026T1/final/csci3230/quick/`，从期末专栏和 3230 复习笔记进入。逐讲内容在 `tools/study-final/quick3230.json`，同名生成器在构建时渲染公式和复杂度表。历年试题及其他专题保留各自的入口。
 
-### CSCI3150 操作系统图解课堂
+### Study 外观与课程入口
 
-`tools/study-build.mjs` 将 `tools/study-neo/` 中的静态教材部署到 `/study/csci3150-neo/`。Study 首页、学期页及 CSCI3150 课程页均设有入口。八个主题在 `read.html` 连续排版，小课和实验均支持片段链接。原主题地址会保留小课或实验位置并转到连续正文。离线包包含正文、图示、搜索及实验所需的本地资源。
-
-### CSCI3230 人工智能图解课堂
-
-人工智能图解课堂从 `tools/study-ai-neo/` 发布到 `/study/csci3230-neo/`，Study 首页、学期页和 CSCI3230 课程页均有入口。离线包与线上教材共用同一套正文和资源。
-
-图解课堂按本期 CSCI3230 的 L01–L12 排列。每讲的实用案例嵌在相关理论之后。`final.html` 用原创数据串讲本期四份作业涉及的方法，保留题号作为学习索引。原题数据上的逐问答案、图表及提交文件留在本地课程资料。离线包包含精讲页，网页下载按钮按本次内容标记版本。
-
-2026-11-30 起，CSCI3230 学期页直接列出十二讲及已有九篇辅导。学期目录的旧分篇和旧阅读导航由 `tools/study-redirects.json` 映射到图解课堂，每个旧地址提供保留查询参数的精确 301 和静态 noindex 跳转页。独立延伸材料退回第一讲，混有延伸的旧章转到相应正课。辅导中的讲次链接直接到现行正文。旧发布稿作为历史来源保留在仓库；构建不输出其教材正文、目录或站点索引。学期笔记导入器不用于生成图解课堂。
-
+Study 首页、学期目录、正文和各期末专题共用跟随系统、浅色和深色三种外观，偏好存于 `vince-study-theme`。独立期末专题在构建时接入共享控件与屏幕配色。图解课堂和 CSCI3160 Quiz 3 手册已下线。旧 AI 笔记地址及辅导中的讲次链接转到现有期末讲义的相应章节。
 
 ### CSCI3130 课件跟进（2026-11-13）
 
