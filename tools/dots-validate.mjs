@@ -14,8 +14,8 @@ export function validate(data){
  for(const e of [...data.editions,...data.examples]){keys(e,['id','kind','date','title','intro','note','items','sample']);unique(e.id);assert(KINDS.includes(e.kind),`未知类型: ${e.kind}`);text(e.title);text(e.intro);if(e.sample){assert(data.examples.includes(e),'示例不得混入正式内容');}else{date(e.date);assert(data.editions.includes(e));}
  assert(Array.isArray(e.items)&&e.items.length>0&&e.items.length<=50);if(e.kind==='hn'&&!e.sample)assert.equal(e.items.length,10,'正式 HN 必须十篇');
  for(const i of e.items){keys(i,['id','title','category','body','takeaway','sources','artist','album','releaseDate','durationMs','catalogId','artwork','preview']);unique(i.id);text(i.title);if(i.artwork!==undefined)assert(safeArtwork(i.artwork),'封面必须是核验的 Apple CDN 固定尺寸 URL');if(i.preview!==undefined)text(i.preview);assert(Array.isArray(i.body)&&i.body.length>0);for(const b of i.body){keys(b,['heading','text']);if(b.heading)text(b.heading);text(b.text);}assert(Array.isArray(i.sources));
- // Sophia 只发布面向读者的文字，不附外部占卜站点。其他正式类型仍须有 HTTPS 来源。
- if(!e.sample&&e.kind==='sophia')assert.equal(i.sources.length,0,'Sophia 不附外部来源');
+ // 算命大师只发布面向读者的文字，不附外部占卜站点。其他正式类型仍须有 HTTPS 来源。
+ if(!e.sample&&e.kind==='sophia')assert.equal(i.sources.length,0,'算命大师不附外部来源');
  if(!e.sample&&e.kind!=='sophia')assert(i.sources.length>0,'正式内容必须有来源');
  for(const s of i.sources){keys(s,['label','url']);text(s.label);assert.equal(new URL(s.url).protocol,'https:');}if(e.kind==='music'&&!e.sample){text(i.artist);text(i.album);date(i.releaseDate);assert(Number.isInteger(i.durationMs)&&i.durationMs>0);assert(i.sources.some(s=>new URL(s.url).hostname==='music.apple.com'),'必须有官方曲目链接');}if(e.kind==='hn'&&!e.sample){text(i.takeaway);assert(i.sources.some(s=>new URL(s.url).hostname==='news.ycombinator.com'),'必须保留 HN 讨论');}}
  }

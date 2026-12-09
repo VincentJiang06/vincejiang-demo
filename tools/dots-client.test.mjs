@@ -79,7 +79,7 @@ test('board editions keep verified dates and the old archive',()=>{
  assert.equal(by('cuhk','2026-12-05').title,'港中大工程与 CSE｜近况一览（2026-12-05）');
  assert.equal(by('cuhk','2026-12-05').items.length,10);
  const today=by('sophia','2026-12-07');
- assert.equal(today.title,'Sophia｜2026-12-07');
+ assert.equal(today.title,'算命大师｜2026-12-07');
  assert.deepEqual(today.items.map(i=>i.title),['摸底','宜','忌','可以这么安排']);
  assert.deepEqual(today.items.map(i=>i.id),['sophia-2026-12-07-theme','sophia-2026-12-07-yi','sophia-2026-12-07-ji','sophia-2026-12-07-plan']);
  assert.equal(today.items.every(i=>i.sources.length===0),true);
@@ -92,7 +92,7 @@ test('board editions keep verified dates and the old archive',()=>{
  assert.equal(by('cuhk','2026-12-07'),undefined);
  assert.equal(by('cuhk','2026-12-08'),undefined);
  const sophiaDay=by('sophia','2026-12-08');
- assert.equal(sophiaDay.title,'Sophia｜2026-12-08');
+ assert.equal(sophiaDay.title,'算命大师｜2026-12-08');
  assert.deepEqual(sophiaDay.items.map(i=>i.title),['理顺','宜','忌','可以这么安排']);
  assert.deepEqual(sophiaDay.items.map(i=>i.id),['sophia-2026-12-08-theme','sophia-2026-12-08-yi','sophia-2026-12-08-ji','sophia-2026-12-08-plan']);
  assert.equal(sophiaDay.items.every(i=>i.sources.length===0),true);
@@ -124,7 +124,7 @@ test('board editions keep verified dates and the old archive',()=>{
 test('hn still requires ten items and a HN link; sophia stays sourceless; models may be shorter',()=>{
  const hn=content();hn.editions.find(e=>e.kind==='hn').items.pop();assert.throws(()=>validate(hn),/十篇/);
  const models=content();models.editions.find(e=>e.kind==='models').items=models.editions.find(e=>e.kind==='models').items.slice(0,3);assert.doesNotThrow(()=>validate(models));
- const sophia=content();sophia.editions.find(e=>e.kind==='sophia').items[0].sources=[{label:'外部',url:'https://example.com/fortune'}];assert.throws(()=>validate(sophia),/Sophia/);
+ const sophia=content();sophia.editions.find(e=>e.kind==='sophia').items[0].sources=[{label:'外部',url:'https://example.com/fortune'}];assert.throws(()=>validate(sophia),/算命大师/);
  const bare=content();bare.editions.find(e=>e.kind==='models').items[0].sources=[];assert.throws(()=>validate(bare),/来源/);
 });
 test('static pages render three sections, the wordmark, and the old editions',()=>{
@@ -132,7 +132,7 @@ test('static pages render three sections, the wordmark, and the old editions',()
  try{
   const dir=join(root,'dots');cpSync(new URL('../dots/',import.meta.url),dir,{recursive:true});buildDots(dir);
   const home=readFileSync(join(dir,'index.html'),'utf8');
-  for(const name of ['模型动态','CUHK info','Sophia'])assert.ok(home.includes('>'+name+'<'),name);
+  for(const name of ['模型动态','CUHK info','算命大师'])assert.ok(home.includes('>'+name+'<'),name);
   assert.match(home,/groks<span class="brand-dot">\.<\/span>/);
   assert.match(home,/\/groks\.svg/);
   assert.doesNotMatch(home,/mandy\.svg|蒋中正|四栏/);

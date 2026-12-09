@@ -57,8 +57,8 @@ export function buildMainReaders(out, render) {
     for(const a of main.querySelectorAll('a[href^="/"]')) a.setAttribute('href',new URL(a.getAttribute('href'),dots).href);
     page(localDots+path,{title:edition.title,desc:edition.intro,canonical:dots+path,main:'<main class="wrap apex-reader"><nav class="reader-tools"><a href="'+localDots+'/">Dots 期次目录</a><a href="/explore/">全站目录</a></nav>'+main.innerHTML+'</main>'});
   }
-  const labels={hn:'每日精读',music:'每周歌单',models:'模型动态',cuhk:'CUHK info',sophia:'Sophia'};
-  const desc='在主站阅读 groks. 的模型动态、港中大资讯与 Sophia，以及往期技术精读和歌单。';
+  const labels={hn:'每日精读',music:'每周歌单',models:'模型动态',cuhk:'CUHK info',sophia:'算命大师'};
+  const desc='在主站阅读 groks. 的模型动态、港中大资讯与算命大师，以及往期技术精读和歌单。';
   const index=editions.filter(e=>labels[e.kind]).map(e=>'<li><a href="'+localDots+'/editions/'+encodeURIComponent(e.id)+'/"><small>'+esc(e.date+' · '+labels[e.kind])+'</small> '+esc(e.title)+'</a></li>').join('');
   page(localDots+'/',{title:'groks. 简报与往期',desc,main:'<main class="wrap apex-reader"><nav class="reader-tools"><a href="/explore/">全站目录</a><a href="'+dots+'/">互动版与反馈 ↗</a></nav><header><h1>groks. 简报与往期</h1><p>'+desc+'</p></header><ul class="reader-index">'+index+'</ul></main>'});
 }
