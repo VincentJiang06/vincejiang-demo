@@ -29,14 +29,22 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
 @media print {.study-appearance {display:none !important}}
 
 @media screen {
-  html[data-study-redirect][data-theme="dark"] {color-scheme:dark; color:#e2e8ee; background:#141b22}
+  :root {--study-canvas:#fff}
+  :root[data-theme="dark"] {--study-canvas:#000}
+  :root[data-theme] {
+    --paper:var(--study-canvas);
+    --bg:var(--study-canvas);
+    background-color:var(--study-canvas);
+  }
+  :root[data-theme] body {background-color:var(--study-canvas)}
+  html[data-study-redirect][data-theme="dark"] {color-scheme:dark; color:#e2e8ee}
   html[data-study-redirect][data-theme="dark"] a {color:#8fcbea}
 
   /* The books use different names for the same roles. Keep their typography,
      math metrics and document scans, and change the reading surfaces. */
   html[data-study-reader][data-theme="dark"] {
     color-scheme: dark;
-    --bg:#121b1b; --paper:#192323; --card:#202e2d; --surface:#233230;
+    --card:#202e2d; --surface:#233230;
     --ink:#e6efeb; --muted:#b4c7bf; --soft:var(--muted); --hint:var(--muted);
     --secondary:var(--muted); --line:#455852; --wash:#293e37; --tint:var(--wash);
     --pine:#87d9bd; --teal:var(--pine); --accent:var(--pine); --tone-a:var(--pine);
@@ -47,7 +55,7 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
   [data-study-reader][data-theme="dark"] :is(:focus-visible) {outline-color:#f3bd86}
   [data-study-reader][data-theme="dark"] ::selection {background:#326552; color:#fff}
 
-  [data-study-reader="csci3130"][data-theme="dark"] :is(.hero,.toc,.tablewrap,pre,code,th) {
+  [data-study-reader="csci3130"][data-theme="dark"] :is(.toc,.tablewrap,pre,code,th) {
     background:var(--surface); color:var(--ink); border-color:var(--line)
   }
   [data-study-reader="csci3130"][data-theme="dark"] .practice {border-color:var(--line)}
@@ -58,7 +66,7 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
   [data-study-reader="csci3130"][data-theme="dark"] tbody tr:nth-child(even) {background:#1c2927}
   [data-study-reader="csci3130"][data-theme="dark"] tbody tr:hover {background:var(--wash)}
 
-  [data-study-reader="csci3150"][data-theme="dark"] :is(aside.sidebar,.js aside.sidebar.shown,button,select,.atlas,.experiment,
+  [data-study-reader="csci3150"][data-theme="dark"] :is(button,select,.atlas,.experiment,
     .recall,.journey>div,.exam-answer,#vm-out,.skip,th) {background:var(--surface); color:var(--ink)}
   [data-study-reader="csci3150"][data-theme="dark"] .top button {background:transparent; color:white}
   [data-study-reader="csci3150"][data-theme="dark"] :is(.lead,.chapter>h2+p,.navlist p,.folio>summary small) {color:var(--muted)}
@@ -68,7 +76,7 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
   [data-study-reader="csci3150"][data-theme="dark"] .study-routes a:first-child {background:#255546;color:white}
   [data-study-reader="csci3150"][data-theme="dark"] .journey {background:var(--line);border-color:var(--line)}
 
-  [data-study-reader="csci3230"][data-theme="dark"] :is(.side,.routes a,th,pre,blockquote,details,.orig,.reading .practice,
+  [data-study-reader="csci3230"][data-theme="dark"] :is(.routes a,th,pre,blockquote,details,.orig,.reading .practice,
     .studycalc,.mastfigure,.editionlabel,.reader button,.reader input,.btn2,.dialoghead button,#zoomlevel,.scan-open,
     .scan-tools button,.scan-tools select,.scan-close,.studycalc select,.skip:focus,.skip-reader) {background:var(--surface);color:var(--ink)}
   [data-study-reader="csci3230"][data-theme="dark"] :is(.chapter>h2+.lead,.side span,.paperq .qsource,.scan-head) {color:var(--muted)}
@@ -96,4 +104,22 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
   }
   [data-study-reader="quick"][data-theme="dark"] .method li::before {background:var(--wash);color:var(--teal)}
   [data-study-reader="quick"][data-theme="dark"] .method .check {color:var(--muted)}
+  /* Some independent readers paint their cover, sticky toolbar or sidebar directly. */
+  html[data-study-reader][data-theme] :is(.hero,.top,.bar,.side,aside.sidebar) {
+    background-color:var(--study-canvas);
+  }
+  html[data-study-reader][data-theme] :is(.top,.bar) {
+    color:var(--ink);
+    box-shadow:0 1px 0 var(--line);
+  }
+  html[data-study-reader][data-theme] :is(.top>a,.bar>a,.top button,.bar button,.bar .btn) {
+    color:var(--ink);
+  }
+  html[data-study-reader][data-theme] :is(.top .course-no,.bar .brand>span,.bar .inner>a>span) {
+    color:var(--ink);
+  }
+  html[data-study-reader][data-theme] :is(.top button:hover,.bar button:hover,.bar a.btn:hover) {
+    background:var(--study-canvas);
+    border-color:currentColor;
+  }
 }
