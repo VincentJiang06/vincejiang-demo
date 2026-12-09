@@ -86,10 +86,19 @@ export function renderDocuments(docs, publishedReplacements = {}) {
      else {c.attrSet('href',decodeURI(r.href).replaceAll(' ', '%20'));if(r.external){c.attrSet('class','external');c.attrSet('rel','noopener noreferrer');}}
     } else if(c.type==='link_close'){
      const r=stack.pop();if(r?.local){c.tag='span';c.type='study_local_close';c.content=`（${r.courseware?'本地课件':'本地资料'}${r.page?' · p.'+r.page:''}）`;}
-    } else if(c.type==='image'){c.type='study_image';c.content=c.content||'图片';}
+    } else if(c.type==='image'){
+     const asset=d.publicFigures?.get(c.attrGet('src'));
+     c.type=asset?'study_figure':'study_image';
+     if(asset)c.attrSet('src',asset);
+     c.content=c.content||'图片';
+    }
    }
   }
   md.renderer.rules.study_local_close=(tokens,i)=>`${esc(tokens[i].content)}</span>`;
+  md.renderer.rules.study_figure=(tokens,i)=>{
+   const src=esc(tokens[i].attrGet('src')),alt=esc(tokens[i].content);
+   return `<a class="study-figure" href="${src}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></a>`;
+  };
   md.renderer.rules.study_image=(tokens,i)=>`<span class="local-reference">${esc(tokens[i].content)}（本地素材，未公开）</span>`;
   d.html=md.renderer.render(d.tokens,md.options,{});
   if(/katex-error|class="texmath"/.test(d.html))errors.push(`${d.key}: invalid math`);

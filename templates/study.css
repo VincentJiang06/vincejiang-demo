@@ -138,3 +138,26 @@ article .katex-display>.katex{display:block;max-width:none;overflow:visible;vert
 .midterm-course{scroll-margin-top:24px;margin-top:42px}
 .midterm-docs a{padding:18px 0}
 .midterm-docs a span{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
+
+.handbook{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,44px)}
+.handbook h1{margin-bottom:22px}
+.handbook-toc ul{list-style:none;padding:12px 0;margin:0;border-block:1px solid var(--line)}
+.handbook-toc a{display:block;padding:5px 0;text-decoration:none}
+.handbook-toc a:hover{text-decoration:underline}
+.handbook article h2{margin-top:52px}
+.handbook article .katex-display>.katex{width:max-content;min-width:100%}
+.handbook .study-figure{display:block;margin:22px 0;padding:15px;background:#fff;border:1px solid var(--line);border-radius:4px;text-align:center;cursor:zoom-in}
+.handbook .study-figure img{display:block;width:100%;max-width:580px;height:auto;margin:auto}
+:root[data-theme="dark"] .handbook .study-figure{background:#000}
+:root[data-theme="dark"] .handbook .study-figure img{filter:invert(1) hue-rotate(180deg)}
+.handbook td,.handbook th{min-width:3ch}
+.handbook .table-scroll{scrollbar-width:thin}
+@media(max-width:600px){
+ .handbook td,.handbook th{padding:7px 9px}
+ .handbook .study-figure{padding:8px 3px}
+}
+@media print{
+ .handbook{padding:0;max-width:none}
+ .handbook-toc{display:none}
+ .handbook .study-figure,.handbook table{break-inside:avoid}
+}

@@ -346,6 +346,8 @@ CSCI3160 期末专栏与其他课程共用学期期末目录。Study 首页、�
 
 Study 首页、学期首页、CSCI3130 课程目录和共享期末专栏均提供 `/study/2026T1/final/csci3130/`。公开单页源为 `tools/study-final/csci3130.html`。Study 生成器接入统一外观，随后主站构建统一加入 `/assets/beacon.js`。2026T1 本次考试范围为 LEC6–10。专题只读取 L06 至 L10 的五份「对话复习」Markdown，沿用讲内考点、真题与附录。题号索引链接各讲正文。用 `node tools/render-csci3130-final.mjs <期末复习文件夹> public tools/study-final/csci3130.html` 生成公开版，模式 `local` 生成带英文题面和 PDF 链接的离线版。公开题面由 `tools/study-final/csci3130-prompts.mjs` 中文重述，逐个填入原公式。两版均预渲染 KaTeX 并内嵌字体，发布前对照五份源稿核对公式、表格与锚点。
 
+手抄参考独立发布在 `/study/2026T1/final/csci3130/handbook/`，从本课专题和期末专栏进入。正文与三幅矢量图在 `tools/study-final/handbook3130/`，构建时将 Markdown 公式排为 KaTeX。
+
 ### CSCI3230 期末复习
 
 Study 首页、学期首页和 CSCI3230 课程页从同一「期末复习」专栏进入 `/study/2026T1/final/csci3230/`。源文件在 `tools/study-final/csci3230.html`。公开版保留十三讲、自编作业练习、历史试题的中文转述与独立推导、版本页码和两面速查。原课件、试卷扫描、教学联系资料及使用作业原始数据的解答保存在本地。

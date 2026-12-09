@@ -102,6 +102,7 @@ const page='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta 
   '<body id="top"><header class="bar"><div class="wrap"><a class="brand" href="'+home+'">VinceJiang <span>Study</span></a><nav aria-label="选择讲次">'+tabs+'</nav><a class="jump" href="#l06-toc">本讲目录</a></div></header>'+
   '<header class="hero"><div class="wrap"><div class="eyebrow">CSCI3130　 /　 2026T1　 /　 L06–L10</div><h1>计算理论期末复习</h1>'+
   '<p>从文法生成字符串，讲到图灵机识别语言。</p>'+
+  (local?'':'<p><a href="'+canonical+'handbook/">手抄参考 · 概念、图解与例题 →</a></p>')+
   '<div class="practice" id="practice"><strong>2025T1 真题</strong><nav aria-label="按题号阅读">'+exams+'</nav></div></div></header>'+
   '<div class="wrap layout"><aside><nav aria-label="讲次与考点">'+sidebar+'</nav>'+item('practice','↑ 回到真题索引')+'</aside><main>'+content+'</main></div>'+
   '<script>const tables=[...document.querySelectorAll(".tablewrap")];for(const box of tables){const hint=document.createElement("small");hint.className="scroll-hint";hint.textContent="左右滑动查看完整表格 ↔";hint.hidden=true;box.after(hint)}function fit(){for(const box of tables)box.nextElementSibling.hidden=box.scrollWidth<=box.clientWidth+1}document.fonts.ready.then(fit);window.addEventListener("resize",fit);'+

@@ -70,6 +70,17 @@ test('generated study pages version their UI assets so updated styles reach retu
   }
   assert.ok(finalHub.includes('href="'+theoryFinal+'#practice"'));
   assert.ok(theoryReader.includes('data-study-reader="csci3130"'));
+  const handbookPath=theoryFinal+'handbook/';
+  const handbook=readFileSync(join(out,handbookPath.slice(1),'index.html'),'utf8');
+  for(const entry of [theoryReader,finalHub])assert.ok(entry.includes(handbookPath));
+  assert.equal((handbook.match(/<table>/g)||[]).length,5);
+  assert.equal((handbook.match(/class="study-figure"/g)||[]).length,3);
+  for(const fig of ['pda.svg','window.svg','tm.svg']){
+   assert.ok(handbook.includes('src="'+handbookPath+fig+'"'));
+   assert.ok(existsSync(join(out,handbookPath.slice(1),fig)));
+  }
+  assert.ok(!handbook.includes('本地素材，未公开'));
+
   const theoryChapters=theoryReader.split('<article class="chapter" id="').slice(1);
   assert.deepEqual(theoryChapters.map(c=>[c.slice(0,3),(c.match(/class="katex"/g)||[]).length,(c.match(/<table>/g)||[]).length]),
     [['l06',428,3],['l07',963,21],['l08',692,9],['l09',747,14],['l10',506,10]]);
