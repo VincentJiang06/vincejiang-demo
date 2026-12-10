@@ -123,6 +123,16 @@ test('generated study pages version their UI assets so updated styles reach retu
   }
   assert.ok(quick.includes('id="search-cost"') && quick.includes('id="model-cost"'));
   assert.doesNotMatch(quick,/ESTR|Hessian|拉格朗日|KKT|迁移学习|正交投影/);
+  for(const id of ['bfs','ucs','dfs','dls','iddfs','greedy','astar']){
+   assert.ok(quick.includes('class="topic wide algo" id="algo-'+id+'"'));
+   assert.ok(quick.includes('class="code-link" href="#algo-'+id+'"'));
+  }
+  assert.equal((quick.match(/<pre class="pseudo" aria-label=/g)||[]).length,7);
+  for(const id of ['cnn','rnn']){
+   assert.ok(quick.includes('id="'+id+'-figure"') && quick.includes('data-save="'+id+'"'));
+   assert.ok(quick.includes('id="'+id+'-wide-title"') && quick.includes('id="'+id+'-narrow-title"'));
+   assert.ok(quick.includes('aria-label="'+id.toUpperCase()+' 伪代码"'));
+  }
   assert.equal((quick.match(/class="notes"/g)||[]).length,42);
   assert.ok((quick.match(/class="method"/g)||[]).length>=30);
   for(const n of ['01','02','03','04','05','06','07','08','09','10']){

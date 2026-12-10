@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs';
 import katex from 'katex';
 import {esc} from '../study.mjs';
+import {searchAlgorithms} from './quick3230-search.mjs';
+import {networks} from './quick3230-networks.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 const lectures = JSON.parse(read('quick3230.json'));
@@ -10,7 +12,7 @@ const num = n => String(n).padStart(2,'0');
 const base = '/study/2026T1/final/csci3230/';
 const canonical = 'https://vincejiang.com'+base+'quick/';
 const title = 'L01–L10 考前速览 · CSCI3230 人工智能 · Study';
-const description = 'CSCI3230 ENGG LEC 十讲复习。按主题查概念和时空复杂度，逐步练习计算、算法执行与验算。';
+const description = 'CSCI3230 十讲速览，含七种搜索算法的完整伪代码与同图对比，以及 CNN、RNN 从输入到梯度更新的计算图。';
 const math = tex => katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
 function inline(text){
   const parts=text.split('$');
@@ -54,7 +56,7 @@ function table(rows, headings){
     const cells = values.map((value, i) =>
       `<td role="cell"><span class="cell-label" aria-hidden="true">${headings[i+1]}</span><span>${value}</span></td>`
     );
-    return `<tr role="row"><th scope="row" role="rowheader">${esc(label)}</th>${cells.join('')}</tr>`;
+    return `<tr role="row"><th scope="row" role="rowheader">${esc(label)}${rows===trees?`<a class="code-link" href="#algo-${label==='A*'?'astar':label.toLowerCase()}">伪代码 ↗</a>`:''}</th>${cells.join('')}</tr>`;
   });
   return `<div class="cost-table"><table role="table" aria-label="${headings[0]}复杂度">
     <thead role="rowgroup"><tr role="row">${headings.map(h=>`<th scope="col" role="columnheader">${h}</th>`).join('')}</tr></thead>
@@ -64,7 +66,8 @@ function costs(){
   return `<section id="cost" class="unit">
   <header><span class="no">Σ</span><div><h2>时空复杂度</h2><p>先认清变量，再看空间一列计入了哪些数据。</p></div></header>
   <div class="topic wide" id="search-cost"><h3>搜索策略 <small>L09 · L10</small></h3>
-  <p>${inline(String.raw`按讲义的搜索树口径，分支数 $b>1$ 且有限，$d$ 为最浅解深度，$m$ 为最大深度，$\ell$ 为人为上限。最优成本 $C^\ast$ 除以步价下界 $\epsilon>0$，得到 UCS 的有效深度估计。例如最优成本为 6、每步至少花 2，优先级不超过 6 的路径最多走三步。这里以讲义给出的树搜索阶数作比较。`)}</p>
+  <p>${inline(String.raw`按讲义的搜索树口径，分支数 $b>1$ 且有限，$d$ 为最浅解深度，$m$ 为最大深度，$\ell$ 为人为上限。最优成本 $C^\ast$ 除以步价下界 $\epsilon>0$，得到 UCS 的有效深度估计。例如最优成本为 6、每步至少花 2，优先级不超过 6 的路径最多走三步。本表沿用讲义的树搜索阶数。若在出队时验目标，又把已生成的下一层计入峰值，BFS 最坏可多算一层。`)}</p>
+  <p><a href="#search-comparison">查看同图对比与七种搜索算法的逐段伪代码 →</a></p>
   ${table(trees,['搜索','时间','空间','取点规则','保证条件'])}
   <p>${inline(String.raw`**A* 的条件** 假设有有限代价解，步价有统一正下界，启发非负且可采纳。图搜索须允许更低 $g$ 重开，或采用一致启发。估计若高过真实剩余成本，最优路径的候选可能排到较贵目标后面。表中不另计全局去重表，若实现保存每个已展开状态，还需计入这些记录。`)}</p>
   <p><strong>速记</strong>　按层搜要同时存整层。沿一条分支搜，只需保留当前路径和各层待试的兄弟。迭代加深会重复浅层，但最宽的末层只走一次。例如满二叉树最深一层有八个节点，本轮深搜可以逐个试完，而广搜可能让这八个节点同时等待。</p></div>
@@ -82,10 +85,11 @@ function instructions(key){
       <p class="check"><strong>核对</strong> ${explain(check)}</p>
     </details>`).join('');
 }
+const extensions = {7:['cnn-figure','CNN 完整计算图'],8:['rnn-figure','RNN 完整计算图'],9:['search-algorithms','五种无信息搜索伪代码'],10:['algo-greedy','Greedy 与 A* 伪代码']};
 function lecture({n,title,en,lead,topics}){
   const id='L'+num(n);
   return `<section class="unit" id="${id}"><header><span class="no">${num(n)}</span><div>
-  <h2>${esc(title)} <small>${esc(en)}</small></h2><p>${esc(lead)}</p></div>
+  <h2>${esc(title)} <small>${esc(en)}</small></h2><p>${esc(lead)}</p>${extensions[n]?`<a class="topic-jump" href="#${extensions[n][0]}">${extensions[n][1]} ↓</a>`:''}</div>
   <a class="more" href="${base}#lec${num(n)}">本讲详解 ↗</a></header>
   ${topics.map(({name,p,items},i)=>`<div class="topic" id="${id}-${i+1}">
   <h3><a href="#${id}-${i+1}">${esc(name)}</a><small>TOPIC ${num(i+1)}　·　p. ${esc(p)}</small></h3>
@@ -93,7 +97,7 @@ function lecture({n,title,en,lead,topics}){
   </section>`;
 }
 export function renderQuickReview(){
-  const links = lectures.map(l=>['L'+num(l.n),({1:'导论与评价',7:'卷积网络',8:'Transformer'})[l.n]||l.title]).concat([['cost','时空复杂度']]);
+  const links = lectures.map(l=>['L'+num(l.n),({1:'导论与评价',7:'卷积网络',8:'Transformer'})[l.n]||l.title]).concat([['search-algorithms','搜索算法与伪代码','01'],['networks','CNN 与 RNN 图解','02'],['cost','时空复杂度','Σ']]);
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
@@ -104,12 +108,12 @@ export function renderQuickReview(){
 <div class="actions"><a href="#cost">复杂度表</a><button id="print">打印</button></div></div></div>
 <div class="frame">
 <aside><div class="rail"><label class="find"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg><input type="search" aria-label="查找概念或算法" id="find" placeholder="查概念或算法" autocomplete="off"><kbd>/</kbd></label>
-<select aria-label="跳转到讲次" id="jump"><option value="top">讲次目录</option>${links.map(([id,s])=>`<option value="${id}">${id==='cost'?'Σ':id}　${esc(s)}</option>`).join('')}</select>
-<nav aria-label="讲次目录">${links.map(([id,s])=>`<a href="#${id}"><span>${id==='cost'?'Σ':id}</span>${esc(s)}</a>`).join('')}</nav>
+<select aria-label="跳转到讲次" id="jump"><option value="top">讲次目录</option>${links.map(([id,s,tag=id])=>`<option value="${id}">${tag}　${esc(s)}</option>`).join('')}</select>
+<nav aria-label="讲次目录">${links.map(([id,s,tag=id])=>`<a href="#${id}"><span>${tag}</span>${esc(s)}</a>`).join('')}</nav>
 <a class="back" href="${base}papers/">逐讲代表题 ↗</a>
 <a class="back" href="${base}#paperbank">历年试题解析 ↗</a></div></aside>
 <main><div class="intro"><div><div class="overline">CSCI3230　/　ENGG LEC　/　2026 T1</div><h1>L01–L10 考前速览</h1>
-<p>按讲次查概念和复杂度。每条先给结论，再解释条件和理由。展开步骤可跟着算到结果；文中补充的小算例用于演示，页码对应本学期讲义的 PDF 页。</p></div>${read('quick3230.svg')}</div>
+<p>按讲次查概念和复杂度。每条先给结论，再解释条件和理由。展开步骤可跟着算到结果；文中补充的小算例用于演示，页码对应本学期讲义的 PDF 页。</p><div class="quick-shortcuts"><a href="#search-algorithms">七种搜索伪代码 ↓</a><a href="#cnn-figure">CNN 计算图 ↓</a><a href="#rnn-figure">RNN 计算图 ↓</a></div></div>${read('quick3230.svg')}</div>
 <div class="modes">
   <div role="group" aria-label="阅读方式"><button data-mode="quick" aria-pressed="true">概念速览</button>
   <button data-mode="steps" aria-pressed="false">只看算法</button>
@@ -117,7 +121,7 @@ export function renderQuickReview(){
   <span>${guideCount} 组操作步骤　·　页码对应课件</span>
 </div>
 <div id="status" hidden><span role="status"></span><button id="clear">清除搜索</button></div>
-${lectures.map(lecture).join('')}${costs()}
+${lectures.map(lecture).join('')}${searchAlgorithms()}${networks(inline)}${costs()}
 <footer><a href="${base}">← 期末复习笔记</a><a href="${base}#paperbank">历年试题解析 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main></div><script>${read('quick3230.js')}</script></body></html>`;
 }

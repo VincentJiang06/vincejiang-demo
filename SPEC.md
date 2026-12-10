@@ -352,7 +352,7 @@ Study 首页、学期首页、CSCI3130 课程目录和共享期末专栏均提�
 
 Study 首页、学期首页和 CSCI3230 课程页从同一「期末复习」专栏进入 `/study/2026T1/final/csci3230/`。源文件在 `tools/study-final/csci3230.html`。公开版保留十三讲、自编作业练习、历史试题的中文转述与独立推导、版本页码和两面速查。原课件、试卷扫描、教学联系资料及使用作业原始数据的解答保存在本地。
 
-十讲速览单独发布到 `/study/2026T1/final/csci3230/quick/`，从期末专栏和 3230 复习笔记进入。逐讲内容在 `tools/study-final/quick3230.json`，同名生成器在构建时渲染公式和复杂度表。历年试题及其他专题保留各自的入口。
+十讲速览单独发布到 `/study/2026T1/final/csci3230/quick/`，从期末专栏和 3230 复习笔记进入。逐讲内容在 `tools/study-final/quick3230.json`，同名生成器在构建时渲染公式和复杂度表。七种搜索的同图对比与伪代码在 `quick3230-search.mjs` 维护，CNN、RNN 的响应式矢量计算图在 `quick3230-networks.mjs` 维护。历年试题及其他专题保留各自的入口。
 
 L01–L13 逐讲代表题在 `tools/study-final/papers3230/` 维护，沿用 Study 数学渲染与外观设置，发布到 `/study/2026T1/final/csci3230/papers/`。各讲注明历年原题、跨讲对应及补充算例的来源。
 

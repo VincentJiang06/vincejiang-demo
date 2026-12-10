@@ -31,7 +31,7 @@
       let shown=0;
       for(const {el,heading,overview,methods} of topics){
         const match=title.includes(q)||heading.includes(q);
-        const showOverview=view!=='steps'||unit.id==='cost';
+        const showOverview=view!=='steps'||unit.id==='cost'||unit.classList.contains('study-extra');
         let hasMethod=false;
         for(const {panel,text} of methods){
           const hit=text.includes(q);
@@ -67,6 +67,17 @@
   search.addEventListener('input',()=>filter());
   for(const button of modes)button.onclick=()=>setMode(button.dataset.mode);
   $('#clear').onclick=()=>{reset();search.focus()};
+  for(const button of all('[data-save]')){
+    button.hidden=false;
+    button.onclick=()=>{
+      const svg=button.closest('figure').querySelector('.net-wide').cloneNode(true);
+      svg.removeAttribute('class');
+      const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'}));
+      const a=document.createElement('a');
+      a.href=url; a.download='CSCI3230-'+button.dataset.save.toUpperCase()+'.svg';
+      a.click(); setTimeout(()=>URL.revokeObjectURL(url),60000);
+    };
+  }
   $('#print').onclick=()=>window.print();
   document.addEventListener('keydown',e=>{
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement!==search){
@@ -76,7 +87,7 @@
   });
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
-    if(a && !a.closest('.topic'))reset();
+    if(a && (!a.closest('.topic') || document.getElementById(a.hash.slice(1))?.closest('[hidden]')))reset();
   });
   jump.onchange=()=>{
     const id=jump.value;

@@ -65,3 +65,24 @@ body[data-view=steps] .method:first-of-type{margin-top:0}
   .bar a, .bar button { white-space:nowrap }
   .bar button { padding-inline:8px }
 }
+
+.quick-shortcuts{display:flex;gap:5px 18px;flex-wrap:wrap;margin-top:12px}
+.quick-shortcuts a,.topic-jump,.save-diagram{font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.topic-jump{display:inline-block;margin-top:4px}.study-extra .wide h3{flex-wrap:wrap;gap:3px 12px}
+.search-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:18px}
+.route-map{width:100%;display:block;color:var(--teal);background:var(--wash);border-radius:6px}
+.route-map circle{fill:var(--paper);stroke:currentColor;stroke-width:1.5}
+.route-map text{text-anchor:middle;font:600 15px var(--mono);fill:var(--ink)}
+.route-map .route-weight{fill:var(--rust)}
+.search-compare td:nth-child(n){white-space:normal;min-width:0}
+.algo{break-inside:avoid}.pseudo{margin:12px 0;padding:14px clamp(7px,2vw,21px);color:var(--ink);background:var(--wash);border-left:3px solid var(--teal);border-radius:0 5px 5px 0;line-height:1.62;font-size:clamp(12px,1.25vw,15px);overflow-x:auto;tab-size:2}
+.pseudo code{font:inherit;font-family:var(--mono)}.trace{padding:3px 0 3px 13px;border-left:2px solid var(--line)}
+.network-sheet{margin:14px 0;container-type:inline-size}.net-svg{display:block;width:100%;height:auto}.net-narrow{display:none}
+.network-sheet figcaption{font-size:14px;line-height:1.72;margin:8px 2px;color:var(--hint)}.save-diagram{display:inline-block;color:var(--teal);margin-left:.35em}
+.net-notes h4{font-size:15px;margin:0;color:var(--teal)}.net-notes p{margin:3px 0 10px}.net-notes{margin-top:16px}
+@container(max-width:640px){.net-wide{display:none}.net-narrow{display:block;max-width:460px;margin-inline:auto}}
+@media(max-width:650px){.search-example{grid-template-columns:1fr;gap:0}.search-example svg{max-width:400px}.quick-shortcuts{column-gap:12px}}
+@media print{.quick-shortcuts,.topic-jump,.save-diagram{display:none}.net-narrow{display:none!important}.net-wide{display:block!important}.network-sheet{break-inside:avoid}.net-svg{max-height:220mm}.network-sheet,.route-map,.pseudo{print-color-adjust:exact}.pseudo{font-size:9pt;padding:4px 8px}}
+
+.code-link{display:block;font:500 12px/1.6 var(--mono);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:460px){.pseudo{white-space:pre-wrap;overflow-wrap:anywhere}.code-link{display:inline-block;margin-left:1em}}
