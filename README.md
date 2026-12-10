@@ -22,7 +22,7 @@
 
 ## groks.
 
-`https://dots.vincejiang.com`：模型动态、港中大资讯、Sophia，以及往期 HN 精读、每周歌单、归档与匿名反馈。公开内容在 `dots/content/index.json`；反馈汇总在同仓库 `dots-feedback` 分支的 `feedback/latest.json`。沿用本仓库 CI/CD，无新凭证。内容发布、Mac 同步和接口约定见 [SPEC §14](SPEC.md#14-groks)。
+`https://dots.vincejiang.com`：模型动态、港中大资讯、算命大师，以及往期 HN 精读、每周歌单、归档与匿名反馈。公开内容在 `dots/content/index.json`；反馈汇总在同仓库 `dots-feedback` 分支的 `feedback/latest.json`。沿用本仓库 CI/CD，无新凭证。内容发布、Mac 同步和接口约定见 [SPEC §14](SPEC.md#14-groks)。
 
 ## Study 课程笔记
 

@@ -122,13 +122,13 @@ export function collectDirectoryEntries({posts, config, outDir}) {
   const dotRoot=join(outDir,'dots/content/index.json');
   if (existsSync(dotRoot)) {
     const listed=new Set(publishedSubdomain(outDir,'dots','https://dots.vincejiang.com').map(u=>u.pathname));
-    add('audio','作品与入口',{title:'groks. 简报与往期',href:'/reading/dots/',desc:'按期阅读模型动态、港中大资讯、Sophia，以及往期 Hacker News 精读和华语歌单。'});
+    add('audio','作品与入口',{title:'groks. 简报与往期',href:'/reading/dots/',desc:'按期阅读模型动态、港中大资讯、算命大师，以及往期 Hacker News 精读和华语歌单。'});
     const dotsKind={
       music:['audio','groks. · 每周歌单'],
       hn:['ai','groks. · 科技精读'],
       models:['ai','groks. · 模型动态'],
       cuhk:['campus','groks. · CUHK info'],
-      sophia:['culture','groks. · Sophia']
+      suanming:['culture','groks. · 算命大师']
     };
     for(const e of JSON.parse(readFileSync(dotRoot,'utf8')).editions){
       const route='/editions/'+encodeURIComponent(e.id)+'/';
