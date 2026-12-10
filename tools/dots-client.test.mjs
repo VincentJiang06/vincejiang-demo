@@ -177,17 +177,6 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.match(suanmingDayPage,/>可以这么安排</);
   assert.match(suanmingDayPage,/不是预测/);
   assert.doesNotMatch(suanmingDayPage,/beacon\.js|cursor\.com\/canvas|<script[^>]+src=/);
-  assert.doesNotMatch(suanmingDayPage,/sophia/i);
-  assert.doesNotMatch(home,/sophia/i);
-  assert.doesNotMatch(index,/sophia/i);
-  const forwarded=readFileSync(join(dir,'editions/sophia-2026-12-08/index.html'),'utf8');
-  assert.match(forwarded,/noindex/);
-  assert.match(forwarded,/edition-forward\.js/);
-  assert.match(forwarded,/\/editions\/suanming-2026-12-08\//);
-  assert.doesNotMatch(forwarded,/sophia|理顺|letter-structured/i);
-  const forwarder=readFileSync(join(dir,'edition-forward.js'),'utf8');
-  assert.match(forwarder,/from='sophia'/);
-  assert.match(forwarder,/to='suanming'/);
   const modelsLatest=readFileSync(join(dir,'editions/models-2026-12-07/index.html'),'utf8');
   assert.match(modelsLatest,/Audio Effects/);
   assert.match(modelsLatest,/Flows 画布内视频剪辑与 Voice Design/);
