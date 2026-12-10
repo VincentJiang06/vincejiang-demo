@@ -109,6 +109,90 @@ const rnn={
       note(15,222,'增加时刻数会拉长计算图，参数数量不变。')]
   ]};
 
+// One post-norm encoder block. The two heads start with complementary column selectors.
+const tokens = [[1,0,0,1],[0,1,1,0],[1,0,1,0]];
+const fixed = n=>n.toFixed(3).replace('-','−');
+const row = xs=>'['+xs.map(fixed).join(', ')+']';
+const softmax = xs=>{
+  const exp=xs.map(x=>Math.exp(x-Math.max(...xs)));
+  const total=exp.reduce((a,b)=>a+b);
+  return exp.map(v=>v/total);
+};
+const norm = xs=>{
+  const mean=xs.reduce((a,b)=>a+b)/xs.length;
+  const variance=xs.reduce((a,b)=>a+(b-mean)**2,0)/xs.length;
+  return xs.map(x=>(x-mean)/Math.sqrt(variance+1e-5));
+};
+const heads=[0,2].map(start=>{
+  const projected=tokens.map(x=>x.slice(start,start+2));
+  const q=projected[0];
+  const weights=softmax(projected.map(k=>(k[0]*q[0]+k[1]*q[1])/Math.sqrt(2)));
+  const values=q.map((_,j)=>weights.reduce((sum,a,i)=>sum+a*projected[i][j],0));
+  return {weights,values};
+});
+const mixed=heads.flatMap(head=>head.values);
+const u=norm(tokens[0].map((x,i)=>x+mixed[i]));
+const encoded=norm(u.map(x=>x+Math.max(0,x)));
+const probs=softmax([0,encoded[0]]);
+const dw=(probs[1]-1)*encoded[0];
+function attentionRow(y,weights){
+  return weights.map((a,i)=>{
+    const x=77+84*i;
+    return box(x,y,80,30,a>.45?green:a>.3?'#bcdfcc':mint,'none',3)+
+      t(x+40,y+21,fixed(a),{align:'middle',color:a>.45?'#fff':ink,bold:true});
+  }).join('');
+}
+const transformer={
+  key:'transformer',label:'Transformer',kicker:'L08 · Transformer 编码器',title:'Transformer 如何汇总整句信息？',
+  route:'输入 → 双头注意力 → 残差与前馈层 → 分类 → 更新',
+  caption:'读图时跟着 [CLS] 这一行走。它是加在句首的分类标记，两个注意力头从同一组输入中取回不同信息。图中用一层双向编码器，先做残差相加，再做 LayerNorm。显示值保留三位小数，后续计算使用未舍入值。',
+  footer:'第 5 步读出预测，第 6 步更新参数',
+  panels:[
+    ['把位置加进每个词向量','X = 词元嵌入 + 位置编码，共 3 行、4 列',
+      ['[CLS]','白','猫'].map((name,i)=>t(56,89+i*26,name,{align:'end',bold:!i})).join('')+
+      mat(67,70,tokens,26,(_,j)=>j<2)+
+      badge(190,61,144,'Q · 想找什么')+badge(190,96,144,'K · 如何匹配')+badge(190,131,144,'V · 取回什么')+
+      t(15,187,'本例头 1 取橙色两列，头 2 取其余两列。')+
+      note(15,211,'每头用三套投影得到 Q、K、V。它们')+
+      note(15,232,'从相同的选列方式开始，训练时各自更新。')],
+    ['用查询和键计算匹配分数','头 1 的 [CLS] 查询 q = [1, 0]，键宽为 2',
+      t(15,83,'三个键依次为 [1, 0]、[0, 1]、[1, 0]。')+
+      strong(15,108,'qKᵀ / √2 ≈ [0.707, 0, 0.707]')+
+      note(15,133,'在这三个位置之间做一次 softmax')+
+      arr(38,143,38,163)+attentionRow(143,heads[0].weights)+
+      t(15,200,'按这些权重把三个 V 向量相加，得到')+
+      strong(15,227,'头 1 ≈ '+row(heads[0].values)+'，权重和为 1。')],
+    ['两个头分别取值，再按列拼接','每行显示一个头在 [CLS] 位置的注意力权重',
+      ['[CLS]','白','猫'].map((s,i)=>t(117+i*84,79,s,{align:'middle',color:muted,size:14})).join('')+
+      strong(16,105,'头 1')+attentionRow(85,heads[0].weights)+strong(16,140,'头 2')+attentionRow(120,heads[1].weights)+
+      t(15,174,'头 2 ≈ '+row(heads[1].values)+'。取输出投影 Wₒ = I。',{size:14})+
+      note(15,201,'拼接后恢复 4 维，与原始输入同宽。')+
+      strong(15,227,'M 的首行 ≈ '+row(mixed))],
+    ['经过两次残差与归一化','每次都加回子层输入，再沿这一行做归一化',
+      badge(14,66,82,'X + M')+arr(100,81,119,81)+badge(124,66,67,'LN')+arr(196,81,215,81)+badge(220,66,112,'U · 中间状态')+
+      t(15,121,'U 首行 ≈ '+row(u),{size:14})+
+      t(15,148,'逐行做前馈变换。本例两层权重都取 I，')+
+      t(15,171,'偏置取 0，因此 FFN(U) = ReLU(U)。')+
+      strong(15,200,'H = LN(U + FFN(U))')+
+      t(15,227,'H 首行 ≈ '+row(encoded),{size:14,bold:true})],
+    ['读出分类概率与损失','取 H 的 [CLS] 行 h，送入两类线性分类器',
+      t(15,83,'类别 0 的权重全为 0，类别 1 取 [1, 0, 0, 0]。',{size:14})+
+      strong(15,110,'分类分数 z = h Wc ≈ [0, '+fixed(encoded[0])+']')+
+      note(15,135,'这次 softmax 沿类别计算，得到预测概率。')+
+      box(15,149,320*probs[0],29,'#d2dfd4','none')+box(15+320*probs[0],149,320*probs[1],29,green,'none')+
+      t(50,169,fixed(probs[0]),{align:'middle',bold:true})+t(208,169,fixed(probs[1]),{align:'middle',bold:true,color:'#fff'})+
+      t(15,204,'预测类别 1。若真值也是 1，交叉熵为')+
+      strong(15,229,'L = −ln p₁ ≈ '+fixed(-Math.log(probs[1]))+'。')],
+    ['从分类误差反传到注意力','训练时先计算全部梯度，再统一更新权重',
+      badge(14,68,78,'Q、K、V',peach,amber)+arr(118,83,97,83,amber)+badge(123,68,103,'编码器输出',peach,amber)+arr(252,83,231,83,amber)+badge(257,68,81,'损失 L',peach,amber)+
+      t(15,126,'分数梯度 p − y ≈ '+row([probs[0],probs[1]-1])+'。')+
+      t(15,154,'类别 1 的首个权重 w 收到的梯度为')+
+      strong(15,180,'∂L/∂w = (p₁ − 1) h₁ ≈ '+fixed(dw)+'。')+
+      t(15,206,'学习率为 0.1 时，w 从 1 变为约 '+fixed(1-.1*dw)+'。')+
+      note(15,231,'残差把梯度分给直连路径和子层，两路再相加。')]
+  ]};
+
+
 function poster(model, narrow){
   const w=narrow?366:734,pw=352,ph=249,h=narrow?1660:886, cols=narrow?1:2;
   const id=model.key+(narrow?'-narrow':'-wide');
@@ -118,7 +202,7 @@ function poster(model, narrow){
   ${t(14,25,model.kicker,{size:14,bold:true,color:green})}${t(14,53,model.title,{size:narrow?21:25,bold:true})}
   ${t(14,79,model.route,{size:narrow?14:16,color:muted})}
   ${model.panels.map(([title,sub,body],i)=>`<g transform="translate(${(narrow?7:9)+(i%cols)*364} ${92+Math.floor(i/cols)*258})">${box(0,0,pw,ph)}${box(12,12,27,24,i<4?mint:peach,'none',4)}${t(25,29,String(i+1),{size:15,bold:true,align:'middle',color:i<4?green:amber})}${t(47,30,title,{size:19,bold:true})}${note(15,54,sub)}${body}</g>`).join('')}
-  ${t(14,h-9,'CSCI3230   /   '+model.label+'     ·     前四步做预测，后两步用于训练',{size:12,color:muted})}</svg>`;
+  ${t(14,h-9,'CSCI3230   /   '+model.label+'     ·     '+(model.footer||'前四步做预测，后两步用于训练'),{size:12,color:muted})}</svg>`;
 }
 // Single sample, using the indexing and loss conventions printed in each diagram.
 const networkCode = {
@@ -167,11 +251,60 @@ const networkCode = {
     db += δ
     dh ← Wₕᵀ δ
   for θ in [Wₓ, Wₕ, b, w, c]:
+    θ ← θ − η × dθ`,
+  transformer:`Transformer(tokens, y, η):     # 一层双向编码器
+  X ← Embed(tokens) + PE        # 第一行是 [CLS]
+  for i in [1, 2]:
+    Qᵢ ← X WQᵢ
+    Kᵢ ← X WKᵢ
+    Vᵢ ← X WVᵢ
+    Sᵢ ← Qᵢ Kᵢᵀ / √dₖ
+    Aᵢ ← softmax_rows(Sᵢ)
+    Bᵢ ← Aᵢ Vᵢ
+  B ← concat_columns(B₁, B₂)
+  M ← B Wₒ
+  U ← LN₁(X + M)
+  F ← ReLU(U W₁) W₂
+  H ← LN₂(U + F)
+  h ← H[CLS]
+  p ← softmax(h Wc)
+  if 只做预测: return argmax(p)
+
+  e ← p − onehot(y)
+  dWc ← hᵀ e
+  dH ← 与 H 同形的零矩阵
+  dH[CLS] ← e Wcᵀ
+  R ← LN₂_backward(dH, U + F)
+  dU ← R + FFN_backward(R, U)
+  G ← LN₁_backward(dU, X + M)
+  dX ← copy(G)                  # 残差直连
+  dWₒ ← Bᵀ G
+  dB₁, dB₂ ← split_columns(G Wₒᵀ)
+  for i in [1, 2]:
+    dVᵢ ← Aᵢᵀ dBᵢ
+    dAᵢ ← dBᵢ Vᵢᵀ
+    for each row r:
+      a ← Aᵢ[r]
+      g ← dAᵢ[r]
+      dSᵢ[r] ← a ⊙ (g − dot(a, g))
+    dQᵢ ← dSᵢ Kᵢ / √dₖ
+    dKᵢ ← dSᵢᵀ Qᵢ / √dₖ
+    for P in [Qᵢ, Kᵢ, Vᵢ]:
+      dW_P ← Xᵀ dP
+      dX += dP W_Pᵀ
+  按 token 编号累加 dX 到嵌入表梯度
+  for each 可训练参数 θ:
     θ ← θ − η × dθ`
 };
+const transformerNotes=[
+  ['手算时先固定一行',String.raw`按 $[\mathrm{CLS}]$、白、猫的顺序排好行。每头有 $Q,K,V\in\mathbb R^{3\times2}$，所以 $QK^\top$ 是 $3\times3$，缩放除以 $\sqrt{2}$，可减轻点积过大造成的 softmax 饱和。完整的一头是 $\mathrm{softmax}_{\rm row}(QK^\top/\sqrt{d_k})V$。头 1 的首行权重约为 $[0.401,0.198,0.401]$。第一个值向量和第三个值向量都是 $[1,0]$，第一个输出分量便是 $0.401+0.401=0.802$。每头输出为 $3\times2$，按列拼接后是 $3\times4$。本例的输出投影是单位矩阵，拼接结果保持不变。`],
+  ['怎样看懂两次 Add & Norm',String.raw`第一次相加后，首行近似为 $[1.802,0.198,0.497,1.503]$，行均值为 1。每个分量减去 1，再除以 $\sqrt{\mathrm{Var}+10^{-5}}$。图中两次 LayerNorm 的缩放初值都是 1，平移初值都是 0。注意力在不同位置之间传递信息，FFN 则让每个位置独立使用同一组权重。重复堆叠这个模块时，输出仍是 $n\times D$，可直接送入下一层。`],
+  ['哪些位置可以互相看',String.raw`图中做整句分类，句首的 $[\mathrm{CLS}]$ 可以读取后面的两个词。换成从左到右预测下一个词的任务，要在注意力 softmax 前将未来位置设为 $-\infty$。例如第一行只能看到自己，权重就变成 $[1,0,0]$。若是图像分类，ViT 会先把图像切成 patch 并投影成 token，再加入位置编码，后续编码器的计算相同。`]
+];
+
+const lectureLabels={cnn:'L07 · 卷积、池化与分类',rnn:'L08 · RNN 回顾与补充',transformer:'L08 · 自注意力与编码器'};
 function network(model, inline){
-  const isCNN=model.key==='cnn';
-  const prose=isCNN?[
+  const prose=model.key==='transformer'?transformerNotes:model.key==='cnn'?[
     ['尺寸题怎么写',String.raw`每个输出位置都要放得下整个核。若输入高 $H$、核高 $K$、两侧各填充 $P$、步幅 $S$，输出高为 $\lfloor(H+2P-K)/S\rfloor+1$，宽同理（膨胀率为 1）。本图先算 $(5-2)/1+1=4$，再池化成 $2\times2$。`],
     ['多通道如何扩展',String.raw`一个卷积核跨越全部 $C_{in}$ 个输入通道，同一窗口逐项乘加后再加一个偏置，只产生一个数。使用 $C_{out}$ 个核就得到这么多张特征图。参数共 $C_{out}(K_hK_wC_{in}+1)$ 个。图中采用深度学习常用的互相关约定，直接使用图中所示的核。`],
     ['反传时核为什么要加总',String.raw`令 $D_{ij}=\partial L/\partial Z_{ij}$。本例步幅为 1 且无填充，则 $\partial L/\partial K_{uv}=\sum_{ij} D_{ij}X_{i+u,j+v}$。图中第一、第二个池化块的赢家各贡献一次，所以同一权重收到一负一正两项。推理时算到类别即可。`]
@@ -180,8 +313,8 @@ function network(model, inline){
     ['每步输出和末步输出',String.raw`本图只在末步分类，所以早期状态的梯度全部来自后一步。如果给每个词做标注，每个 $h_t$ 都连到同一读出层。各步损失相加，每个状态接收本步预测和后一步回传的两路梯度。时刻增加不改变参数数目。`],
     ['长序列为什么难学',String.raw`对列向量写法，早期梯度要反复乘 $W_h^\top$，再逐元素乘 tanh 的导数。连乘可能把信号压得很小或放得很大。沿同一序列还必须等上一步算出 $h_{t-1}$ 才能算 $h_t$。这对应 L08 引入注意力时讨论的远距离依赖与顺序计算。`]
   ];
-  return `<div class="topic wide network-topic" id="${model.key}-figure"><h3><a href="#${model.key}-figure">${model.title}</a> <small>${isCNN?'L07 · 卷积、池化与分类':'L08 · RNN 回顾与补充'}</small></h3><figure class="network-sheet">${poster(model,false)}${poster(model,true)}<figcaption>${model.caption} <button type="button" class="save-diagram" data-save="${model.key}" hidden>保存整张 SVG 图 ↓</button></figcaption></figure><div class="net-notes"><div><h4>${model.label} 前向与反向伪代码</h4><p>与图中的模型对应。η 是学习率，⊙ 表示逐元素相乘，ᵀ 表示转置。所有梯度均使用更新前的权重计算。</p><pre class="pseudo model-code" aria-label="${model.label} 伪代码"><code>${esc(networkCode[model.key])}</code></pre></div>${prose.map(([name,s])=>`<div><h4>${name}</h4><p>${inline(s)}</p></div>`).join('')}</div></div>`;
+  return `<div class="topic wide network-topic" id="${model.key}-figure"><h3><a href="#${model.key}-figure">${model.title}</a> <small>${lectureLabels[model.key]}</small></h3><figure class="network-sheet">${poster(model,false)}${poster(model,true)}<figcaption>${model.caption} <button type="button" class="save-diagram" data-save="${model.key}" hidden>保存整张 SVG 图 ↓</button></figcaption></figure><div class="net-notes"><div><h4>${model.label} 前向与反向伪代码</h4><p>与图中的模型对应。η 是学习率，⊙ 表示逐元素相乘，ᵀ 表示转置。所有梯度均使用更新前的权重计算。</p>${model.key==='transformer'?'<p>本例用固定位置编码，线性层省略偏置。LN 和 FFN 的 backward 同时记录各自的参数梯度，并返回输入梯度。每个投影 P 都有独立的权重 W_P。</p>':''}<pre class="pseudo model-code" aria-label="${model.label} 伪代码"><code>${esc(networkCode[model.key])}</code></pre></div>${prose.map(([name,s])=>`<div><h4>${name}</h4><p>${inline(s)}</p></div>`).join('')}</div></div>`;
 }
 export function networks(inline){
-  return `<section class="unit study-extra" id="networks"><header><span class="no">02</span><div><h2>网络结构与计算图</h2><p>两张图各跟一个样本，从输入、预测一直算到一次参数更新。数值为教学算例。L07 对应 CNN，L08 回顾 RNN 的顺序依赖，时间反向传播为补充推导。</p></div></header>${network(cnn,inline)}${network(rnn,inline)}</section>`;
+  return `<section class="unit study-extra" id="networks"><header><span class="no">02</span><div><h2>网络结构与计算图</h2><p>三张图各跟一个样本，从输入、预测一直算到一次参数更新。数值为教学算例。L07 对应 CNN，L08 从 RNN 的顺序依赖讲到 Transformer 的自注意力。反向传播的数值推导为补充。</p></div></header>${network(cnn,inline)}${network(rnn,inline)}${network(transformer,inline)}</section>`;
 }

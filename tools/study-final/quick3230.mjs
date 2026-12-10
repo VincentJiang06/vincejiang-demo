@@ -12,7 +12,7 @@ const num = n => String(n).padStart(2,'0');
 const base = '/study/2026T1/final/csci3230/';
 const canonical = 'https://vincejiang.com'+base+'quick/';
 const title = 'L01–L10 考前速览 · CSCI3230 人工智能 · Study';
-const description = 'CSCI3230 十讲速览，含七种搜索算法的完整伪代码与同图对比，以及 CNN、RNN 从输入到梯度更新的计算图。';
+const description = 'CSCI3230 十讲速览，含七种搜索算法的完整伪代码与同图对比，以及 CNN、RNN、Transformer 从输入到梯度更新的计算图。';
 const math = tex => katex.renderToString(tex,{throwOnError:true,strict:'error',trust:false});
 function inline(text){
   const parts=text.split('$');
@@ -89,7 +89,7 @@ const extensions = {7:['cnn-figure','CNN 完整计算图'],8:['rnn-figure','RNN 
 function lecture({n,title,en,lead,topics}){
   const id='L'+num(n);
   return `<section class="unit" id="${id}"><header><span class="no">${num(n)}</span><div>
-  <h2>${esc(title)} <small>${esc(en)}</small></h2><p>${esc(lead)}</p>${extensions[n]?`<a class="topic-jump" href="#${extensions[n][0]}">${extensions[n][1]} ↓</a>`:''}</div>
+  <h2>${esc(title)} <small>${esc(en)}</small></h2><p>${esc(lead)}</p>${n===8?'<a class="topic-jump" href="#transformer-figure">Transformer 完整计算图 ↓</a>　':''}${extensions[n]?`<a class="topic-jump" href="#${extensions[n][0]}">${extensions[n][1]} ↓</a>`:''}</div>
   <a class="more" href="${base}#lec${num(n)}">本讲详解 ↗</a></header>
   ${topics.map(({name,p,items},i)=>`<div class="topic" id="${id}-${i+1}">
   <h3><a href="#${id}-${i+1}">${esc(name)}</a><small>TOPIC ${num(i+1)}　·　p. ${esc(p)}</small></h3>
@@ -97,7 +97,7 @@ function lecture({n,title,en,lead,topics}){
   </section>`;
 }
 export function renderQuickReview(){
-  const links = lectures.map(l=>['L'+num(l.n),({1:'导论与评价',7:'卷积网络',8:'Transformer'})[l.n]||l.title]).concat([['search-algorithms','搜索算法与伪代码','01'],['networks','CNN 与 RNN 图解','02'],['cost','时空复杂度','Σ']]);
+  const links = lectures.map(l=>['L'+num(l.n),({1:'导论与评价',7:'卷积网络',8:'Transformer'})[l.n]||l.title]).concat([['search-algorithms','搜索算法与伪代码','01'],['networks','三种网络计算图','02'],['cost','时空复杂度','Σ']]);
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
@@ -113,7 +113,7 @@ export function renderQuickReview(){
 <a class="back" href="${base}papers/">逐讲代表题 ↗</a>
 <a class="back" href="${base}#paperbank">历年试题解析 ↗</a></div></aside>
 <main><div class="intro"><div><div class="overline">CSCI3230　/　ENGG LEC　/　2026 T1</div><h1>L01–L10 考前速览</h1>
-<p>按讲次查概念和复杂度。每条先给结论，再解释条件和理由。展开步骤可跟着算到结果；文中补充的小算例用于演示，页码对应本学期讲义的 PDF 页。</p><div class="quick-shortcuts"><a href="#search-algorithms">七种搜索伪代码 ↓</a><a href="#cnn-figure">CNN 计算图 ↓</a><a href="#rnn-figure">RNN 计算图 ↓</a></div></div>${read('quick3230.svg')}</div>
+<p>按讲次查概念和复杂度。每条先给结论，再解释条件和理由。展开步骤可跟着算到结果；文中补充的小算例用于演示，页码对应本学期讲义的 PDF 页。</p><div class="quick-shortcuts"><a href="#search-algorithms">七种搜索伪代码 ↓</a><a href="#cnn-figure">CNN 计算图 ↓</a><a href="#rnn-figure">RNN 计算图 ↓</a><a href="#transformer-figure">Transformer 计算图 ↓</a></div></div>${read('quick3230.svg')}</div>
 <div class="modes">
   <div role="group" aria-label="阅读方式"><button data-mode="quick" aria-pressed="true">概念速览</button>
   <button data-mode="steps" aria-pressed="false">只看算法</button>

@@ -128,10 +128,12 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(quick.includes('class="code-link" href="#algo-'+id+'"'));
   }
   assert.equal((quick.match(/<pre class="pseudo" aria-label=/g)||[]).length,7);
-  for(const id of ['cnn','rnn']){
+  assert.ok(quick.indexOf('id="rnn-figure"')<quick.indexOf('id="transformer-figure"'));
+  for(const id of ['cnn','rnn','transformer']){
+   assert.ok(quick.includes('href="#'+id+'-figure"'));
    assert.ok(quick.includes('id="'+id+'-figure"') && quick.includes('data-save="'+id+'"'));
    assert.ok(quick.includes('id="'+id+'-wide-title"') && quick.includes('id="'+id+'-narrow-title"'));
-   assert.ok(quick.includes('aria-label="'+id.toUpperCase()+' 伪代码"'));
+   assert.ok(quick.includes('aria-label="'+(id==='transformer'?'Transformer':id.toUpperCase())+' 伪代码"'));
   }
   assert.equal((quick.match(/class="notes"/g)||[]).length,42);
   assert.ok((quick.match(/class="method"/g)||[]).length>=30);
