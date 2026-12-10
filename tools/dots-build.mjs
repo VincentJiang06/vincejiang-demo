@@ -12,12 +12,6 @@ const NOSCRIPT_FROM='请启用 JavaScript 来浏览简报与反馈。内容原�
 const NOSCRIPT_TO='完整文章可从上方目录阅读；互动和反馈需要 JavaScript。内容原始文件可在';
 const replaceRequired=(html,from,to)=>{if(!html.includes(from))throw new Error('Dots template marker missing: '+from);return html.replace(from,to);};
 const editionPath=e=>`/editions/${encodeURIComponent(e.id)}/`;
-const CURRENT_EDITION_PREFIX='suanming-';
-const FORMER_EDITION_PREFIX='sophia-';
-export function formerEditionId(id){return id.startsWith(CURRENT_EDITION_PREFIX)?FORMER_EDITION_PREFIX+id.slice(CURRENT_EDITION_PREFIX.length):'';}
-export function editionForwardDocument({next,canonical,title}){
- return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${esc(canonical)}"><script src="../../edition-forward.js"></script><meta http-equiv="refresh" content="0;url=${esc(next)}"><title>${esc(title)}</title></head><body><p><a href="${esc(next)}">${esc(title)}</a></p></body></html>`;
-}
 const latest=(editions,kind)=>editions.filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date))[0];
 const blocks=item=>item.body.map(b=>`${b.heading?`<h3>${esc(b.heading)}</h3>`:''}<p>${esc(b.text)}</p>`).join('');
 const sourceList=item=>item.sources.length?`<ul class="sources">${item.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>`:'';
@@ -93,8 +87,6 @@ export function buildDots(dir){
   const repeated=e.kind==='suanming'&&e.items.some(i=>i.body.some(b=>b.text.includes(e.intro)));
   const body=`<p class="eyebrow">${esc(label)} · <time datetime="${esc(e.date)}">${esc(e.date)}</time>（香港时间）</p><h1>${esc(e.title)}</h1>${repeated?'':`<p class="dek">${esc(e.intro)}</p>`}${e.note?`<p class="boundary">${esc(e.note)}</p>`:''}<p><a class="quiet-link" href="/#edition/${encodeURIComponent(e.id)}">打开互动版与反馈</a></p>${e.items.length>1?`<nav class="toc" aria-label="本期目录"><ol>${e.items.map(i=>`<li><a href="#${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ol></nav>`:''}${e.items.map((i,n)=>`<article class="piece${e.kind==='suanming'?' letter':''}${e.kind==='suanming'&&e.items.length>1?' letter-structured':''}" id="${esc(i.id)}">${e.kind==='suanming'?'':`<p class="kicker">${esc(String(n+1).padStart(2,'0'))}${i.category?' · '+esc(i.category):''}</p>`}<h2>${esc(i.title)}</h2>${i.artist?`<p class="byline">${esc(i.artist)} · ${esc(i.album||'')} · 发行 ${esc(i.releaseDate||'')}</p>`:''}${i.preview?`<p class="dek">${esc(i.preview)}</p>`:''}${e.kind==='suanming'&&e.items.length>1?suanmingBody(i):blocks(i)}${i.takeaway?`<p class="takeaway">${esc(i.takeaway)}</p>`:''}${sourceList(i)}</article>`).join('')}`;
   write('editions/'+e.id,shell(e.title,e.intro,url,body,{'@context':'https://schema.org','@type':'CollectionPage',name:e.title,description:e.intro,url,inLanguage:'zh-Hans',datePublished:e.date,hasPart:e.items.map(i=>({'@type':'CreativeWork',name:i.title,url:url+'#'+i.id,citation:i.sources.map(s=>s.url)}))}));
-  const former=formerEditionId(e.id);
-  if(former) write('editions/'+former,editionForwardDocument({next:editionPath(e),canonical:url,title:e.title}));
  }
  const desc='已发布的模型动态、港中大资讯与算命大师，以及往期每日精读与每周歌单。每期保留正文、香港日期与允许公开的来源。';
  write('editions',shell('往期',desc,ORIGIN+'/editions/',`<header class="issue-head"><p class="eyebrow">归档</p><h1>往期</h1><p class="dek">${esc(desc)}</p></header><div class="edition-groups">${grouped(editions)}</div>`,{'@context':'https://schema.org','@type':'CollectionPage',name:'groks. 往期',url:ORIGIN+'/editions/'},true));
