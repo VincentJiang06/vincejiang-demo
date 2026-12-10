@@ -15,11 +15,11 @@ function toast(s){const node=$('#toast');node.textContent=s;node.classList.add('
 const KIND={
  models:{label:'模型动态',unit:'条',index:'01',sub:'模型与评测简报。保留来源，事实以所链原文为准。'},
  cuhk:{label:'CUHK info',unit:'条',index:'02',sub:'港中大沙田本部，工程学院与计算机科学与工程学系。'},
- sophia:{label:'算命大师',unit:'则',index:'03',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
+ suanming:{label:'算命大师',unit:'则',index:'03',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
  hn:{label:'每日精读',unit:'篇',index:'',sub:'十个阅读入口，保留证据、争议与判断。'},
  music:{label:'每周歌单',unit:'首',index:'',sub:'以华语为主，也给陌生的声音留一个位置。'}
 };
-const BOARD=['models','cuhk','sophia'];
+const BOARD=['models','cuhk','suanming'];
 function published(){return catalog.editions.filter(e=>KIND[e.kind]);}
 function latest(kind){return published().filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date))[0];}
 function heading(title,sub){const wrap=el('header','page-head');wrap.append(el('h1','',title));if(sub)wrap.append(el('p','dek',sub));return wrap;}
@@ -115,15 +115,15 @@ function modelsDesk(edition, page){
  if(edition.note)section.append(el('p','boundary',edition.note));
  return section;
 }
-function sophiaDesk(edition, page){
- const section=el('section','desk desk-sophia');if(!page)section.id='board-sophia';section.setAttribute('aria-labelledby','heading-sophia');section.append(deskHead('sophia',edition,page));
+function suanmingDesk(edition, page){
+ const section=el('section','desk desk-suanming');if(!page)section.id='board-suanming';section.setAttribute('aria-labelledby','heading-suanming');section.append(deskHead('suanming',edition,page));
  if(!edition){section.append(emptyDesk());return section;}
  const multi=edition.items.length>1;
  const repeated=edition.items.some(item=>item.body.some(block=>block.text.includes(edition.intro)));
  if(multi&&!repeated)section.append(el('p','dek',edition.intro));
  const headingTag=multi?(page?'h2':'h3'):'';
  edition.items.forEach(item=>section.append(letter(item,headingTag)));
- const older=published().filter(e=>e.kind==='sophia'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const older=published().filter(e=>e.kind==='suanming'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  if(!page&&older){const a=link(older.date,`#edition/${older.id}`,'quiet-link');a.setAttribute('aria-label',`另一则 ${older.date}`);section.append(a);}
  return section;
 }
@@ -138,7 +138,7 @@ function cuhkDesk(edition, page){
  });
  section.append(list);if(edition.note)section.append(el('p','boundary',edition.note));return section;
 }
-function desk(kind, edition, page){if(kind==='models')return modelsDesk(edition,page);if(kind==='sophia')return sophiaDesk(edition,page);return cuhkDesk(edition,page);}
+function desk(kind, edition, page){if(kind==='models')return modelsDesk(edition,page);if(kind==='suanming')return suanmingDesk(edition,page);return cuhkDesk(edition,page);}
 function archiveStrip(){
  const p=el('p','archive-strip');p.append(document.createTextNode('往期精读与歌单仍在归档'));
  const hn=latest('hn'), music=latest('music');
@@ -168,14 +168,14 @@ function homeView(){
  }
  head.append(jump);outer.append(head);
  const models=homeModels(latest('models'));
- const folio=el('div','folio');const lead=el('div','folio-lead');lead.append(models.lead);const side=el('div','folio-side');side.append(sophiaDesk(latest('sophia'),false));folio.append(lead,side);
+ const folio=el('div','folio');const lead=el('div','folio-lead');lead.append(models.lead);const side=el('div','folio-side');side.append(suanmingDesk(latest('suanming'),false));folio.append(lead,side);
  outer.append(folio,models.rest,cuhkDesk(latest('cuhk'),false),archiveStrip());return outer;
 }
 function readEdition(e){
  const meta=KIND[e.kind];const wrap=el('div',`reading reading-${e.kind}`);
  wrap.append(link('← '+meta.label,`#${e.kind}`,'quiet-link'),el('p','eyebrow',e.sample?'版式示例':`${e.date} · ${meta.label}`));
  const h1=el('h1','',e.title);wrap.append(h1);
- const repeated=e.kind==='sophia'&&e.items.some(item=>item.body.some(block=>block.text.includes(e.intro)));
+ const repeated=e.kind==='suanming'&&e.items.some(item=>item.body.some(block=>block.text.includes(e.intro)));
  if(!repeated)wrap.append(el('p','dek',e.intro));
  if(e.note)wrap.append(el('p','boundary',e.note));
  if(e.sample)wrap.append(el('div','sample-banner','版式示例 · 以下不是实际新闻或选曲，反馈仅用于示例。'));
@@ -186,7 +186,7 @@ function readEdition(e){
  }
  e.items.forEach((item,i)=>{
   if(e.kind==='music'){wrap.append(trackCard(item,i));return;}
-  if(e.kind==='sophia'){wrap.append(letter(item,e.items.length>1?'h2':''));return;}
+  if(e.kind==='suanming'){wrap.append(letter(item,e.items.length>1?'h2':''));return;}
   wrap.append(piece(item,i,'piece'));
  });
  return wrap;
@@ -223,7 +223,7 @@ function render(){
   const filters=el('div','filters');const results=el('div');
   const update=()=>{const entries=published().filter(e=>(activeFilter==='all'||e.kind===activeFilter)&&JSON.stringify(e).toLowerCase().includes(search.toLowerCase()));results.replaceChildren(entries.length?editionList(entries):el('p','dek','没有找到这一页，换个词试试。'));};
   input.addEventListener('input',()=>{search=input.value;update();});
-  for(const [key,label] of [['all','全部'],['models','模型动态'],['cuhk','CUHK info'],['sophia','算命大师'],['hn','每日精读'],['music','每周歌单']]){
+  for(const [key,label] of [['all','全部'],['models','模型动态'],['cuhk','CUHK info'],['suanming','算命大师'],['hn','每日精读'],['music','每周歌单']]){
    const b=el('button','filter',label);b.type='button';b.setAttribute('aria-pressed',String(activeFilter===key));
    b.addEventListener('click',()=>{activeFilter=key;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();});
    filters.append(b);

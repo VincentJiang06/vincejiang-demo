@@ -128,7 +128,7 @@ export function collectDirectoryEntries({posts, config, outDir}) {
       hn:['ai','groks. · 科技精读'],
       models:['ai','groks. · 模型动态'],
       cuhk:['campus','groks. · CUHK info'],
-      sophia:['culture','groks. · 算命大师']
+      suanming:['culture','groks. · 算命大师']
     };
     for(const e of JSON.parse(readFileSync(dotRoot,'utf8')).editions){
       const route='/editions/'+encodeURIComponent(e.id)+'/';

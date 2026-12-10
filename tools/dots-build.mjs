@@ -3,20 +3,26 @@ import {join} from 'node:path';
 import {esc,metadata} from './seo.mjs';
 import {validate} from './dots-validate.mjs';
 const ORIGIN='https://dots.vincejiang.com';
-const LABELS={hn:'每日精读',music:'每周歌单',models:'模型动态',cuhk:'CUHK info',sophia:'算命大师'};
-const BOARD=['models','cuhk','sophia'];
-const INDEX=['models','cuhk','sophia','hn','music'];
+const LABELS={hn:'每日精读',music:'每周歌单',models:'模型动态',cuhk:'CUHK info',suanming:'算命大师'};
+const BOARD=['models','cuhk','suanming'];
+const INDEX=['models','cuhk','suanming','hn','music'];
 const HOME_LEAD='模型动态、港中大资讯与算命大师。往期精读和歌单仍在归档。';
 const LOADING='<p class="loading">正在排版本期…</p>';
 const NOSCRIPT_FROM='请启用 JavaScript 来浏览简报与反馈。内容原始文件可在';
 const NOSCRIPT_TO='完整文章可从上方目录阅读；互动和反馈需要 JavaScript。内容原始文件可在';
 const replaceRequired=(html,from,to)=>{if(!html.includes(from))throw new Error('Dots template marker missing: '+from);return html.replace(from,to);};
 const editionPath=e=>`/editions/${encodeURIComponent(e.id)}/`;
+const CURRENT_EDITION_PREFIX='suanming-';
+const FORMER_EDITION_PREFIX='sophia-';
+export function formerEditionId(id){return id.startsWith(CURRENT_EDITION_PREFIX)?FORMER_EDITION_PREFIX+id.slice(CURRENT_EDITION_PREFIX.length):'';}
+export function editionForwardDocument({next,canonical,title}){
+ return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${esc(canonical)}"><script src="../../edition-forward.js"></script><meta http-equiv="refresh" content="0;url=${esc(next)}"><title>${esc(title)}</title></head><body><p><a href="${esc(next)}">${esc(title)}</a></p></body></html>`;
+}
 const latest=(editions,kind)=>editions.filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date))[0];
 const blocks=item=>item.body.map(b=>`${b.heading?`<h3>${esc(b.heading)}</h3>`:''}<p>${esc(b.text)}</p>`).join('');
 const sourceList=item=>item.sources.length?`<ul class="sources">${item.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>`:'';
 const kicker=item=>item.category?`<p class="kicker">${esc(item.category)}</p>`:'';
-function sophiaBody(item){
+function suanmingBody(item){
  if(item.body.length>1&&item.body.every(b=>!b.heading))return `<ul class="letter-points">${item.body.map(b=>`<li>${esc(b.text)}</li>`).join('')}</ul>`;
  return blocks(item);
 }
@@ -40,18 +46,18 @@ function modelsStatic(edition){
  const restHtml=`<div class="model-rest">${rest.map(item=>`<article class="brief">${kicker(item)}<h3><a href="${editionPath(edition)}#${esc(item.id)}">${esc(item.title)}</a></h3>${blocks(item)}${sourceList(item)}</article>`).join('')}${edition.note?`<p class="boundary">${esc(edition.note)}</p>`:''}</div>`;
  return {lead:leadHtml,rest:restHtml};
 }
-function sophiaStatic(edition, editions){
+function suanmingStatic(edition, editions){
  const head=datedHead('算命大师',edition);
- if(!edition)return `<section class="desk desk-sophia" id="board-sophia">${head}<p class="desk-empty">这一栏会在有审校后的内容时更新。</p></section>`;
- const older=editions.filter(e=>e.kind==='sophia'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(!edition)return `<section class="desk desk-suanming" id="board-suanming">${head}<p class="desk-empty">这一栏会在有审校后的内容时更新。</p></section>`;
+ const older=editions.filter(e=>e.kind==='suanming'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const multi=edition.items.length>1;
  const repeated=edition.items.some(i=>i.body.some(b=>b.text.includes(edition.intro)));
  const letter=multi
-  ? edition.items.map(item=>`<article class="letter letter-structured"><h3 class="letter-label">${esc(item.title)}</h3>${sophiaBody(item)}</article>`).join('')
+  ? edition.items.map(item=>`<article class="letter letter-structured"><h3 class="letter-label">${esc(item.title)}</h3>${suanmingBody(item)}</article>`).join('')
   : edition.items.map(item=>`<article class="letter">${item.body.map(b=>`<p>${esc(b.text)}</p>`).join('')}</article>`).join('');
  const prev=older?`<p><a class="quiet-link" href="${editionPath(older)}">${esc(older.date)}</a></p>`:'';
  const dek=multi&&!repeated?`<p class="dek">${esc(edition.intro)}</p>`:'';
- return `<section class="desk desk-sophia" id="board-sophia">${head}${dek}${letter}${prev}</section>`;
+ return `<section class="desk desk-suanming" id="board-suanming">${head}${dek}${letter}${prev}</section>`;
 }
 function cuhkStatic(edition){
  const head=datedHead('CUHK info',edition);
@@ -72,7 +78,7 @@ function homeStatic(editions){
  const issue=dates[dates.length-1]||'';
  const title=issue?`<time datetime="${esc(issue)}">${esc(issue)}</time>`:'groks.';
  const models=modelsStatic(latest(editions,'models'));
- return `<div class="issue"><header class="issue-head"><p class="eyebrow">公开简报 · 香港</p><h1>${title}</h1><p class="dek">${esc(HOME_LEAD)}</p></header><div class="folio"><div class="folio-lead">${models.lead}</div><div class="folio-side">${sophiaStatic(latest(editions,'sophia'),editions)}</div></div>${models.rest}${cuhkStatic(latest(editions,'cuhk'))}${archiveStrip(editions)}</div>`;
+ return `<div class="issue"><header class="issue-head"><p class="eyebrow">公开简报 · 香港</p><h1>${title}</h1><p class="dek">${esc(HOME_LEAD)}</p></header><div class="folio"><div class="folio-lead">${models.lead}</div><div class="folio-side">${suanmingStatic(latest(editions,'suanming'),editions)}</div></div>${models.rest}${cuhkStatic(latest(editions,'cuhk'))}${archiveStrip(editions)}</div>`;
 }
 function shell(title,description,url,body,data,wide){
  return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · groks.</title>${metadata({title:title+' · groks.',description,url,data})}<link rel="icon" href="/groks.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reading.css"></head><body><a class="skip" href="#content">跳到内容</a><header class="masthead"><a class="brand" href="/" aria-label="groks. 首页"><img src="/groks.svg" alt="" width="45" height="45"><span>groks<span class="brand-dot">.</span></span></a><nav aria-label="主导航"><a href="/editions/">往期</a><a href="/#privacy">关于与隐私</a></nav></header><main id="content" class="static-reading${wide?' static-wide':''}" tabindex="-1">${body}</main><footer class="colophon"><a class="brand" href="/"><span>groks<span class="brand-dot">.</span></span></a><span>模型动态、港中大资讯与算命大师。往期精读和歌单仍在归档。</span><a href="/editions/">全部期次</a></footer></body></html>`;
@@ -84,9 +90,11 @@ export function buildDots(dir){
  for(const e of editions){
   const url=ORIGIN+editionPath(e);
   const label=LABELS[e.kind];
-  const repeated=e.kind==='sophia'&&e.items.some(i=>i.body.some(b=>b.text.includes(e.intro)));
-  const body=`<p class="eyebrow">${esc(label)} · <time datetime="${esc(e.date)}">${esc(e.date)}</time>（香港时间）</p><h1>${esc(e.title)}</h1>${repeated?'':`<p class="dek">${esc(e.intro)}</p>`}${e.note?`<p class="boundary">${esc(e.note)}</p>`:''}<p><a class="quiet-link" href="/#edition/${encodeURIComponent(e.id)}">打开互动版与反馈</a></p>${e.items.length>1?`<nav class="toc" aria-label="本期目录"><ol>${e.items.map(i=>`<li><a href="#${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ol></nav>`:''}${e.items.map((i,n)=>`<article class="piece${e.kind==='sophia'?' letter':''}${e.kind==='sophia'&&e.items.length>1?' letter-structured':''}" id="${esc(i.id)}">${e.kind==='sophia'?'':`<p class="kicker">${esc(String(n+1).padStart(2,'0'))}${i.category?' · '+esc(i.category):''}</p>`}<h2>${esc(i.title)}</h2>${i.artist?`<p class="byline">${esc(i.artist)} · ${esc(i.album||'')} · 发行 ${esc(i.releaseDate||'')}</p>`:''}${i.preview?`<p class="dek">${esc(i.preview)}</p>`:''}${e.kind==='sophia'&&e.items.length>1?sophiaBody(i):blocks(i)}${i.takeaway?`<p class="takeaway">${esc(i.takeaway)}</p>`:''}${sourceList(i)}</article>`).join('')}`;
+  const repeated=e.kind==='suanming'&&e.items.some(i=>i.body.some(b=>b.text.includes(e.intro)));
+  const body=`<p class="eyebrow">${esc(label)} · <time datetime="${esc(e.date)}">${esc(e.date)}</time>（香港时间）</p><h1>${esc(e.title)}</h1>${repeated?'':`<p class="dek">${esc(e.intro)}</p>`}${e.note?`<p class="boundary">${esc(e.note)}</p>`:''}<p><a class="quiet-link" href="/#edition/${encodeURIComponent(e.id)}">打开互动版与反馈</a></p>${e.items.length>1?`<nav class="toc" aria-label="本期目录"><ol>${e.items.map(i=>`<li><a href="#${esc(i.id)}">${esc(i.title)}</a></li>`).join('')}</ol></nav>`:''}${e.items.map((i,n)=>`<article class="piece${e.kind==='suanming'?' letter':''}${e.kind==='suanming'&&e.items.length>1?' letter-structured':''}" id="${esc(i.id)}">${e.kind==='suanming'?'':`<p class="kicker">${esc(String(n+1).padStart(2,'0'))}${i.category?' · '+esc(i.category):''}</p>`}<h2>${esc(i.title)}</h2>${i.artist?`<p class="byline">${esc(i.artist)} · ${esc(i.album||'')} · 发行 ${esc(i.releaseDate||'')}</p>`:''}${i.preview?`<p class="dek">${esc(i.preview)}</p>`:''}${e.kind==='suanming'&&e.items.length>1?suanmingBody(i):blocks(i)}${i.takeaway?`<p class="takeaway">${esc(i.takeaway)}</p>`:''}${sourceList(i)}</article>`).join('')}`;
   write('editions/'+e.id,shell(e.title,e.intro,url,body,{'@context':'https://schema.org','@type':'CollectionPage',name:e.title,description:e.intro,url,inLanguage:'zh-Hans',datePublished:e.date,hasPart:e.items.map(i=>({'@type':'CreativeWork',name:i.title,url:url+'#'+i.id,citation:i.sources.map(s=>s.url)}))}));
+  const former=formerEditionId(e.id);
+  if(former) write('editions/'+former,editionForwardDocument({next:editionPath(e),canonical:url,title:e.title}));
  }
  const desc='已发布的模型动态、港中大资讯与算命大师，以及往期每日精读与每周歌单。每期保留正文、香港日期与允许公开的来源。';
  write('editions',shell('往期',desc,ORIGIN+'/editions/',`<header class="issue-head"><p class="eyebrow">归档</p><h1>往期</h1><p class="dek">${esc(desc)}</p></header><div class="edition-groups">${grouped(editions)}</div>`,{'@context':'https://schema.org','@type':'CollectionPage',name:'groks. 往期',url:ORIGIN+'/editions/'},true));
