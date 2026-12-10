@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {renderDocuments,esc,url,BASE} from './study.mjs';
 import {localAssignment} from './study-homework.mjs';
 import {COURSES} from './study-import.mjs';
+import {renderPaperGuide} from './study-final/papers3230/reader.mjs';
 import {renderQuickReview} from './study-final/quick3230.mjs';
 import {appearanceControl, appearanceStyle, themeReader, themeRedirect} from './study-appearance.mjs';
 import {metadata} from './seo.mjs';
@@ -60,6 +61,7 @@ const finalReviewHub = `<main id="main" class="landing">
   <section class="note-group"><h2>CSCI3230 · 人工智能</h2>
     <p>先过十讲速览，也可以查阅十三讲详解或按年份练习试题。</p>
     <ul class="note-list midterm-docs">
+      <li><a href="${aiFinalPath}papers/"><strong>L01–L13 逐讲代表题</strong> <span>每讲一道，按原卷题号核对条件、过程和答案。</span></a></li>
       <li><a href="${aiFinalPath}quick/"><strong>L01–L10 考前速览</strong> <span>按主题查概念、算法步骤、计算方法和时空复杂度。</span></a></li>
       <li><a href="${aiFinalPath}"><strong>期末复习笔记</strong> <span>逐讲推导、自编练习与跨讲关系。</span></a></li>
       <li><a href="${aiFinalPath}#paperbank"><strong>历年试题解析</strong> <span>2023、2024 ESTR 卷，2025 联合卷节选，以及学期未核的联合样题。</span></a></li>
@@ -158,6 +160,7 @@ export function buildStudy(out,{check=false}={}){
  write('final/csci3130/handbook/index.html',shell(handbookTitle,handbookBody,'CSCI3130',true,{path:handbookPath,description:'五讲各配一道完整例题，用 CYK 表、状态图、泵窗口和对角线矩阵学习定义、构造与证明。'}));
  for(const name of figures.keys())cpSync(path.join(handbookDir,name),path.join(dest,'final/csci3130/handbook',name));
  write('final/csci3150/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'), 'csci3150'));
+ write('final/csci3230/papers/index.html', themeReader(renderPaperGuide(), 'quick'));
  write('final/csci3230/quick/index.html',themeReader(renderQuickReview(), 'quick'));
  write('final/csci3230/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3230.html'),'utf8'), 'csci3230'));
  write('final/index.html',shell('期末复习',finalReviewHub,'',false,{path:FINAL_PATH,description:'CSCI3130 计算理论、CSCI3150 操作系统、CSCI3160 算法设计与分析和 CSCI3230 人工智能的逐讲复习、历年试题讲解与自测。'}));

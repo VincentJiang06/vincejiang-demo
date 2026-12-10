@@ -106,6 +106,7 @@ export function renderQuickReview(){
 <aside><div class="rail"><label class="find"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg><input type="search" aria-label="查找概念或算法" id="find" placeholder="查概念或算法" autocomplete="off"><kbd>/</kbd></label>
 <select aria-label="跳转到讲次" id="jump"><option value="top">讲次目录</option>${links.map(([id,s])=>`<option value="${id}">${id==='cost'?'Σ':id}　${esc(s)}</option>`).join('')}</select>
 <nav aria-label="讲次目录">${links.map(([id,s])=>`<a href="#${id}"><span>${id==='cost'?'Σ':id}</span>${esc(s)}</a>`).join('')}</nav>
+<a class="back" href="${base}papers/">逐讲代表题 ↗</a>
 <a class="back" href="${base}#paperbank">历年试题解析 ↗</a></div></aside>
 <main><div class="intro"><div><div class="overline">CSCI3230　/　ENGG LEC　/　2026 T1</div><h1>L01–L10 考前速览</h1>
 <p>按讲次查概念和复杂度。每条先给结论，再解释条件和理由。展开步骤可跟着算到结果；文中补充的小算例用于演示，页码对应本学期讲义的 PDF 页。</p></div>${read('quick3230.svg')}</div>

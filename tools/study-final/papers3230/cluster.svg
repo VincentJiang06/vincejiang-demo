@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" role="img" aria-labelledby="title desc">
+<title id="title">单链接层次聚类树</title>
+<desc id="desc">高度三合并 A 和 B。高度四合并 AB 与 D，同时合并 C 与 E。高度五合并 ABD 与 CE。</desc>
+<rect width="420" height="244" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#223949">
+  <text x="10" y="23" font-size="14">合并距离</text>
+  <g fill="none" stroke="#d4dddf" stroke-dasharray="4 4">
+    <path d="M51 40H397 M51 72H397 M51 104H397"/>
+  </g>
+  <path d="M53 33V200H400" fill="none" stroke="#55717b"/>
+  <g text-anchor="end" font-size="14"><text x="45" y="45">5</text><text x="45" y="77">4</text><text x="45" y="109">3</text><text x="45" y="204">0</text></g>
+  <g fill="none" stroke="#12615e" stroke-width="3" stroke-linejoin="round">
+    <path d="M85 200V104H145V200 M115 104V72H205V200"/>
+    <path d="M292 200V72H362V200 M160 72V40H327V72"/>
+  </g>
+  <g text-anchor="middle" font-size="16"><text x="85" y="224">A</text><text x="145" y="224">B</text><text x="205" y="224">D</text><text x="292" y="224">C</text><text x="362" y="224">E</text></g>
+</g></svg>
