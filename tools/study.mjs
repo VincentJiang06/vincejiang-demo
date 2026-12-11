@@ -63,6 +63,7 @@ export function renderDocuments(docs, publishedReplacements = {}) {
  }
  for(const d of docs){
   const rewrite=(href)=>{
+   if(d.publicFigures?.has(href))return {href:d.publicFigures.get(href),download:href};
    if(/^(https?:|mailto:)/i.test(href))return {href,external:true};
    if(/^[a-z]+:|^\/\//i.test(href))return {local:true};
    const [raw,fragment='']=decode(href).split('#');
@@ -82,6 +83,7 @@ export function renderDocuments(docs, publishedReplacements = {}) {
    for(const c of children){
     if(c.type==='link_open'){
      const r=rewrite(c.attrGet('href'));stack.push(r);
+     if(r.download)c.attrSet('download',r.download);
      if(r.local){c.tag='span';c.attrs=[['class','local-reference']];}
      else {c.attrSet('href',decodeURI(r.href).replaceAll(' ', '%20'));if(r.external){c.attrSet('class','external');c.attrSet('rel','noopener noreferrer');}}
     } else if(c.type==='link_close'){

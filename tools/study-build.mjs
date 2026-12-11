@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {renderDocuments,esc,url,BASE} from './study.mjs';
 import {localAssignment} from './study-homework.mjs';
 import {COURSES} from './study-import.mjs';
+import {handbookSamples} from './study-final/handbook3130/samples.mjs';
 import {renderPaperGuide} from './study-final/papers3230/reader.mjs';
 import {renderQuickReview} from './study-final/quick3230.mjs';
 import {appearanceControl, appearanceStyle, themeReader, themeRedirect} from './study-appearance.mjs';
@@ -37,7 +38,7 @@ const finalReviewHub = `<main id="main" class="landing">
     <p>L06–L10，按讲次复习定义、构造和证明，也可以从真题跳到对应讲解。</p>
     <ul class="note-list midterm-docs">
       <li><a href="${theoryFinalPath}"><strong>期末复习笔记</strong><span>从文法变换、下推自动机和泵引理，读到图灵机与可数性。</span></a></li>
-      <li><a href="${handbookPath}"><strong>手抄参考 · 概念、图解与例题</strong><span>每讲一题，从定义和图表推到完整答案。</span></a></li>
+      <li><a href="${handbookPath}"><strong>手抄参考 · 概念、图解与例题</strong><span>五讲例题，另附四张机器状态图、泵引理分情况证明和 A4 手抄图。</span></a></li>
       <li><a href="${theoryFinalPath}#practice"><strong>2025T1 真题索引</strong><span>按 Q1–Q7 跳到各讲的解题过程。</span></a></li>
     </ul>
   </section>
@@ -150,15 +151,18 @@ export function buildStudy(out,{check=false}={}){
  write('CSCI3160/final/index.html', themeReader(algorithmsFinalBook.replace('</head>', algorithmsFinalMetadata + '</head>'), 'csci3160'));
  write('final/csci3130/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3130.html'),'utf8'), 'csci3130'));
  const handbookDir=path.join(ROOT,'tools/study-final/handbook3130');
- const figures=new Map(['pda.svg','window.svg','tm.svg'].map(name=>[name,handbookPath+name]));
+ const samples=handbookSamples();
+ const originalFigures=['pda.svg','window.svg','tm.svg'];
+ const figures=new Map([...originalFigures,...samples.keys()].map(name=>[name,handbookPath+name]));
  const text=readFileSync(path.join(handbookDir,'guide.md'),'utf8');
  const [guide]=renderDocuments([{key:'CSCI3130/手抄参考.md',text,publicFigures:figures}]);
  const chapters=guide.headings.filter(h=>h.level===2);
  const toc=chapters.map(h=>`<li><a href="#${esc(h.id)}">${esc(h.title)}</a></li>`).join('');
  const handbookTitle='手抄参考 · 概念、图解与例题';
- const handbookBody=`<main id="main" class="handbook"><p class="eyebrow"><a href="${theoryFinalPath}">CSCI3130 期末复习</a> / L06–L10</p><h1>${handbookTitle}</h1><nav class="handbook-toc" aria-label="按讲次阅读"><ul>${toc}</ul></nav><article>${guide.html}</article><p><a href="${theoryFinalPath}">返回 CSCI3130 期末复习专题</a></p></main>`;
- write('final/csci3130/handbook/index.html',shell(handbookTitle,handbookBody,'CSCI3130',true,{path:handbookPath,description:'五讲各配一道完整例题，用 CYK 表、状态图、泵窗口和对角线矩阵学习定义、构造与证明。'}));
- for(const name of figures.keys())cpSync(path.join(handbookDir,name),path.join(dest,'final/csci3130/handbook',name));
+ const handbookBody=`<main id="main" class="handbook"><p class="eyebrow"><a href="${theoryFinalPath}">CSCI3130 期末复习</a> / L06–L10</p><h1>${handbookTitle}</h1><nav class="handbook-toc" aria-label="讲次与手抄例题"><ul>${toc}</ul></nav><article>${guide.html}</article><p><a href="${theoryFinalPath}">返回 CSCI3130 期末复习专题</a></p></main>`;
+ write('final/csci3130/handbook/index.html',shell(handbookTitle,handbookBody,'CSCI3130',true,{path:handbookPath,description:'L06–L10 的概念与例题，附四张可下载的 PDA、TM 状态图，平方上界的泵引理证明和 A4 合版 SVG。'}));
+ for(const [name,svg] of samples)write('final/csci3130/handbook/'+name,svg);
+ for(const name of originalFigures)cpSync(path.join(handbookDir,name),path.join(dest,'final/csci3130/handbook',name));
  write('final/csci3150/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'), 'csci3150'));
  write('final/csci3230/papers/index.html', themeReader(renderPaperGuide(), 'quick'));
  write('final/csci3230/quick/index.html',themeReader(renderQuickReview(), 'quick'));
