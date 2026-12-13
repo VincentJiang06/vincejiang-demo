@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CSCI3150 · 操作系统逐讲精讲 · 2026T1</title>
+<title>CSCI%%CODE%% · %%SUBJECT%%逐讲精讲 · 2026T1</title>
 <meta name="color-scheme" content="light dark">
 %%META%%
 <script>%%THEME%%</script>
@@ -20,11 +20,11 @@
 <a class="skip" href="#content">进入正文</a>
 <header id="bar">
  <div class="row">
-  <a class="brand" href="%%HOME%%" title="回到 CSCI3150 课程目录">
+  <a class="brand" href="%%HOME%%" title="回到 CSCI%%CODE%% 课程目录">
    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 9 16 1l15 8-15 8zM1 16l3-1.7 12 6.4 12-6.4 3 1.7-15 8zM1 23l3-1.7 12 6.4 12-6.4 3 1.7-15 8z"/></svg>
-   <b>CSCI3150</b><span>2026 T1</span>
+   <b>CSCI%%CODE%%</b><span>2026 T1</span>
   </a>
-  <nav class="books" aria-label="课程读物"><a href="%%LEARN%%" aria-current="page">逐讲精讲</a><a href="%%PAPERS%%">按讲真题</a><a href="%%HANDBOOK%%">速查手册</a></nav>
+  <nav class="books" aria-label="课程读物"><a href="%%LEARN%%" aria-current="page">逐讲精讲</a><a href="%%PAPERS%%">按讲真题</a>%%EXTRA%%<a href="%%HANDBOOK%%">速查手册</a></nav>
   <div class="controls">
    <button class="find compact" aria-label="搜索讲稿"><svg class="icon"><use href="#lens"/></svg></button>
    <button data-size="-1" title="缩小字号" aria-label="缩小字号">A−</button><button data-size="1" title="放大字号" aria-label="放大字号">A+</button>
@@ -32,7 +32,7 @@
    <button id="print" title="打印讲稿" aria-label="打印讲稿"><svg class="icon"><use href="#printer"/></svg></button>
   </div>
  </div>
- <div class="mobile"><select id="unit" aria-label="跳到指定讲"><option value="start">全书目录 · 16 讲</option>%%UNITS%%</select><button id="showtoc">本讲目录</button></div>
+ <div class="mobile"><select id="unit" aria-label="跳到指定讲"><option value="start">全书目录 · %%TOTAL%% 讲</option>%%UNITS%%</select><button id="showtoc">本讲目录</button></div>
  <div id="track"><div></div></div>
 </header>
 <div id="layout">
@@ -43,22 +43,15 @@
  <main id="content">
   <section class="cover">
    <div class="covertext">
-    <div class="eyebrow">OPERATING SYSTEMS</div>
-    <h1>操作系统<span>逐讲精讲</span></h1>
-    <p>从终端里的一条命令，追到内核里的每一步。</p>
-    <div class="begin"><a href="#L01">从课程概览开始 <span>→</span></a><a href="#" id="resume" hidden>继续阅读</a><a class="pdf" href="%%PDF%%" download>手册 PDF</a><span class="total">16 讲 · 27 篇</span></div>
+    <div class="eyebrow">%%ENGLISH%%</div>
+    <h1>%%SUBJECT%%<span>逐讲精讲</span></h1>
+    <p>%%LEAD%%</p>
+    <div class="begin"><a href="#%%START%%">%%BEGIN%% <span>→</span></a><a href="#" id="resume" hidden>继续阅读</a><a class="pdf" href="%%PDF%%" download>手册 PDF</a><span class="total">%%COUNT%%</span></div>
    </div>
-   <svg class="art" viewBox="0 0 200 166" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-    <defs><path id="slab" d="M8 50 100 4l92 46-92 46Z"/><path id="bit" d="m0 0 18-9 18 9-18 9z"/><g id="gridrow"><use href="#bit"/><use href="#bit" x="22" y="11"/><use href="#bit" x="44" y="22"/><use href="#bit" x="66" y="33"/></g></defs>
-    <g transform="translate(0 63)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--soft)"/><path d="m29 49 69 34 71-35m-125-6 54 27 54-27"/></g>
-    <g transform="translate(0 32)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--paper)"/><path d="m28 49 71 36 72-36M44 41l56 27 54-27" stroke-dasharray="3 4"/></g>
-    <use href="#slab" fill="var(--paper)"/>
-    <g transform="translate(16 50)" fill="var(--soft)"><use href="#gridrow"/><use href="#gridrow" x="22" y="-11"/><use href="#gridrow" x="44" y="-22"/><use href="#gridrow" x="66" y="-33"/>
-    <use href="#bit" x="44" fill="currentColor"/><use href="#bit" x="88" fill="currentColor"/><use href="#bit" x="110" y="-11" fill="var(--ochre)" stroke="var(--ochre)"/></g>
-   </svg>
+   %%ART%%
   </section>
   %%CHAPTERS%%
-  <footer><a href="#start">回到开头 ↑</a><a href="%%PAPERS%%">按讲真题 →</a><a href="%%HANDBOOK%%">速查手册 →</a></footer>
+  <footer><a href="#start">回到开头 ↑</a><a href="%%PAPERS%%">按讲真题 →</a>%%MORE%%<a href="%%HANDBOOK%%">速查手册 →</a></footer>
  </main>
  <aside class="outline" aria-label="当前讲次">
   <div id="now"></div><nav id="sub"></nav><a class="back" href="#start"><svg class="icon"><use href="#up"/></svg>回到开头</a>

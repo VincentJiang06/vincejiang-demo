@@ -196,36 +196,40 @@ test('generated study pages version their UI assets so updated styles reach retu
    const html=editions[index];
    const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
    assert.equal(ids.length,new Set(ids).size,'unique book targets');
+   assert.equal((html.match(/<details class="local">/g)||[]).length,chapters);
+   assert.equal((html.match(/class="piece" id="L\d+-P\d+"/g)||[]).length,parts);
+   assert.equal((html.match(/class="piece"/g)||[]).length,pieces);
+   assert.equal((html.match(/class="jump"/g)||[]).length,index===0?843:411);
+   assert.match(html,/:root\{--paper:var\(--study-canvas,#ffffff\);/);
+   assert.match(html,/:root\[data-theme=dark\]\{--paper:var\(--study-canvas,#000000\);/);
+   assert.doesNotMatch(html,/\bhref="\.\.\/|原件|SHB \d+|（p\.\d+|来源与证据|档位|按页码|OSMath\d+End|:::(counter|blocks|binary|lcs|centers|answer|end)|katex-error/);
    if(index===0){
-    assert.equal((html.match(/<details class="local">/g)||[]).length,chapters);
-    assert.equal((html.match(/class="piece" id="L\d+-P\d+"/g)||[]).length,parts);
-    assert.equal((html.match(/class="piece"/g)||[]).length,pieces);
-    assert.equal((html.match(/class="jump"/g)||[]).length,843);
     assert.equal((html.match(/class="katex"/g)||[]).length,637);
     assert.equal((html.match(/<table>/g)||[]).length,134);
     assert.equal((html.match(/<pre tabindex="0">/g)||[]).length,146);
     assert.ok(ids.includes('sfs-lab') && ids.includes('counter-lab'));
-    assert.match(html,/:root\{--paper:var\(--study-canvas,#ffffff\);/);
-    assert.match(html,/:root\[data-theme=dark\]\{--paper:var\(--study-canvas,#000000\);/);
-    assert.doesNotMatch(html,/\bhref="\.\.\/|原件|SHB \d+|（p\.\d+|来源与证据|档位|按页码|OSMath\d+End/);
    } else {
-    assert.equal((html.match(/class="outline"/g)||[]).length,chapters);
-    assert.equal((html.match(/class="part"/g)||[]).length,parts);
-    assert.equal((html.match(/本讲核心考点<\/h3>/g)||[]).length,pieces);
-    assert.equal((html.match(/来源与证据<\/h3>/g)||[]).length,pieces);
+    assert.ok(ids.includes('binary-lab') && ids.includes('lcs-lab') && ids.includes('center-lab'));
+    assert.ok((html.match(/class="katex"/g)||[]).length>5000);
+    assert.ok((html.match(/<table>/g)||[]).length>=60);
+    assert.ok((html.match(/<pre tabindex="0">/g)||[]).length>=24);
+    assert.match(html,/L15 为 Johnson 选读/);
+    assert.match(html,/专项精解/);
    }
    assert.equal((html.match(/class="jump" id="L\d+[AB]?-\d+"/g)||[]).length,aliases);
    for(const [,target] of html.matchAll(/href="#([^"]+)"/g)){
     assert.ok(ids.includes(target),'missing book target '+target);
    }
    for(const [,id,body] of html.matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
-    if(index===0){
-     assert.ok(body.includes('data-piece="'+id) && body.includes('<h4 id="'+id+'-'),id);
-     for(const book of ['papers','handbook']) assert.ok(body.includes('href="'+osFinal+book+'/#'+id+'"'),id);
-     assert.ok(body.includes('class="jump" id="'+id+'-p'),id);
-    } else {
-     assert.ok(body.includes('<h3 id="'+id+'-p'),id);
-     assert.ok(body.includes('附录</h3>')&&body.includes('考试证据'),id);
+    assert.ok(body.includes('data-piece="'+id) && body.includes('<h4 id="'+id+'-'),id);
+    for(const book of ['papers','handbook']){
+     assert.ok(body.includes('href="'+(index===0?osFinal:algorithmFinal)+book+'/#'+id+'"'),id);
+    }
+    assert.ok(body.includes('class="jump" id="'+id+'-p'),id);
+    if(index===3){
+     assert.equal(body.includes('<details class="quiz">'),Number(id.slice(1))>=11,id);
+     assert.ok(body.includes('id="'+id+'-a1"')&&body.includes('id="'+id+'-r-a1"'),id);
+     for(const [,alias] of body.matchAll(/class="jump" id="([^"]+)"/g))assert.ok(alias.startsWith(id+'-'),alias);
     }
    }
    assert.doesNotMatch(html,/未核-隐藏|mailto:|[\w.-]+@[\w.-]+\.[A-Za-z]+|\.md\)|\.\.\/课件/);
@@ -243,7 +247,8 @@ test('generated study pages version their UI assets so updated styles reach retu
       assert.ok(alias.startsWith(scope+'-'),alias);
     }
   }
-  assert.match(editions[3],/两次搜索都以同一张初始表为起点/);
+  assert.match(editions[3],/两次搜索都从方案甲出发/);
+  assert.match(editions[3],/id="L00B-二分查找为什么敢一次放弃半边"/);
   assert.equal((editions[3].match(/<details class="quiz">/g)||[]).length,10);
   for(const index of [1,6]){
    for(const [,id,body] of editions[index].matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
@@ -381,4 +386,17 @@ test('theme applies before paint, persists, tracks Auto and tolerates blocked st
   listeners.storage({key:'vince-study-theme',newValue:'dark'});assert.equal(root.dataset.theme,'dark');assert.equal(select.value,'dark');
   listeners.storage({key:null,newValue:null});assert.equal(select.value,'system');assert.equal(root.dataset.theme,'light');
  }
+});
+
+test('3160 keeps conflicting local and published bookmarks in their original topics',async()=>{
+ const {makeBooks}=await import('./study-books.mjs');
+ const aliases=offline=>{
+  const reader=makeBooks('3160',offline).views.learn;
+  const chapter=reader.split('<article id="L00A">')[1].split('</article>')[0];
+  assert.equal((reader.match(/class="jump"/g)||[]).length,offline?305:411);
+  assert.match(reader,/id="L00B-二分查找为什么敢一次放弃半边"/);
+  return [...chapter.matchAll(/<h4 id="([^"]+)">(.*?)<\/h4>/g)].find(([, ,body])=>body.includes('id="L00A-3"'))[1];
+ };
+ assert.equal(aliases(true),'L00A-处理器凭什么能走下一步');
+ assert.equal(aliases(false),'L00A-规则写得很清楚-执行长度为什么还会变');
 });

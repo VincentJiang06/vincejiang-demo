@@ -1,0 +1,9 @@
+<svg class="art" viewBox="0 0 200 166" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+    <path stroke-dasharray="3 4" opacity=".55" d="M17 86 76 18 154 33 184 92 130 148 51 138 17 86 95 81 184 92M51 138 95 81"/>
+    <path stroke-width="3" d="M17 86 51 138 130 148 95 81 76 18M95 81 154 33 184 92"/>
+    <g fill="var(--paper)" stroke-width="2">
+     <circle cx="17" cy="86" r="8"/><circle cx="76" cy="18" r="8"/><circle cx="154" cy="33" r="8"/>
+     <circle cx="184" cy="92" r="8"/><circle cx="130" cy="148" r="8"/><circle cx="51" cy="138" r="8"/>
+    </g>
+    <circle cx="95" cy="81" r="14" fill="var(--soft)"/><circle cx="95" cy="81" r="6" fill="var(--ochre)" stroke="none"/>
+   </svg>

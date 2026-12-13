@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 200 166" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <defs><path id="slab" d="M8 50 100 4l92 46-92 46Z"/><path id="bit" d="m0 0 18-9 18 9-18 9z"/><g id="gridrow"><use href="#bit"/><use href="#bit" x="22" y="11"/><use href="#bit" x="44" y="22"/><use href="#bit" x="66" y="33"/></g></defs>
+    <g transform="translate(0 63)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--soft)"/><path d="m29 49 69 34 71-35m-125-6 54 27 54-27"/></g>
+    <g transform="translate(0 32)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--paper)"/><path d="m28 49 71 36 72-36M44 41l56 27 54-27" stroke-dasharray="3 4"/></g>
+    <use href="#slab" fill="var(--paper)"/>
+    <g transform="translate(16 50)" fill="var(--soft)"><use href="#gridrow"/><use href="#gridrow" x="22" y="-11"/><use href="#gridrow" x="44" y="-22"/><use href="#gridrow" x="66" y="-33"/>
+    <use href="#bit" x="44" fill="currentColor"/><use href="#bit" x="88" fill="currentColor"/><use href="#bit" x="110" y="-11" fill="var(--ochre)" stroke="var(--ochre)"/></g>
+   </svg>

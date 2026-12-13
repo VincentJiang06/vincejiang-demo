@@ -5,7 +5,7 @@ const byId=k=>document.getElementById(k), one=(s,e)=>e.querySelector(s);
 const articles=all('article'), anchors=all('.index nav a'), selector=$('#unit'), bar=$('#bar');
 const articleLinks=articles.map(a=>all('.local a',a));
 const sub=$('#sub'), now=$('#now'), contents=$('#contents'), resume=$('#resume');
-const token='csci3150-last-topic';
+const token='csci%%CODE%%-last-topic';
 try {
  const mark=byId(localStorage.getItem(token)||'');
  if(mark && mark.closest('article')){
@@ -16,7 +16,7 @@ try {
 } catch {}
 const docTitle=document.title;
 let size=18;
-try { size=Math.min(24,Math.max(15,Number(localStorage.getItem('csci3150-font'))||18)) } catch {}
+try { size=Math.min(24,Math.max(15,Number(localStorage.getItem('csci%%CODE%%-font'))||18)) } catch {}
 function applySize(){
  document.documentElement.style.setProperty('--reading',size+'px');
 }
@@ -24,7 +24,7 @@ applySize();
 for(const b of all('[data-size]')) b.addEventListener('click',()=>{
  size=Math.min(24,Math.max(15,size+Number(b.dataset.size)));
  applySize();
- try{localStorage.setItem('csci3150-font',String(size))}catch{}
+ try{localStorage.setItem('csci%%CODE%%-font',String(size))}catch{}
 });
 function jump(id) {
  const target=byId(id);
@@ -74,7 +74,7 @@ const update=()=>{
  if(index!==i){
    index=i;
    selector.value=i<0?'start':aid;
-   document.title=i<0?docTitle:one('h2',a).textContent.replace(aid,aid+' · ')+' ｜ CSCI3150';
+   document.title=i<0?docTitle:one('h2',a).textContent.replace(aid,aid+' · ')+' ｜ CSCI%%CODE%%';
    anchors.forEach((x,j)=>{x.classList.toggle('selected',i===j);if(i===j)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')});
    bring($('.index'),anchors[i]);
    now.textContent=aid+' · '+one('h2',a).textContent.slice(aid.length);
@@ -143,7 +143,7 @@ function search(){
  if(!idx)idx=makeIndex();
  const key=input.value.toLowerCase().trim(), terms=key.split(/\s+/);
  results.replaceChildren();dlg.scrollTop=0;
- if(!key){count.textContent='空格分隔多个关键词，例如 L08 时间片。回车打开首项。';return}
+ if(!key){count.textContent='空格分隔多个关键词，例如 %%QUERY%%。回车打开首项。';return}
  const choices=idx.filter(x=>terms.every(w=>x.full.includes(w)));
  const weight=x=>terms.filter(w=>x.head.toLowerCase().includes(w)).length;
  choices.sort((a,b)=>weight(b)-weight(a));
