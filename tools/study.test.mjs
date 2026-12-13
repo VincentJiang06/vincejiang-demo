@@ -104,20 +104,16 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const anchor of ['practice','l06-s16','exam-2025-q2','exam-2025-q3','exam-2025-q4','exam-2025-q5','exam-2025-q6','exam-2025-q7','l10-s25'])
     assert.ok(ids.includes(anchor) && theoryReader.includes('href="#'+anchor+'"'),anchor);
   assert.ok(!/class="(?:original|sheetface|katex-error)"|href="[^"]*\.pdf|\/Users\/|\.md"|15 篇/.test(theoryReader));
-  const finalReader = readFileSync(join(out,osFinal.slice(1),'archive/index.html'),'utf8');
-  for(const id of ['past-exams','exercises']){
-   assert.ok(finalHub.includes('href="'+osFinal+'archive/#'+id+'"'));
-   assert.ok(finalReader.includes('id="'+id+'"'));
-  }
   const algorithmFinal = '/study/2026T1/CSCI3160/final/';
-  const algorithmReader = readFileSync(join(out,algorithmFinal.slice(1),'archive/index.html'),'utf8');
+  for(const base of [osFinal,algorithmFinal]){
+   const retired = readFileSync(join(out,base.slice(1),'archive/index.html'),'utf8');
+   assert.match(retired,/noindex,follow/);
+   assert.ok(retired.includes('href="'+base+'"'));
+   assert.ok(!finalHub.includes(base+'archive/'));
+  }
   for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3160/index.html']){
    const entryHtml = readFileSync(join(out,entry),'utf8');
    assert.ok(entryHtml.includes('href="'+algorithmFinal+'"') && entryHtml.includes('href="'+finals+'"'),entry);
-  }
-  for(const id of ['papers','connections']){
-   assert.ok(finalHub.includes('href="'+algorithmFinal+'archive/#'+id+'"'));
-   assert.ok(algorithmReader.includes('id="'+id+'"'));
   }
   const aiFinal = finals+'csci3230/';
   for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3230/index.html']){
@@ -158,7 +154,7 @@ test('generated study pages version their UI assets so updated styles reach retu
    assert.ok(aiFinalReader.includes('id="'+id+'"'));
   }
   const hub=readFileSync(join(out,'study/2026T1/midterm/index.html'),'utf8');
-  const reviewFiles={CSCI3130:['L01-L06-期中详细复习','L01-L06-期中简略复习'],CSCI3160:['期中-全面复习稿','期中-快速总结稿','MT-真题精讲与标准答案']};
+  const reviewFiles={CSCI3130:['L01-L06-期中详细复习','L01-L06-期中简略复习']};
   for(const [course,files] of Object.entries(reviewFiles)){
    const coursePage=readFileSync(join(out,'study/2026T1',course,'index.html'),'utf8');
    const group=coursePage.match(/<section class="note-group"><h2>期中复习[\s\S]*?<\/section>/)?.[0];
@@ -171,6 +167,7 @@ test('generated study pages version their UI assets so updated styles reach retu
     assert.match(readFileSync(join(out,'study/2026T1',course,name+'.html'),'utf8'),/<article>/);
    }
   }
+  assert.ok(hub.includes(algorithmFinal+"#L00A"));
   assert.doesNotMatch(hub,/CSCI3150|CSCI3230|模拟卷/);
   for(const entry of ['study/index.html','study/2026T1/index.html'])assert.match(readFileSync(join(out,entry),'utf8'),/href="\/study\/2026T1\/midterm\/"/);
   const redirects=JSON.parse(readFileSync(new URL('./study-redirects.json',import.meta.url),'utf8'));
@@ -179,23 +176,36 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const old of ['study/csci3150-neo','study/csci3230-neo','study/2026T1/CSCI3150/handbook','study/2026T1/CSCI3160/quiz3']){
    assert.equal(existsSync(join(out,old)),false,old);
   }
-  const editions = [osFinal,osFinal+'papers/',algorithmFinal,algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
+  const editions = [osFinal,osFinal+'papers/',osFinal+'handbook/',algorithmFinal,algorithmFinal+'special/',algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
    assert.ok(finalHub.includes('href="'+url+'"'),url);
    const html = readFileSync(join(out,url.slice(1),'index.html'),'utf8');
    assert.ok(html.includes('href="'+url+'" aria-current="page"'),url);
    assert.doesNotMatch(html,/href="[^"]*\.md|data:image|\/Users\/|file:\/\//);
    return html;
   });
-  for(const page of [...editions,theoryReader,quick,aiFinalReader,algorithmReader,finalReader]){
+  for(const page of [...editions,theoryReader,quick,aiFinalReader]){
    assert.equal((page.match(/id="study-theme"/g)||[]).length,1);
    assert.equal((page.match(/const key = 'vince-study-theme'/g)||[]).length,1);
    assert.ok(page.indexOf('vince-study-theme')<page.indexOf('<style'));
    assert.match(page,/study-appearance\.css\?v=[a-f0-9]{12}/);
   }
-  for(const ordered of [['L01-P1','L01-P2','L01-P3'],['L15-最大流','L16-顶点覆盖','L17-旅行商','L18-集合覆盖','L19-k-center'],['T08-白路径','T09-SCC','T10-负环检测','T10-补充','T11-最大流','T12-NP','T13-覆盖']]){
-   const offsets=ordered.map(k=>course3160.indexOf('/CSCI3160/'+k));
-   assert.ok(offsets.every((v,i)=>v>=0&&(!i||v>offsets[i-1])),ordered.join(' → '));
+  for(const [index,count] of [[0,16],[1,16],[2,16],[3,22],[5,22],[6,22]]){
+   assert.equal((editions[index].match(/<article id="L/g)||[]).length,count);
   }
+  for(const index of [1,6]){
+   for(const [,id,body] of editions[index].matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
+    assert.deepEqual([...body.matchAll(/<h3 [^>]*>(\d+) · /g)].map(m=>m[1]),['1','2'],id);
+   }
+  }
+  const specialIds=editions[4].match(/>Sp\d+b? · Q\d+/g)||[];
+  assert.equal(specialIds.length,73);
+  assert.equal(new Set(specialIds).size,73);
+  assert.equal(new Set(specialIds.map(id=>id.split(' ')[0])).size,15);
+  for(const page of editions){
+   assert.doesNotMatch(page.replace(/<code[^>]*>[\s\S]*?<\/code>/g,''),/\*\*|katex-error/);
+  }
+  assert.ok(course3160.includes(algorithmFinal+'#L20'));
+  assert.ok(course3160.includes(algorithmFinal+'special/'));
   for(const [old,destination] of Object.entries(redirects)){
    const catalog=readFileSync(join(out,'study/2026T1',old.split('/')[0],'index.html'),'utf8');
    const [key,fragment]=destination.split('#');

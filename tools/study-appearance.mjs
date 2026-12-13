@@ -37,11 +37,3 @@ export function themeRedirect(html) {
   return html.replace('<meta charset="utf-8">','<meta charset="utf-8">'+initialize+appearanceStyle)
     .replace(/<html\b/,'<html data-study-redirect');
 }
-
-export function editionReader(html, name, links, metadata) {
-  if (!html.includes('<!--study-routes-->')) throw Error('Missing Study navigation in '+name);
-  return html.replace('<meta charset="utf-8">','<meta charset="utf-8">'+initialize)
-    .replace('</head>',metadata+appearanceStyle+'</head>')
-    .replace(/<html\b/, '<html data-study-reader="edition" data-edition="'+name+'"')
-    .replace('<!--study-routes-->', '<div class="study-routebar" role="navigation" aria-label="期末复习">'+links+appearanceControl+'</div>');
-}
