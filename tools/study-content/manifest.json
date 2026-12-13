@@ -668,13 +668,13 @@
   {
     "key": "CSCI3160/L01-P2-重试直到成功.md",
     "sourceSha256": "1e0251bfd82f4a405135d82d94777c4c8e5630d313a921b12994bea902cecf12",
-    "publishedSha256": "455087c0133aa45b519c5fca579ea4fc9366f0a5b01897db518c8d660c662fe6",
+    "publishedSha256": "8e255f59c75f922634fbbc011dbd74a808a028898029c0d19c17d54556d64887",
     "projection": true
   },
   {
     "key": "CSCI3160/L01-P3-几何级数与选择.md",
     "sourceSha256": "c543ab0ce283c0801bc920d2fa3861847fc8559538e75ce17f9b1a134a20150d",
-    "publishedSha256": "bbf967e0d69d56df844af19743cbe5de768054eda775a5f505107c7410ba5842",
+    "publishedSha256": "db5d12118c81e5197f3db58e529b8f35c62dd03e203ebb3ecac6e139a908705b",
     "projection": true
   },
   {
@@ -741,7 +741,7 @@
   {
     "key": "CSCI3160/L09-最长公共子序列与回溯.md",
     "sourceSha256": "34a2c8a8df40ab0e5cde50d47d0374c08852f5a433fe895264c92cae2e2eab59",
-    "publishedSha256": "cbfd942edf8563333d836900fd97195409c398a50d16861228da62afdabb0dff",
+    "publishedSha256": "b8fd873bae18b616dd5a23ed92fa4a54a88513e4b64887093ac8f4dfab60407c",
     "projection": true,
     "sourceKey": "CSCI3160/L09-最长公共子序列-20261113.md"
   },
@@ -755,7 +755,7 @@
   {
     "key": "CSCI3160/L11-深度优先搜索与白路径定理.md",
     "sourceSha256": "d908ad204a37268e70deaa45df3a7bc739680d927719b6db7c7b956d1cce6fab",
-    "publishedSha256": "ddd7e74201d9db45f065f642fa6ee817660563ad5a56dd33f3ac6f733036ab6d",
+    "publishedSha256": "39db746cde2035b1d685934aa117164fab6858de8a38bb9837fea1abeec8ea6d",
     "projection": true
   },
   {
@@ -866,7 +866,7 @@
   {
     "key": "CSCI3160/T08-白路径定理证明.md",
     "sourceSha256": "57bc76775bb42d0146bdf9bf6558bf7bcbe6c610be1a731cfda3792240e8f169",
-    "publishedSha256": "3ba09bedf76f6bd673aa9ab6f13d09e7bdfc9974c9f892dc8d4aa2eb4e0e3cd3",
+    "publishedSha256": "e6c01eccea5b7b6ad50fb154acafa5423e80a4b18d4ab2396f0fc37e7869d6f5",
     "projection": true,
     "sourceKey": "CSCI3160/T07A-白路径定理证明.md"
   },
@@ -927,20 +927,20 @@
   {
     "key": "CSCI3160/复习笔记.md",
     "sourceSha256": "766a6f3e099c09c99a8ca2d9b27c13964074dd1145f8e7ef2378cfc2f783c374",
-    "publishedSha256": "bb9e2889a7daf7834d3b54e48e26b82f3ec8f50dabd202fc6f4ec5ad7ace5856",
+    "publishedSha256": "435b957e53a4724696259279b5d7f6744251721c5278bd885b4026b8b202561d",
     "projection": true
   },
   {
     "key": "CSCI3160/期中-全面复习稿.md",
     "sourceSha256": "bf5025df1a77fefec3190798ec3d844a25d7e11ea438f2bdc69cf85f53795108",
-    "publishedSha256": "c41071c902b1fdf6e488c28c77bd9a665bbf53da274fb36ba71085bcf0f571bf",
+    "publishedSha256": "eafc3cd1baf3d0b600e78ad4469885afc0f89e022a247d0b61079a89a3fc70fd",
     "projection": true
   },
   {
     "key": "CSCI3160/期中-快速总结稿.md",
     "sourceSha256": "4651c87b349d08b7bb286d55c18a08c4c3302dea20c85cb66e4040cd1d0584c9",
-    "publishedSha256": "4651c87b349d08b7bb286d55c18a08c4c3302dea20c85cb66e4040cd1d0584c9",
-    "projection": false
+    "publishedSha256": "b39bdf7aec7efed8d84cee4ec2f55da142d0851593c50faec29be82e5561eaae",
+    "projection": true
   },
   {
     "key": "CSCI3160/MT-真题精讲与标准答案.md",

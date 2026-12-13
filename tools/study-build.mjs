@@ -8,7 +8,7 @@ import {COURSES} from './study-import.mjs';
 import {handbookSamples} from './study-final/handbook3130/samples.mjs';
 import {renderPaperGuide} from './study-final/papers3230/reader.mjs';
 import {renderQuickReview} from './study-final/quick3230.mjs';
-import {appearanceControl, appearanceStyle, themeReader, themeRedirect} from './study-appearance.mjs';
+import {appearanceControl, appearanceStyle, editionReader, themeReader, themeRedirect} from './study-appearance.mjs';
 import {metadata} from './seo.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const assetVersion=f=>createHash('sha256').update(readFileSync(path.join(ROOT,'templates',f))).digest('hex').slice(0,12);
@@ -20,17 +20,28 @@ const osFinalPath = FINAL_PATH + 'csci3150/';
 const aiFinalPath = FINAL_PATH + 'csci3230/';
 const algorithmsFinalPath = BASE + 'CSCI3160/final/';
 const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
-const algorithmsFinalDescription = '逐讲复习算法与证明，按题号复做三届期末的 33 道题，并对照每道题的推导与来源。';
+const algorithmsFinalDescription = '逐讲核对算法和证明，用 Handbook 回顾适用条件，再按讲次或年份重做期末、期中和小测题。';
 const finalReviewBooks = [
   {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'L06–L10 五讲详解、核心考点与历年真题'},
-  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '逐讲原理、历年试题讲解与闭卷自测'},
-  {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '73 张概念卡、三届真题与跨卷方法对照'},
+  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '16 讲、164 个概念、真题分讲与公式速查'},
+  {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '逐讲精讲与证明、73 条考前速查和按讲刷题'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
 ];
+const courseReviewLinks = {
+  CSCI3150: [
+    [osFinalPath+'papers/', '真题分讲', '按讲次做精选题，或查阅完整题库。'],
+    ['/assets/study/csci3150-review.pdf', '公式与判断速查 PDF', '两页公式与判断条件。']
+  ],
+  CSCI3160: [
+    [algorithmsFinalPath+'handbook/', '考前 Handbook', '73 条速查，附 8 页 PDF。'],
+    [algorithmsFinalPath+'papers/', '按讲刷题', '按讲次、试卷和题号查找例题与推导。']
+  ]
+};
 const finalReviewOverview = (course) => `<section class="midterm-overview" aria-labelledby="final-heading">
   <div class="section-heading"><h2 id="final-heading">期末复习</h2><a href="${FINAL_PATH}">查看期末专栏 →</a></div>
   <ul class="note-list midterm-docs">${finalReviewBooks.filter(book => !course || book.course === course).map(book =>
-    `<li><a href="${book.href}"><strong>${book.course} · ${book.title}</strong> <span>${book.scope}</span></a></li>`).join('')}</ul>
+    `<li><a href="${book.href}"><strong>${book.course} · ${book.title}</strong> <span>${book.scope}</span></a></li>`).join('')}${(courseReviewLinks[course] || []).map(([href,title,scope]) =>
+    `<li><a href="${href}"><strong>${title}</strong> <span>${scope}</span></a></li>`).join('')}</ul>
 </section>`;
 const finalReviewHub = `<main id="main" class="landing">
   <p class="eyebrow">STUDY / 2026T1</p><h1>期末复习</h1>
@@ -45,17 +56,21 @@ const finalReviewHub = `<main id="main" class="landing">
   <section class="note-group"><h2>CSCI3150 · 操作系统</h2>
     <p>从一次系统调用串起进程、调度、内存、文件系统与并发，再用历年试题和闭卷练习检验推导。</p>
     <ul class="note-list midterm-docs">
-      <li><a href="${osFinalPath}"><strong>完整复习笔记</strong><span>按 L00–L15 回顾原理，核对术语和概念之间的关系。</span></a></li>
-      <li><a href="${osFinalPath}#past-exams"><strong>历年真题与解析</strong><span>按题查看出处、作答步骤和容易失分的条件。</span></a></li>
-      <li><a href="${osFinalPath}#exercises"><strong>闭卷推演</strong><span>先独立写出答案，再展开讲解核对。</span></a></li>
+      <li><a href="${osFinalPath}"><strong>课件复习</strong><span>按 L00–L15 回顾原理，核对术语和概念之间的关系。</span></a></li>
+      <li><a href="${osFinalPath}papers/"><strong>真题分讲</strong><span>从 35 道精选题入手，按讲次查阅 13 份试卷的 78 道大题。</span></a></li>
+      <li><a href="/assets/study/csci3150-review.pdf"><strong>公式与判断速查 PDF</strong><span>考前核对公式和判断条件。</span></a></li>
+      <li><a href="${osFinalPath}archive/#past-exams"><strong>旧版 · 历年真题与解析</strong><span>按题查看出处、作答步骤和容易失分的条件。</span></a></li>
+      <li><a href="${osFinalPath}archive/#exercises"><strong>旧版 · 闭卷推演</strong><span>先独立写出答案，再展开讲解核对。</span></a></li>
     </ul>
     <p><a href="${BASE}CSCI3150/">返回 CSCI3150 课程目录</a></p>
   </section>
   <section class="note-group"><h2>CSCI3160 · 算法设计与分析</h2><p>${algorithmsFinalDescription}</p>
     <ul class="note-list midterm-docs">
-      <li><a href="${algorithmsFinalPath}"><strong>期末复习笔记</strong><span>按讲次推演算法，再用概念卡检查证明与适用条件。</span></a></li>
-      <li><a href="${algorithmsFinalPath}#papers"><strong>三届期末真题精讲</strong><span>按年份和原题号复做，展开提示、推导与验算。</span></a></li>
-      <li><a href="${algorithmsFinalPath}#connections"><strong>跨章综合演练</strong><span>比较同一操作在不同问题中成立的条件。</span></a></li>
+      <li><a href="${algorithmsFinalPath}"><strong>逐讲精讲与证明</strong><span>按讲次推演算法，再用概念卡检查证明与适用条件。</span></a></li>
+      <li><a href="${algorithmsFinalPath}handbook/"><strong>考前 Handbook</strong><span>73 条速查，可跳回证明或下载 8 页 PDF。</span></a></li>
+      <li><a href="${algorithmsFinalPath}papers/"><strong>按讲刷题</strong><span>44 道精选，题库收录 88 道大题，标明缺项。</span></a></li>
+      <li><a href="${algorithmsFinalPath}archive/#papers"><strong>旧版 · 三届期末真题精讲</strong><span>按年份和原题号复做，展开提示、推导与验算。</span></a></li>
+      <li><a href="${algorithmsFinalPath}archive/#connections"><strong>旧版 · 跨章综合演练</strong><span>比较同一操作在不同问题中成立的条件。</span></a></li>
     </ul>
     <p><a href="${BASE}CSCI3160/">返回 CSCI3160 课程目录 →</a></p>
   </section>
@@ -142,13 +157,32 @@ export function buildStudy(out,{check=false}={}){
  const dest=path.join(out,'study/2026T1');mkdirSync(dest,{recursive:true});
  const write=(key,html)=>{const p=path.join(dest,key);mkdirSync(path.dirname(p),{recursive:true});writeFileSync(p,html.includes('http-equiv="refresh"') ? themeRedirect(html) : html);};
  const algorithmsFinalBook = readFileSync(path.join(ROOT, 'tools/study-final/csci3160.html'), 'utf8');
- const algorithmsFinalUrl = 'https://vincejiang.com' + algorithmsFinalPath;
- const algorithmsFinalMetadata = metadata({
-  title: algorithmsFinalTitle + ' · CSCI3160 · Study', description: algorithmsFinalDescription,
-  url: algorithmsFinalUrl, image: 'https://vincejiang.com/assets/og.png',
-  data: {'@context':'https://schema.org', '@type':'LearningResource', name:algorithmsFinalTitle, url:algorithmsFinalUrl, inLanguage:'zh-CN'}
- });
- write('CSCI3160/final/index.html', themeReader(algorithmsFinalBook.replace('</head>', algorithmsFinalMetadata + '</head>'), 'csci3160'));
+ const readerMetadata = (route,title,description) => {
+  const url = 'https://vincejiang.com'+route;
+  return metadata({title,description,url,image:'https://vincejiang.com/assets/og.png',
+   data:{'@context':'https://schema.org','@type':'LearningResource',name:title,url,inLanguage:'zh-CN'}});
+ };
+ const archiveHead = readerMetadata(algorithmsFinalPath+'archive/', algorithmsFinalTitle+' · 旧版','旧版概念卡、三届期末题与跨章综合练习。');
+ write('CSCI3160/final/archive/index.html', themeReader(algorithmsFinalBook.replace('</head>',archiveHead+'</head>'), 'csci3160'));
+ const descriptions = {
+  os:'按 L00–L15 复习操作系统，用 164 个概念和 39 个例题核对推导。',
+  'os-papers':'按讲次和学期练习操作系统真题，含 35 道精选题与完整题库。',
+  algorithms:algorithmsFinalDescription,
+  handbook:'算法考前 73 条速查，含公式、证明入口和 8 页 PDF。',
+  'algorithm-papers':'按讲次练习算法题，含 44 道精选题与 88 道大题的题库。'
+ };
+ for (const [course, base, pages] of [
+  ['3150', osFinalPath, [['os','','讲义'], ['os-papers','papers/','真题']]],
+  ['3160', algorithmsFinalPath, [['algorithms','','精讲'], ['handbook','handbook/','手册'], ['algorithm-papers','papers/','刷题']]]
+ ]) {
+  for (const [name, route] of pages) {
+   const source = readFileSync(path.join(ROOT,'tools/study-final/readers',name+'.html'),'utf8');
+   const links = pages.map(([id, suffix, label]) =>
+    `<a href="${base}${suffix}"${id===name?' aria-current="page"':''}>${label}</a>`).join('');
+   const bar = `<a href="${FINAL_PATH}">期末</a><a href="${BASE}CSCI${course}/">${course}</a>${links}<a download href="/assets/study/csci${course}-review.pdf">PDF</a><a href="${base}archive/">旧版</a>`;
+   write(base.slice(BASE.length)+route+'index.html', editionReader(source,name,bar,readerMetadata(base+route,source.match(/<title>(.*?)<\/title>/)[1],descriptions[name])));
+  }
+ }
  write('final/csci3130/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3130.html'),'utf8'), 'csci3130'));
  const handbookDir=path.join(ROOT,'tools/study-final/handbook3130');
  const samples=handbookSamples();
@@ -163,7 +197,7 @@ export function buildStudy(out,{check=false}={}){
  write('final/csci3130/handbook/index.html',shell(handbookTitle,handbookBody,'CSCI3130',true,{path:handbookPath,description:'L06–L10 的概念与例题，附四张可下载的 PDA、TM 状态图，平方上界的泵引理证明和 A4 合版 SVG。'}));
  for(const [name,svg] of samples)write('final/csci3130/handbook/'+name,svg);
  for(const name of originalFigures)cpSync(path.join(handbookDir,name),path.join(dest,'final/csci3130/handbook',name));
- write('final/csci3150/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8'), 'csci3150'));
+ write('final/csci3150/archive/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3150.html'),'utf8').replaceAll('https://vincejiang.com'+osFinalPath,'https://vincejiang.com'+osFinalPath+'archive/'), 'csci3150'));
  write('final/csci3230/papers/index.html', themeReader(renderPaperGuide(), 'quick'));
  write('final/csci3230/quick/index.html',themeReader(renderQuickReview(), 'quick'));
  write('final/csci3230/index.html',themeReader(readFileSync(path.join(ROOT,'tools/study-final/csci3230.html'),'utf8'), 'csci3230'));

@@ -104,19 +104,19 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const anchor of ['practice','l06-s16','exam-2025-q2','exam-2025-q3','exam-2025-q4','exam-2025-q5','exam-2025-q6','exam-2025-q7','l10-s25'])
     assert.ok(ids.includes(anchor) && theoryReader.includes('href="#'+anchor+'"'),anchor);
   assert.ok(!/class="(?:original|sheetface|katex-error)"|href="[^"]*\.pdf|\/Users\/|\.md"|15 篇/.test(theoryReader));
-  const finalReader = readFileSync(join(out,osFinal.slice(1),'index.html'),'utf8');
+  const finalReader = readFileSync(join(out,osFinal.slice(1),'archive/index.html'),'utf8');
   for(const id of ['past-exams','exercises']){
-   assert.ok(finalHub.includes('href="'+osFinal+'#'+id+'"'));
+   assert.ok(finalHub.includes('href="'+osFinal+'archive/#'+id+'"'));
    assert.ok(finalReader.includes('id="'+id+'"'));
   }
   const algorithmFinal = '/study/2026T1/CSCI3160/final/';
-  const algorithmReader = readFileSync(join(out,algorithmFinal.slice(1),'index.html'),'utf8');
+  const algorithmReader = readFileSync(join(out,algorithmFinal.slice(1),'archive/index.html'),'utf8');
   for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3160/index.html']){
    const entryHtml = readFileSync(join(out,entry),'utf8');
    assert.ok(entryHtml.includes('href="'+algorithmFinal+'"') && entryHtml.includes('href="'+finals+'"'),entry);
   }
   for(const id of ['papers','connections']){
-   assert.ok(finalHub.includes('href="'+algorithmFinal+'#'+id+'"'));
+   assert.ok(finalHub.includes('href="'+algorithmFinal+'archive/#'+id+'"'));
    assert.ok(algorithmReader.includes('id="'+id+'"'));
   }
   const aiFinal = finals+'csci3230/';
@@ -179,7 +179,14 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const old of ['study/csci3150-neo','study/csci3230-neo','study/2026T1/CSCI3150/handbook','study/2026T1/CSCI3160/quiz3']){
    assert.equal(existsSync(join(out,old)),false,old);
   }
-  for(const page of [theoryReader,quick,aiFinalReader,algorithmReader,finalReader]){
+  const editions = [osFinal,osFinal+'papers/',algorithmFinal,algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
+   assert.ok(finalHub.includes('href="'+url+'"'),url);
+   const html = readFileSync(join(out,url.slice(1),'index.html'),'utf8');
+   assert.ok(html.includes('href="'+url+'" aria-current="page"'),url);
+   assert.doesNotMatch(html,/href="[^"]*\.md|data:image|\/Users\/|file:\/\//);
+   return html;
+  });
+  for(const page of [...editions,theoryReader,quick,aiFinalReader,algorithmReader,finalReader]){
    assert.equal((page.match(/id="study-theme"/g)||[]).length,1);
    assert.equal((page.match(/const key = 'vince-study-theme'/g)||[]).length,1);
    assert.ok(page.indexOf('vince-study-theme')<page.indexOf('<style'));
