@@ -1,0 +1,8 @@
+<div class="widget" id="sfs-lab" role="region" aria-label="SFS 文件内容块范围计算">
+ <div class="widget-head"><strong>改一改读取范围</strong><select aria-label="选择读取示例" id="sfs-example"><option>例 1</option><option>例 2</option><option selected>第 (i) 问</option><option>第 (ii) 问</option><option>第 (iii) 问</option><option>第 (iv) 问</option><option>块末 1 字节</option><option>跨界 2 字节</option><option disabled>自定</option></select></div>
+ <div class="values"><label>起点 offset<input id="sfs-off" type="number" inputmode="numeric" min="0" step="1" max="57343" value="7000"></label><label>长度 count<input id="sfs-len" type="number" inputmode="numeric" min="0" max="57344" step="1" value="9000"></label></div>
+ <div class="muted">按原题已给出的 14 个内容块演算。上行是文件内的逻辑块号，下行是对应的磁盘块号。</div>
+ <div class="block-grid"></div>
+ <div class="equivalence"><i></i>直接地址 <i></i>经索引块 135 查找</div>
+ <div class="block-answer" aria-live="polite"></div>
+</div>

@@ -29,8 +29,8 @@ html:not([data-study-reader]) header > .study-appearance {margin-inline-start: a
 @media print {.study-appearance {display:none !important}}
 
 @media screen {
-  :root {--study-canvas:#fff}
-  :root[data-theme="dark"] {--study-canvas:#000}
+  :root {--study-canvas:#ffffff}
+  :root[data-theme="dark"] {--study-canvas:#000000}
   :root[data-theme] {
     --paper:var(--study-canvas);
     --bg:var(--study-canvas);

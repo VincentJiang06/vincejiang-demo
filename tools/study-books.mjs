@@ -6,6 +6,7 @@ import texmath from 'markdown-it-texmath';
 import katex from 'katex';
 import {BASE,esc} from './study.mjs';
 import {appearanceControl,appearanceStyle} from './study-appearance.mjs';
+import {osReader} from './study-final/books/3150/reader.mjs';
 import {metadata} from './seo.mjs';
 
 const read = name=>readFileSync(new URL(name,import.meta.url),'utf8');
@@ -84,7 +85,7 @@ export function makeBooks(code,offline=false){
     return {id,title:first(source).split(id).pop().trim(),source:source.slice(source.indexOf('\n')).trim()};
   });
   const chapters={learn:new Map(courses.map(c=>[c.id,c.source])),special:new Map()};
-  const intros={learn:isOS?'从一次系统调用到多线程同步，跟着原例逐格推演。16 讲分成 27 篇，可在每讲目录按主题和页码跳转。':'沿原题推演算法和证明。每讲目录可按页码跳转，L11–L20 附有可展开答案的自测题。L15 是 Johnson 选读，本册 L16–L20 对应官网第 15–19 讲。',special:'按知识点归类，同一张练习单可以出现在不同讲。题号沿用教师的 Special Exercises，解法为独立推导。Sp11 是选读。'};
+  const intros={learn:isOS?'':'沿原题推演算法和证明。每讲目录可按页码跳转，L11–L20 附有可展开答案的自测题。L15 是 Johnson 选读，本册 L16–L20 对应官网第 15–19 讲。',special:'按知识点归类，同一张练习单可以出现在不同讲。题号沿用教师的 Special Exercises，解法为独立推导。Sp11 是选读。'};
   for(const k of ['papers','handbook']){
     const [summary,...parts]=split(get(files[k]+'.md'));
     intros[k]=summary.replace(/^# .*\n?/,'');
@@ -118,7 +119,16 @@ export function makeBooks(code,offline=false){
   for(const kind of kinds){
     const title=kind==='special'?'Special Exercises':kind==='handbook'?'考前 Handbook':kind==='papers'?'按讲真题':subject+'逐讲精讲';
     const subset=courses.filter(c=>chapters[kind].has(c.id));
-    const description='CSCI'+code+' · '+subject+' · '+title+'，按讲次查找知识点、推导与实例。';
+    const description=isOS && kind==='learn'
+      ? 'CSCI3150 操作系统逐讲精讲。用 16 讲、27 篇讲清进程、文件、调度、虚拟内存与并发，跟着交互算例推演线程切换与文件读取。'
+      : 'CSCI'+code+' · '+subject+' · '+title+'，按讲次查找知识点、推导与实例。';
+    const pdf=offline?'PDF/速查手册.pdf':'/assets/study/csci'+code+'-review.pdf';
+    const meta=offline?'':metadata({title:subject+' · '+title,description,url:'https://vincejiang.com'+path(kind),image:'https://vincejiang.com/assets/og.png'});
+    const home=offline?'逐讲精讲.html':BASE+'CSCI'+code+'/';
+    if(isOS && kind==='learn'){
+      views.learn=osReader({courses,home,path,theme,meta,appearance,mathStyle,pdf});
+      continue;
+    }
     const nav=kinds.map(k=>'<a href="'+path(k)+'"'+(k===kind?' aria-current="page"':'')+'>'+labels[k]+'</a>').join('');
     const table=subset.map(c=>'<a href="#'+c.id+'"><b>'+c.id+'</b><span>'+esc(c.title)+'</span></a>').join('');
     const list=subset.map(({id,title})=>{
@@ -128,9 +138,6 @@ export function makeBooks(code,offline=false){
       const html=kind==='learn'?renderLecture(id,body):render(body).replace(/<h3>/g,()=>'<h3 id="'+id+'-'+(++n)+'">');
       return '<article id="'+id+'"><div class="related"><b>'+id+'</b>'+other+'</div><h2>'+esc(title)+'</h2>'+html+'<a class="back" href="#start">回到目录 ↑</a></article>';
     }).join('');
-    const pdf=offline?'PDF/速查手册.pdf':'/assets/study/csci'+code+'-review.pdf';
-    const meta=offline?'':metadata({title:subject+' · '+title,description,url:'https://vincejiang.com'+path(kind),image:'https://vincejiang.com/assets/og.png'});
-    const home=offline?'逐讲精讲.html':BASE+'CSCI'+code+'/';
     const count=kind==='special'?'15 份 · 73 题':kind==='papers'?subset.length+' 讲 · '+(subset.length*2)+' 个练习入口':subset.length+' 讲';
     views[kind]='<!doctype html><html lang="zh-CN" data-book="'+kind+'"><head><meta charset="utf-8"><script>'+theme+'</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' · CSCI'+code+'</title>'+meta+mathStyle+appearance+'<style>'+css+'</style></head><body id="start">'+
       '<header><div><a class="brand" href="'+home+'">CSCI'+code+'</a><nav>'+nav+'</nav>'+appearanceControl+'</div></header>'+

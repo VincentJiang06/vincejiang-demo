@@ -24,7 +24,7 @@ const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
 const algorithmsFinalDescription = '逐讲核对算法和证明，用 Handbook 回顾适用条件，再按讲次或年份重做期末、期中和小测题。';
 const finalReviewBooks = [
   {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'L06–L10 五讲详解、核心考点与历年真题'},
-  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '16 讲独立精讲、32 个真题练习与考前手册'},
+  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '16 讲共 27 篇精讲、32 个真题练习与考前手册'},
   {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '22 讲独立精讲、44 个真题练习、73 道专项题与考前手册'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
 ];
@@ -58,7 +58,7 @@ const finalReviewHub = `<main id="main" class="landing">
   <section class="note-group"><h2>CSCI3150 · 操作系统</h2>
     <p>从一次系统调用串起进程、调度、内存、文件系统与并发，再用历年试题和闭卷练习检验推导。</p>
     <ul class="note-list midterm-docs">
-      <li><a href="${osFinalPath}"><strong>逐讲精讲</strong><span>按 L00–L15 回顾原理，核对术语和概念之间的关系。</span></a></li>
+      <li><a href="${osFinalPath}"><strong>逐讲精讲</strong><span>L00–L15 共 27 篇，按主题查找推导，动手推演线程切换与文件读取。</span></a></li>
       <li><a href="${osFinalPath}papers/"><strong>真题分讲</strong><span>每讲两个真题练习，逐步核对过程和答案。</span></a></li>
       <li><a href="${osFinalPath}handbook/"><strong>考前 Handbook</strong><span>考前核对公式和判断条件。</span></a></li>
 

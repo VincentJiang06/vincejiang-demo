@@ -1,0 +1,12 @@
+<div class="widget" id="counter-lab" role="region" aria-label="对照两种线程执行次序">
+<div class="widget-head"><strong>亲手走完这六条指令</strong><span id="trace-index">0 / 6</span></div>
+<div class="modes"><button id="trace-orig" aria-pressed="true">T1 写回前切换</button><button id="trace-alt" aria-pressed="false">T1 写回后切换</button></div>
+<div class="trail" aria-hidden="true"></div>
+<div class="cells">
+<div><b>T1</b><span id="t1-value">0</span><small id="t1-pc">PC 100</small></div>
+<div><b>T2</b><span id="t2-value">0</span><small id="t2-pc">PC 100</small></div>
+<div class="mem"><b>共享内存</b><span id="shared">50</span><small>counter</small></div>
+</div>
+<div class="trace-info" aria-live="polite">两个线程从同一条读指令出发，各自的寄存器都是 0。</div>
+<div class="trace-controls"><button id="trace-reset">回到起点</button><button id="trace-prev" disabled>上一步</button><button id="trace-next">执行下一条 →</button></div>
+</div>

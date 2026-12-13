@@ -196,21 +196,53 @@ test('generated study pages version their UI assets so updated styles reach retu
    const html=editions[index];
    const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
    assert.equal(ids.length,new Set(ids).size,'unique book targets');
-   assert.equal((html.match(/class="outline"/g)||[]).length,chapters);
-   assert.equal((html.match(/class="part"/g)||[]).length,parts);
-   assert.equal((html.match(/本讲核心考点<\/h3>/g)||[]).length,pieces);
-   assert.equal((html.match(/来源与证据<\/h3>/g)||[]).length,pieces);
+   if(index===0){
+    assert.equal((html.match(/<details class="local">/g)||[]).length,chapters);
+    assert.equal((html.match(/class="piece" id="L\d+-P\d+"/g)||[]).length,parts);
+    assert.equal((html.match(/class="piece"/g)||[]).length,pieces);
+    assert.equal((html.match(/class="jump"/g)||[]).length,843);
+    assert.equal((html.match(/class="katex"/g)||[]).length,637);
+    assert.equal((html.match(/<table>/g)||[]).length,134);
+    assert.equal((html.match(/<pre tabindex="0">/g)||[]).length,146);
+    assert.ok(ids.includes('sfs-lab') && ids.includes('counter-lab'));
+    assert.match(html,/:root\{--paper:var\(--study-canvas,#ffffff\);/);
+    assert.match(html,/:root\[data-theme=dark\]\{--paper:var\(--study-canvas,#000000\);/);
+    assert.doesNotMatch(html,/\bhref="\.\.\/|原件|SHB \d+|（p\.\d+|来源与证据|档位|按页码|OSMath\d+End/);
+   } else {
+    assert.equal((html.match(/class="outline"/g)||[]).length,chapters);
+    assert.equal((html.match(/class="part"/g)||[]).length,parts);
+    assert.equal((html.match(/本讲核心考点<\/h3>/g)||[]).length,pieces);
+    assert.equal((html.match(/来源与证据<\/h3>/g)||[]).length,pieces);
+   }
    assert.equal((html.match(/class="jump" id="L\d+[AB]?-\d+"/g)||[]).length,aliases);
    for(const [,target] of html.matchAll(/href="#([^"]+)"/g)){
     assert.ok(ids.includes(target),'missing book target '+target);
    }
    for(const [,id,body] of html.matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
-    assert.ok(body.includes('<h3 id="'+id+'-p'),id);
-    assert.ok(body.includes('附录</h3>')&&body.includes('考试证据'),id);
+    if(index===0){
+     assert.ok(body.includes('data-piece="'+id) && body.includes('<h4 id="'+id+'-'),id);
+     for(const book of ['papers','handbook']) assert.ok(body.includes('href="'+osFinal+book+'/#'+id+'"'),id);
+     assert.ok(body.includes('class="jump" id="'+id+'-p'),id);
+    } else {
+     assert.ok(body.includes('<h3 id="'+id+'-p'),id);
+     assert.ok(body.includes('附录</h3>')&&body.includes('考试证据'),id);
+    }
    }
    assert.doesNotMatch(html,/未核-隐藏|mailto:|[\w.-]+@[\w.-]+\.[A-Za-z]+|\.md\)|\.\.\/课件/);
   }
-  assert.match(editions[0],/两个名字是硬链接/);
+  assert.match(editions[0],/两条目录项找到了同一个 inode/);
+  assert.match(editions[0],/调换两者的顺序不会影响后面的人/);
+  assert.ok(editions[0].includes('id="L08-P1-先学会给一个作业计时"'));
+  assert.ok(editions[0].includes('id="L04-硬链接给同一个对象添一个名字"'));
+  assert.doesNotMatch(editions[0],/:::(counter|blocks)|katex-error/);
+  for (const [,key,body] of editions[0].matchAll(/data-piece="(L\d+(?:-P\d+)?)">([\s\S]*?)<\/section>/g)) {
+    assert.ok(body.includes('<h4 id="'+key+'-') && body.includes('<p>'),key);
+    for(const [,alias] of body.matchAll(/class="jump" id="([^"]+)"/g)){
+      // Older numbered links predate the split into individual parts.
+      const scope=/^L\d+-(?:p)?\d+$/.test(alias)?key.slice(0,3):key;
+      assert.ok(alias.startsWith(scope+'-'),alias);
+    }
+  }
   assert.match(editions[3],/两次搜索都以同一张初始表为起点/);
   assert.equal((editions[3].match(/<details class="quiz">/g)||[]).length,10);
   for(const index of [1,6]){

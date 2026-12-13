@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-book="learn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CSCI3150 · 操作系统逐讲精讲 · 2026T1</title>
+<meta name="color-scheme" content="light dark">
+%%META%%
+<script>%%THEME%%</script>
+%%MATH%%
+%%APPEARANCE%%
+<style>%%STYLE%%</style>
+</head>
+<body id="start">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" width="0" height="0" aria-hidden="true">
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 12l8-8 8 8M12 5v15"/></symbol>
+</svg>
+<a class="skip" href="#content">进入正文</a>
+<header id="bar">
+ <div class="row">
+  <a class="brand" href="%%HOME%%" title="回到 CSCI3150 课程目录">
+   <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 9 16 1l15 8-15 8zM1 16l3-1.7 12 6.4 12-6.4 3 1.7-15 8zM1 23l3-1.7 12 6.4 12-6.4 3 1.7-15 8z"/></svg>
+   <b>CSCI3150</b><span>2026 T1</span>
+  </a>
+  <nav class="books" aria-label="课程读物"><a href="%%LEARN%%" aria-current="page">逐讲精讲</a><a href="%%PAPERS%%">按讲真题</a><a href="%%HANDBOOK%%">速查手册</a></nav>
+  <div class="controls">
+   <button class="find compact" aria-label="搜索讲稿"><svg class="icon"><use href="#lens"/></svg></button>
+   <button data-size="-1" title="缩小字号" aria-label="缩小字号">A−</button><button data-size="1" title="放大字号" aria-label="放大字号">A+</button>
+   <select id="study-theme" aria-label="Study 外观"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+   <button id="print" title="打印讲稿" aria-label="打印讲稿"><svg class="icon"><use href="#printer"/></svg></button>
+  </div>
+ </div>
+ <div class="mobile"><select id="unit" aria-label="跳到指定讲"><option value="start">全书目录 · 16 讲</option>%%UNITS%%</select><button id="showtoc">本讲目录</button></div>
+ <div id="track"><div></div></div>
+</header>
+<div id="layout">
+ <aside class="index" aria-label="全部讲次">
+  <button class="find field"><svg class="icon"><use href="#lens"/></svg><span>搜索全部讲稿</span><kbd>/</kbd></button>
+  <nav>%%NAV%%</nav>
+ </aside>
+ <main id="content">
+  <section class="cover">
+   <div class="covertext">
+    <div class="eyebrow">OPERATING SYSTEMS</div>
+    <h1>操作系统<span>逐讲精讲</span></h1>
+    <p>从终端里的一条命令，追到内核里的每一步。</p>
+    <div class="begin"><a href="#L01">从课程概览开始 <span>→</span></a><a href="#" id="resume" hidden>继续阅读</a><a class="pdf" href="%%PDF%%" download>手册 PDF</a><span class="total">16 讲 · 27 篇</span></div>
+   </div>
+   <svg class="art" viewBox="0 0 200 166" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <defs><path id="slab" d="M8 50 100 4l92 46-92 46Z"/><path id="bit" d="m0 0 18-9 18 9-18 9z"/><g id="gridrow"><use href="#bit"/><use href="#bit" x="22" y="11"/><use href="#bit" x="44" y="22"/><use href="#bit" x="66" y="33"/></g></defs>
+    <g transform="translate(0 63)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--soft)"/><path d="m29 49 69 34 71-35m-125-6 54 27 54-27"/></g>
+    <g transform="translate(0 32)"><path d="M8 50v6l92 46 92-46v-6M100 96v6"/><use href="#slab" fill="var(--paper)"/><path d="m28 49 71 36 72-36M44 41l56 27 54-27" stroke-dasharray="3 4"/></g>
+    <use href="#slab" fill="var(--paper)"/>
+    <g transform="translate(16 50)" fill="var(--soft)"><use href="#gridrow"/><use href="#gridrow" x="22" y="-11"/><use href="#gridrow" x="44" y="-22"/><use href="#gridrow" x="66" y="-33"/>
+    <use href="#bit" x="44" fill="currentColor"/><use href="#bit" x="88" fill="currentColor"/><use href="#bit" x="110" y="-11" fill="var(--ochre)" stroke="var(--ochre)"/></g>
+   </svg>
+  </section>
+  %%CHAPTERS%%
+  <footer><a href="#start">回到开头 ↑</a><a href="%%PAPERS%%">按讲真题 →</a><a href="%%HANDBOOK%%">速查手册 →</a></footer>
+ </main>
+ <aside class="outline" aria-label="当前讲次">
+  <div id="now"></div><nav id="sub"></nav><a class="back" href="#start"><svg class="icon"><use href="#up"/></svg>回到开头</a>
+ </aside>
+</div>
+<dialog id="search" aria-label="搜索全部讲稿">
+ <div class="sinput"><svg class="icon"><use href="#lens"/></svg><input type="search" placeholder="搜索概念、代码或例题" autocomplete="off" aria-label="关键词"><button class="dismiss">关闭</button></div>
+ <div id="count" role="status"></div><nav id="results"></nav>
+</dialog>
+<dialog id="contents" aria-label="本讲目录"><div class="sinput"><strong>本讲目录</strong><button class="dismiss">关闭</button></div><nav></nav></dialog>
+<script>%%ACTIONS%%</script>
+</body></html>
