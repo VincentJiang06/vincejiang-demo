@@ -192,6 +192,27 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const [index,count] of [[0,16],[1,16],[2,16],[3,22],[5,22],[6,22]]){
    assert.equal((editions[index].match(/<article id="L/g)||[]).length,count);
   }
+  for(const [index,chapters,parts,pieces,aliases] of [[0,16,19,27,114],[3,22,0,22,84]]){
+   const html=editions[index];
+   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(ids.length,new Set(ids).size,'unique book targets');
+   assert.equal((html.match(/class="outline"/g)||[]).length,chapters);
+   assert.equal((html.match(/class="part"/g)||[]).length,parts);
+   assert.equal((html.match(/本讲核心考点<\/h3>/g)||[]).length,pieces);
+   assert.equal((html.match(/来源与证据<\/h3>/g)||[]).length,pieces);
+   assert.equal((html.match(/class="jump" id="L\d+[AB]?-\d+"/g)||[]).length,aliases);
+   for(const [,target] of html.matchAll(/href="#([^"]+)"/g)){
+    assert.ok(ids.includes(target),'missing book target '+target);
+   }
+   for(const [,id,body] of html.matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
+    assert.ok(body.includes('<h3 id="'+id+'-p'),id);
+    assert.ok(body.includes('附录</h3>')&&body.includes('考试证据'),id);
+   }
+   assert.doesNotMatch(html,/未核-隐藏|mailto:|[\w.-]+@[\w.-]+\.[A-Za-z]+|\.md\)|\.\.\/课件/);
+  }
+  assert.match(editions[0],/两个名字是硬链接/);
+  assert.match(editions[3],/两次搜索都以同一张初始表为起点/);
+  assert.equal((editions[3].match(/<details class="quiz">/g)||[]).length,10);
   for(const index of [1,6]){
    for(const [,id,body] of editions[index].matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
     assert.deepEqual([...body.matchAll(/<h3 [^>]*>(\d+) · /g)].map(m=>m[1]),['1','2'],id);

@@ -90,3 +90,31 @@ pre code{padding:0}
  .lead,article,[data-book=handbook] article{padding:8pt 0}
  [data-book=handbook] article{break-inside:avoid}
 }
+
+/* Source notes, per-lecture navigation and wide worked examples. */
+[data-book=learn] article h3,.jump{scroll-margin-top:14px}
+[data-book=learn] .source{font-size:.89em;color:var(--faint)}
+[data-book=learn] blockquote{font-size:.96em;color:var(--faint);background:transparent;padding:4px 14px;border-width:2px}
+[data-book=learn] blockquote.meta{padding:14px 18px;color:var(--fg);background:var(--box);border-color:var(--detail);font-size:.91em}
+blockquote p:first-child{margin-top:0}
+blockquote p:last-child{margin-bottom:0}
+article h3.major,article h3.part{border-top:1px solid var(--line);padding-top:24px;font-size:1.3em;color:var(--fg)}
+article h3.part{color:var(--detail)}
+article :is(p,li,td,strong,blockquote)>.katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+[data-book=learn] article :is(th,td){min-width:3em;word-break:normal;overflow-wrap:normal}
+[data-book=learn] article pre{font-size:.88em;line-height:1.6}
+[data-book=learn] .scroll{margin:14px 0 22px}
+details.outline,details.quiz{font-size:1em;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0 22px}
+details summary{color:var(--accent);font-weight:600}
+.outline a{display:block;padding:.3em 0;font-size:.92em}
+.outline>div{padding:10px 0}
+@media(max-width:500px){
+ article h3{font-size:19px}
+ [data-book=learn] article table{font-size:14px}
+ .related{gap:10px}
+}
+@media print{
+ details.outline{display:none}
+ details.quiz::details-content{display:block;content-visibility:visible}
+ article pre{white-space:pre-wrap}
+}

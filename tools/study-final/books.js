@@ -13,7 +13,7 @@
  current();
  const sections=[...document.querySelectorAll('article h2, article h3')].map(h=>{
    let text=h.textContent;
-   for(let s=h.nextElementSibling;s&&!s.matches('h2,h3');s=s.nextElementSibling) text+=' '+s.textContent;
+   for(let s=h.nextElementSibling;s&&!s.matches('h2,h3');s=s.nextElementSibling) if(!s.classList.contains('outline'))text+=' '+s.textContent;
    const id=h.closest('article').id;
    return {title:id+' · '+h.textContent,id:h.id||id,text:(id+' '+text).toLowerCase()};
  });
@@ -22,7 +22,11 @@
    out.replaceChildren();out.hidden=!term;
    q('aside nav').hidden=!!term;
    if(!term)return;
-   for(const item of sections.filter(s=>term.split(/\s+/).every(t=>s.text.includes(t)))){
+   const terms=term.split(/\s+/);
+   const matches=sections.filter(s=>terms.every(t=>s.text.includes(t)));
+   const inTitle=s=>terms.every(t=>s.title.toLowerCase().includes(t));
+   matches.sort((a,b)=>Number(inTitle(b))-Number(inTitle(a)));
+   for(const item of matches){
      const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title;out.append(a);
    }
    if(!out.childElementCount)out.textContent='本册没有匹配的内容';

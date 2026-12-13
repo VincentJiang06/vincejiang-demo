@@ -20,6 +20,48 @@ for(const type of Object.keys(md.renderer.rules).filter(x=>x.startsWith('math_')
   });
 }
 const render = s => md.render(s).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>');
+
+// Only empty navigation anchors survive. All other source HTML stays escaped by MarkdownIt.
+md.inline.ruler.before('html_inline','lesson_anchor',(state,silent)=>{
+  if(state.src[state.pos]!=='<')return false;
+  const match=/^<a name="(L\d\d[AB]?(?:-P\d+)?-(?:\d+|(?:r-)?a\d+))"><\/a>/.exec(state.src.slice(state.pos));
+  if(!match)return false;
+  if(!silent)state.push('lesson_anchor','',0).content=match[1];
+  state.pos+=match[0].length;
+  return true;
+});
+md.renderer.rules.lesson_anchor=(tokens,i)=>'<a class="jump" id="'+tokens[i].content+'"></a>';
+
+function renderLecture(lecture,source){
+  const outline=[], sections=new Set();
+  let current=lecture, n=0, parts=0;
+  const text=source.replace(/^(> .*?) *\n(?=> )/gm,'$1  \n');
+  const html=render(text)
+    .replace(/<h([23])>(.*?)<\/h\1>/g,(_,level,content)=>{
+      const title=content.replace(/<a class="jump" id="[^"]+"><\/a>/g,'');
+      const part=title.match(/^(L\d\d[AB]?-P(\d+)) /);
+      const page=title.match(/（p\.(\d+)(?:[–-]\d+)?）/);
+      if(part){
+        current=part[1];
+        if(current!==lecture+'-P'+(++parts))throw Error('Out-of-order part: '+current);
+      }
+      const id=part?current:page?lecture+'-p'+page[1]:current+'-section'+(++n);
+      if(sections.has(id)) throw Error('Repeated reading section: '+id);
+      sections.add(id);
+      const cls=part?'part':level==='2'?'major':'';
+      if(part||page)outline.push('<a href="#'+id+'">'+title.split('【')[0]+'</a>');
+      return '<h3 id="'+id+'"'+(cls?' class="'+cls+'"':'')+'>'+content+'</h3>';
+    })
+    .replace(/<blockquote>\n<p>(?=[^<]*?[^<])/g,'<blockquote class="meta">\n<p>')
+    .replace(/<p><strong>题面<\/strong>/g,'<p class="source"><strong>题面</strong>')
+    .replace(/<p><strong>解答<\/strong>([\s\S]*?)<\/p>/g,'<details class="quiz"><summary>核对自测答案</summary><p>$1</p></details>')
+    .replaceAll('<div class="scroll">','<div class="scroll" tabindex="0">');
+  const span=source.match(/^## 本讲核心考点$/gm)?.length;
+  if(!outline.length||span!==Math.max(1,parts))throw Error('Missing lecture sections: '+lecture);
+  return '<details class="outline"><summary>本讲目录</summary><div>'+outline.join('')+'</div></details>'+html;
+}
+
+
 const dist = './node_modules/katex/dist/';
 const fontCss = () => read(dist+'katex.min.css').replace(/src:url\(fonts\/(.+?\.woff2)\)[^;}]+/g,(_,f)=>
   'src:url(data:font/woff2;base64,'+readFileSync(new URL(dist+'fonts/'+f,import.meta.url)).toString('base64')+') format("woff2")');
@@ -42,7 +84,7 @@ export function makeBooks(code,offline=false){
     return {id,title:first(source).split(id).pop().trim(),source:source.slice(source.indexOf('\n')).trim()};
   });
   const chapters={learn:new Map(courses.map(c=>[c.id,c.source])),special:new Map()};
-  const intros={learn:isOS?'从一次程序运行开始，追踪进程、内存、文件与线程的状态变化。':'从计算成本开始，逐步推到算法设计、正确性证明和近似保证。L15 是 Johnson 选读，本地 L16–L20 对应官网第 15–19 讲。',special:'按知识点归类，同一张练习单可以出现在不同讲。题号沿用教师的 Special Exercises，解法为独立推导。Sp11 是选读。'};
+  const intros={learn:isOS?'从一次系统调用到多线程同步，跟着原例逐格推演。16 讲分成 27 篇，可在每讲目录按主题和页码跳转。':'沿原题推演算法和证明。每讲目录可按页码跳转，L11–L20 附有可展开答案的自测题。L15 是 Johnson 选读，本册 L16–L20 对应官网第 15–19 讲。',special:'按知识点归类，同一张练习单可以出现在不同讲。题号沿用教师的 Special Exercises，解法为独立推导。Sp11 是选读。'};
   for(const k of ['papers','handbook']){
     const [summary,...parts]=split(get(files[k]+'.md'));
     intros[k]=summary.replace(/^# .*\n?/,'');
@@ -74,23 +116,17 @@ export function makeBooks(code,offline=false){
   const appearance=offline?'<style>'+read('../templates/study-appearance.css').split('/* The books')[0].split('@media screen {')[0]+'</style>':appearanceStyle;
   const views={};
   for(const kind of kinds){
-    const title=kind==='special'?'Special Exercises':kind==='handbook'?'考前 Handbook':kind==='papers'?'按讲真题':subject+'精讲';
+    const title=kind==='special'?'Special Exercises':kind==='handbook'?'考前 Handbook':kind==='papers'?'按讲真题':subject+'逐讲精讲';
     const subset=courses.filter(c=>chapters[kind].has(c.id));
     const description='CSCI'+code+' · '+subject+' · '+title+'，按讲次查找知识点、推导与实例。';
     const nav=kinds.map(k=>'<a href="'+path(k)+'"'+(k===kind?' aria-current="page"':'')+'>'+labels[k]+'</a>').join('');
     const table=subset.map(c=>'<a href="#'+c.id+'"><b>'+c.id+'</b><span>'+esc(c.title)+'</span></a>').join('');
     const list=subset.map(({id,title})=>{
       const other=kinds.filter(k=>k!==kind&&chapters[k].has(id)).map(k=>'<a href="'+link(k,id)+'">'+labels[k]+' ↗</a>').join('');
-      let body=chapters[kind].get(id);
-      let source='';
-      if(kind==='learn'){
-        const [lesson,reference]=body.split(/\n(?:## 来源与证据|\*\*来源。\*\*)\s*/);
-        body=lesson.replace(/^## /gm,'### ');
-        if(reference)source='<details><summary>本讲来源与页码</summary>'+render(reference)+'</details>';
-      }
+      const body=chapters[kind].get(id);
       let n=0;
-      const html=render(body).replace(/<h3>/g,()=>'<h3 id="'+id+'-'+(++n)+'">');
-      return '<article id="'+id+'"><div class="related"><b>'+id+'</b>'+other+'</div><h2>'+esc(title)+'</h2>'+html+source+'<a class="back" href="#start">回到目录 ↑</a></article>';
+      const html=kind==='learn'?renderLecture(id,body):render(body).replace(/<h3>/g,()=>'<h3 id="'+id+'-'+(++n)+'">');
+      return '<article id="'+id+'"><div class="related"><b>'+id+'</b>'+other+'</div><h2>'+esc(title)+'</h2>'+html+'<a class="back" href="#start">回到目录 ↑</a></article>';
     }).join('');
     const pdf=offline?'PDF/速查手册.pdf':'/assets/study/csci'+code+'-review.pdf';
     const meta=offline?'':metadata({title:subject+' · '+title,description,url:'https://vincejiang.com'+path(kind),image:'https://vincejiang.com/assets/og.png'});
