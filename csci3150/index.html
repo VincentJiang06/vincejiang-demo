@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://vincejiang.com/csci3150/">
+<title>CSCI3150 · 操作系统复习</title>
+<meta name="description" content="操作系统逐讲图解、期末题解与四个计算和并发专题。">
+<style>
+*{box-sizing:border-box}body{background:#f3f7f9;color:#122e47;font:16px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;margin:0}main{width:min(1060px,92%);margin:4vh auto}header,footer,.heading{display:flex;justify-content:space-between;align-items:center;gap:18px}header{border-bottom:1px solid #cedae1;padding:0 0 17px;font-size:15px;color:#4f6376}header strong{font:750 19px Arial;letter-spacing:.6px;color:#112d49}header b{color:#087160}h1{font-size:clamp(29px,3.5vw,44px);letter-spacing:-.04em;line-height:1.2;margin:32px 0 25px}h2{font-size:21px;margin:28px 0 12px}h3,p{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #107c79;outline-offset:4px}a:hover{text-decoration:underline}.top,.topics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.top a,.topics a{border-radius:15px;transition:transform .15s,box-shadow .15s;border:1px solid #d6e1e8}.top a:hover,.topics a:hover{transform:translateY(-2px);box-shadow:0 6px 16px #16365013;text-decoration:none}.top a{padding:23px 27px;color:#fff;background:#132f49;position:relative;overflow:hidden;border:0}.top a+a{background:#07594f}.top small{font:bold 14px/1.4 ui-monospace,monospace;color:#9fefdd}.top h3{font-size:29px;line-height:1.3;margin:10px 0 6px}.top p{color:#d8e9ee}.top svg{width:100%;height:66px;margin:16px 0 0;display:block}.topics a{display:flex;align-items:center;background:white;gap:19px;padding:18px 23px}.topics b{color:#13745f;font:bold 17px/1.4 ui-monospace,monospace;min-width:45px}.topics h3{font-size:19px}.topics p,footer{color:#526b7f;font-size:15px}.topics p{margin-top:3px}footer{margin:25px 0;flex-wrap:wrap}footer a{color:#076554;font-weight:650}@media(max-width:790px){.top,.topics{grid-template-columns:1fr}.top svg{height:52px}main{margin:20px auto}.topics a{padding:14px;gap:10px}.top a{padding:18px 21px}h1{margin:20px 0}.top h3{font-size:25px}}
+</style>
+</head>
+<body><main>
+<header><strong>CSCI<b>3150</b></strong><span>2026 T1　/　Operating Systems</span></header>
+<h1>操作系统复习</h1>
+<section class="top" aria-label="全课复习">
+<a href="./guide/"><small>L00 – L15　/　267 张图</small><h3>全课图解速查</h3><p>按讲看串讲图和专项图，逐步推演线程执行顺序。</p>
+<svg viewBox="0 0 440 66" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><g font-family="Arial" font-size="15" fill="#c7e0eb"><text x="0" y="21">CPU</text><text x="0" y="53">I/O</text></g><g fill="#39546f"><rect x="55" y="4" width="382" height="24" rx="5"/><rect x="55" y="36" width="382" height="24" rx="5"/></g><g fill="#8de6d0"><rect x="55" y="4" width="98" height="24" rx="5"/><rect x="288" y="4" width="149" height="24" rx="5"/><rect x="157" y="36" width="127" height="24" rx="5"/></g><rect x="157" y="4" width="127" height="24" fill="#b8cdff" rx="5"/><g fill="#15334b" font-size="16" font-weight="bold" text-anchor="middle"><text x="104" y="22">A</text><text x="220" y="22">B</text><text x="362" y="22">A</text><text x="220" y="54">A</text></g></svg></a>
+<a href="./questions/"><small>2024 – 2025　/　中英解答</small><h3>全题精讲</h3><p>22 个期末真题选段与 94 道原创题，按考点查推导。</p>
+<svg viewBox="0 0 440 66" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><g fill="#d4ede7" font-family="Arial" font-size="15"><text y="21">VA</text><text y="53">PA</text></g><rect x="41" y="4" width="240" height="24" rx="5" fill="#b8cdff"/><rect x="41" y="36" width="240" height="24" rx="5" fill="#8de6d0"/><rect x="285" y="4" width="150" height="56" rx="5" fill="#ffe3a5"/><g fill="#122e47" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace"><text x="161" y="21">VPN</text><text x="161" y="53">PFN</text><text x="360" y="37">Offset</text></g></svg></a>
+</section>
+<h2>专题图解</h2>
+<section class="topics">
+<a href="./files/"><b>L05</b><div><h3>文件系统实现</h3><p>目录树、inode 定位、间接索引与磁盘 I/O</p></div></a>
+<a href="./tlb/"><b>L11</b><div><h3>TLB 与多级页表</h3><p>地址换算、命中率、平均耗时与页表大小</p></div></a>
+<a href="./sync/"><b>L14</b><div><h3>三种同步机制</h3><p>互斥锁、条件变量与信号量的执行顺序</p></div></a>
+<a href="./concurrency/"><b>L15</b><div><h3>并发与同步</h3><p>生产者与消费者、读写锁、死锁与 CAS</p></div></a>
+</section>
+<footer><span>个人复习笔记　·　建议用电脑打开</span><a href="./sync/#wait">速查　cond_wait 与 sem_wait 的区别</a></footer>
+</main></body></html>
