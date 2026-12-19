@@ -1,0 +1,83 @@
+#shell details.moreSteps:not(.lab4) {padding:0 16px;margin-top:14px;background:transparent}
+#shell details.moreSteps summary,#shell details.aiCase summary,#shell details.caseAnswer summary {font-size:.95em;color:var(--tone,var(--accent));cursor:pointer;display:flex;gap:.6em;align-items:baseline;text-align:left;font-weight:580;line-height:1.55;padding:.78em 0}
+#shell .chapter details:is(.moreSteps,.caseAnswer,.aiCase)>summary:after{content:'＋';margin-left:auto}
+#shell .chapter details:is(.moreSteps,.caseAnswer,.aiCase)[open]>summary:after{content:'−'}
+#shell .moreSteps details {border:0;border-top:var(--thin);margin:0;padding:0}
+#shell .aiCase summary span{display:block;min-width:max-content;font-size:.83em;color:var(--secondary)}
+#shell .aiCase li {margin-bottom:1em}
+#shell .aiCase li>:first-child{font-weight:590}
+#shell .aiCase .prose>div+div{border-top:var(--thin);margin-top:14px;padding-top:5px}
+#shell .aiCase>div,.aiLaunch{display:block;margin-bottom:16px}
+#shell .aiCase .caseAnswer{margin-top:14px;padding-inline-start:10px;border-left:3px solid var(--edge)}
+.aiLinks{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0;font-weight:560}
+.simResult{margin:12px 0}
+.kernelRow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.kernelRow span{display:grid;background:var(--paper);padding:5px 0;border:var(--thin)}
+.kernelRow .picked{color:var(--s-fig-focus-ink);border-color:var(--s-fig-focus-line);background:var(--s-fig-focus-fill)}
+.calcBook .topic{margin:26px 0;padding-top:22px;border-top:var(--thin);overflow-wrap:anywhere}
+.calcBook h3{line-height:1.55;font-size:1.1em;margin:0 0 16px}
+.calcBook h3 small{display:inline-block;color:var(--secondary);font-size:14px}
+.calcBook h4{margin:.7em 0;font-size:1em}
+.calcBook p{margin:.55em 0 1em}
+.calcBook pre.pseudo{font-size:.94em;line-height:1.55;padding:1.15em;font-family:var(--s-mono);overflow:auto;background:var(--s-fig-panel,var(--bg));border:var(--thin)}
+.calcBook pre.pseudo code{font:inherit;white-space:pre}
+.calcBook .cost-table{max-width:100%;overflow:auto;margin:1em auto}
+.calcBook .cost-table table{border-collapse:collapse;font-size:.94em;line-height:1.55;width:100%}
+.calcBook .cost-table :is(td,th){text-align:left;vertical-align:top;padding:10px;border:var(--thin)}
+.calcBook .cost-table th,.calcBook .trace{background:var(--s-fig-focus-fill);color:var(--s-fig-focus-ink);font-weight:560}
+.calcBook .trace{padding:14px;font-weight:400}
+.calcBook .cost-table th[scope=row]{min-width:7.3em}
+.calcBook .code-link{display:block;font-size:.82em}
+.calcBook .cell-label{display:none}
+.calcBook .route-map{width:100%;display:block;max-width:495px;margin:auto;color:var(--accent)}
+.calcBook .route-map circle{fill:var(--s-fig-focus-fill);stroke:currentColor;stroke-width:1.5}
+.calcBook .route-map text{text-anchor:middle;font:600 15px var(--s-mono);fill:var(--s-fig-focus-ink)}
+.calcBook .route-map .route-weight{fill:var(--text)}
+.calcBook .network-sheet{margin:0}
+.calcBook .network-sheet figcaption{display:block;line-height:1.65;font-size:.93em;margin-top:1em}
+.calcBook .save-diagram{font:inherit;font-weight:600;color:var(--accent);padding-inline:6px}
+.calcBook .net-svg{display:block;width:100%;height:auto}
+.calcBook .net-narrow{display:none}
+@media(max-width:850px){
+ .calcBook .net-wide{display:none}
+ .calcBook .net-narrow{display:block;max-width:460px;margin:auto}
+ .calcBook .cost-table :is(tbody,table,tr){display:block}
+ .calcBook .cost-table tr{border:var(--thin);margin:10px 0}
+ .calcBook .cost-table :is(td,th){display:grid;grid-template-columns:minmax(67px,22%) minmax(0,1fr);border:0;gap:6px}
+ .calcBook .cost-table th[scope=row]{display:flex;justify-content:space-between;align-items:center}
+ .calcBook .cell-label{display:block;font-weight:600;color:var(--secondary)}
+ .calcBook thead{position:absolute;inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+}
+@media print{
+ .calcBook .net-wide{display:block}
+ .calcBook .net-narrow,.calcBook .save-diagram{display:none}
+}
+/* Keep the controls beside the live picture at reading width. Charts use
+   the same palette as the worked questions and remain legible on a phone. */
+.aiLab .labInput label{min-width:0}
+.aiLab .labInput output{display:inline-block;float:right;margin-left:.6em;font:600 15px/1.55 var(--s-mono);font-variant-numeric:tabular-nums;color:var(--s-fig-focus-ink)}
+.aiLab .simResult{container-type:inline-size}
+.aiLab .liveDiagram{display:grid;align-items:center;gap:1em;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.aiLab .liveDiagram .labGraph{display:block;max-width:480px;width:100%;height:auto;margin:auto}
+.aiLab .liveDiagram .labGraph text{font-family:var(--s-font)}
+.aiLab .liveDiagram p:first-child{margin-top:0}
+.aiLab .liveDiagram p:last-child{margin-bottom:0}
+.aiLab .liveDiagram ol{padding-left:1.55em}
+.aiLab .detectionStrip{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:16px;text-align:center}
+.aiLab .detectionStrip span{padding:5px 1px;color:var(--secondary);border:var(--thin);font-size:15px}
+.aiLab .detectionStrip b{display:block;font-variant-numeric:tabular-nums}
+.aiLab .detectionStrip [data-hit=yes]{background:var(--s-fig-focus-fill);color:var(--s-fig-focus-ink)}
+.aiLab .detectionStrip [data-hit=no]{background:var(--s-fig-trial-fill);color:var(--s-fig-trial-ink)}
+@container (max-width:620px){
+ .aiLab .liveDiagram{grid-template-columns:100%;gap:.65em}
+ .aiLab .detectionStrip{grid-template-columns:repeat(3,1fr)}
+ .aiLab .gridtable table :is(th,td){font-size:15px;padding:.45em}
+}
+@media(max-width:550px){
+ .aiLab .labInput label:has(input[type=range]){width:100%}
+ .aiLab .labInput input[type=range]{margin:0}
+ .aiLab .labInput :is(button,select){min-height:44px}
+}
+#shell .aiApplications .vector{margin-inline:0}
+#shell .aiApplications .gridtable{font-size:.94em}
+#shell .aiApplications .caseWork>summary{font-size:.95em}

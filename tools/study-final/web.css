@@ -5,40 +5,6 @@
 .studyReturn a:hover,.osWeb a:hover{text-decoration:underline;text-underline-offset:4px}
 #sheet .studyReturn{margin-inline:12px}
 #sheet .studyReturn a{min-height:44px}
-[data-course=CSCI3150] .study-appearance{color:var(--sage);min-height:36px}
-[data-course=CSCI3150] .study-appearance #study-theme{padding:0;min-width:0}
-@media screen and (max-width:1230px){
- [data-course=CSCI3150] .study-appearance{width:35px;height:36px;padding:0;justify-content:center}
- [data-course=CSCI3150] .study-appearance #study-theme{position:absolute;inset:0;opacity:0;width:100%;height:100%}
-}
-@media screen and (max-width:1080px){
- [data-course=CSCI3150] .logo small{display:none}
- [data-course=CSCI3150] .topline{gap:6px;padding-inline:10px}
- [data-course=CSCI3150] .modes{gap:11px}
- [data-course=CSCI3150] .actions{gap:3px}
-}
-@media screen and (max-width:805px){
- [data-course=CSCI3150] .logo .lineicon{display:none}
- [data-course=CSCI3150] .modes{gap:4px}
- [data-course=CSCI3150] .actions button{padding-inline:5px}
- [data-course=CSCI3150] .switch17 select{padding-inline:4px 18px}
- [data-course=CSCI3150] .switch17 .icon{right:2px}
-}
-@media screen and (max-width:720px){
- [data-course=CSCI3150] .topline{gap:0;padding-inline:6px}
- [data-course=CSCI3150] .menubtn{margin-right:0}
- [data-course=CSCI3150] .modes{gap:0}
- [data-course=CSCI3150] .modes button{padding-inline:2px;font-size:clamp(12px,3.65vw,14px)}
- [data-course=CSCI3150] .actions{gap:0}
- [data-course=CSCI3150] .actions button{padding-inline:5px}
- [data-course=CSCI3150] .logo{min-height:54px;font-size:16px}
- [data-course=CSCI3150] .switch17 select{font-size:13px}
-}
-@media screen and (max-width:360px){
- [data-course=CSCI3150] .actions button{padding-inline:3px}
- [data-course=CSCI3150] .logo{font-size:14px}
- [data-course=CSCI3150] .menubtn{padding:5px}
-}
 .osWeb{color:#076557;max-width:1060px;margin:0 auto;padding:8px 12px;gap:0 18px}
 .osWeb .study-appearance{margin-left:auto}
 .osPlate{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
@@ -61,6 +27,7 @@
  [data-os-page=guide] #page{padding:10px 0;overflow-wrap:anywhere}
  [data-os-page=guide] #page h1{font-size:24px}
  [data-os-page=guide] #stage svg{min-width:760px}
+ [data-os-page=guide] #stage.large svg{min-width:1178px}
  [data-os-page=guide] #stage{overflow:auto}
  [data-os-page=guide]{scroll-padding-top:125px}
 }
@@ -103,3 +70,23 @@
  [data-os-page]:is([data-os-page=files],[data-os-page=tlb]) h1{font-size:24px;line-height:1.4}
 }
 @media print{.studyReturn,.osWeb{display:none!important}.osPlate svg{min-width:0}}
+
+/* Small references belong to a lesson and never enter its timed paper. */
+#shell .extraUnit{margin:26px 0}
+#shell .referenceFold{margin:12px 0;background:var(--paper);color:var(--text);border:var(--thin);padding:0 clamp(12px,2vw,22px);line-height:1.7}
+#shell .referenceFold summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;font-size:1em;color:var(--tone,var(--accent));font-weight:620;padding:12px 0}
+#shell .referenceFold details{margin:0;padding:0;border:none;background:none;border-top:var(--thin)}
+#shell .referenceFold summary:after{content:'＋';margin-left:auto}
+#shell .referenceFold details[open]>summary:after,#shell .referenceFold[open]>summary:after{content:'−'}
+#shell .referenceFold[open]{border-top:3px solid var(--edge,var(--accent))}
+#shell .referenceFold .prose{padding-bottom:16px}
+#shell .referenceFold .prose p{margin:8px 0 13px}
+#shell .referenceFold .prose pre{white-space:pre;max-width:100%;overflow:auto}
+#shell .referenceFold :is(.caseNote,.caseOrigin){color:var(--secondary);font-size:.9em;line-height:1.55}
+#shell .referenceFold .caseNote{margin:0 0 1em}
+#shell .referenceFold .caseWork{font-size:1em}
+.digest #shell .extraUnit,.compact17 #shell .extraUnit{display:none}
+#shell .tutFig{max-width:542px;margin:1em auto}
+#shell .tutFig .svgwrap>svg{width:100%;min-width:0}
+#shell .tutFig figcaption{display:flex;gap:1em;justify-content:space-between}
+#shell .referenceFold .prose :is(.gridtable,.katex-display){max-width:100%;overflow:auto}

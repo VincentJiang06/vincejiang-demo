@@ -874,6 +874,9 @@ function runBuild(posts) {
   versionDotsAssets(join(OUT, 'dots'));
   // assets/shots 是 shots.sh 的本地取色产物(已 gitignore),不上站 —— 本地构建也显式剔除,保证与 CI 产物一致
   rmSync(join(OUT, 'assets', 'shots'), { recursive: true, force: true });
+  // The retired exam handbooks now live inside each lecture. Nginx maps
+  // existing PDF bookmarks to the first outline in the corresponding reader.
+  for (const code of ['3150','3160']) rmSync(join(OUT,'assets','study','csci'+code+'-review.pdf'),{force:true});
   // 2) 文章(中文主页 + 可选英文子页)
   const pub = posts.filter(p => p.published);
   for (const p of pub) {

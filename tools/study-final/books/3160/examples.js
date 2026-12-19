@@ -13,7 +13,7 @@ function binary(root) {
  function render(){
    const v=Number(target.value);
    let l=1,r=values.length,m=0,done=false;
-   let note='候选区间 [1, 16]。上行标地址，下行标数值。先猜猜看，第一次会读到几？';
+   let note='候选区间 [1, 16]。每格上方是下标，下方是数值。第一次会读到几？';
    for(let k=1;k<=round;k++){
      m=Math.floor((l+r)/2);
      const x=values[m-1];
@@ -92,6 +92,30 @@ lcs(document.getElementById('lcs-lab'));
 const root=document.getElementById('center-lab'), svg=root.querySelector('svg');
 const pts={"A": [20.921875, 4.007812], "B": [147.191407, 24.980469], "p2": [49.027344, 6.6875], "C": [23.597657, -15.625], "c1": [0.0, 0.0], "c2": [183.089844, 12.246094], "c3": [127.488281, 49.65625], "D": [169.019531, 52.058594], "p1": [168.675781, 24.945312], "E": [138.8125, -3.199219], "F": [151.171875, 13.617188], "G": [124.742188, 26.316406], "H": [4.960938, 30.09375]};
 const labels={c1:'c₁',c2:'c₂',c3:'c₃',p1:'p₁',p2:'p₂'};
+const label=p=>labels[p]||p;
+const first=root.querySelector('select');
+for(const p of ['c1','c2','c3','p1','p2',...'ABCDEFGH']){
+ first.add(new Option(label(p),p));
+}
+let count=1;
+function distance(p,c){return Math.hypot(pts[p][0]-pts[c][0],pts[p][1]-pts[c][1])}
+function distanceTable(centers,rows,worst){
+ const table=root.querySelector('table');
+ function row(group,values,mark=false){
+   const tr=group.insertRow();
+   for(const [j,v] of values.entries()){
+     const th=!j||group===table.tHead;
+     const cell=document.createElement(th?'th':'td');
+     if(th)cell.scope=group===table.tHead?'col':'row';
+     if(mark&&j===values.length-1)cell.className='worst';
+     cell.textContent=v;
+     tr.appendChild(cell);
+   }
+ }
+ table.tHead.replaceChildren();table.tBodies[0].replaceChildren();
+ row(table.tHead,['点',...centers.map(p=>'到 '+label(p)),'最近距离']);
+ for(const r of rows)row(table.tBodies[0],[label(r.point),...centers.map(p=>distance(r.point,p).toFixed(2)),r.d.toFixed(2)],r===worst);
+}
 const buttons=Array.from(root.querySelectorAll('[data-n]'));
 function put(name,attrs,label=''){
  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
@@ -100,11 +124,12 @@ function put(name,attrs,label=''){
  svg.append(el);
 }
 function render(n){
- const centers=['c1'];
+ count=n;
+ const centers=[first.value];
  let rows,worst;
  for(let i=0;i<n;i++){
-   rows=Object.entries(pts).map(([point,[x,y]])=>{
-     const options=centers.map(c=>({point,c,d:Math.hypot(x-pts[c][0],y-pts[c][1])}));
+   rows=Object.keys(pts).map(point=>{
+     const options=centers.map(c=>({point,c,d:distance(point,c)}));
      return options.reduce((a,b)=>a.d<=b.d?a:b);
    });
    worst=rows.reduce((a,b)=>a.d>=b.d?a:b);
@@ -121,12 +146,15 @@ function render(n){
    const fill=selected?'var(--color)':hot?'var(--accent)':'var(--ink)';
    put('circle',{cx:x,cy:y,r:selected?3.8:hot?2.9:2,fill,stroke:'var(--paper)','stroke-width':.65});
    if(selected)put('circle',{cx:x,cy:y,r:1.4,fill:'var(--paper)'});
-   if(labels[p])put('text',{x,y:y+(['p1','c3','p2'].includes(p)?11:-7),fill,'text-anchor':'middle'},labels[p]);
+   const [dx,dy]=({p1:[2,11],c3:[0,11],p2:[0,11],F:[9,-4],B:[0,11],D:[1,11],A:[-7,10]})[p]||[0,-7];
+   put('text',{x:x+dx,y:y+dy,fill,'text-anchor':'middle'},label(p));
  }
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n)));
  root.querySelector('output').textContent='覆盖半径 '+worst.d.toFixed(2);
- root.querySelector('.step').textContent='空心圆是已选站点。橙线标出最长的一段，从 '+labels[worst.point]+' 到最近的 '+labels[worst.c]+(n<3?'。下一站选在 '+labels[worst.point]+'。':'。三个名额都已用完。');
+ root.querySelector('.step').textContent='空心圆是按顺序选出的站点 '+centers.map(label).join('、')+'。最远的是 '+label(worst.point)+'，到最近的 '+label(worst.c)+' 还要走 '+worst.d.toFixed(2)+(n<3?'。下一站选在 '+label(worst.point)+'。':'。三个名额都已用完。');
+ distanceTable(centers,rows,worst);
 }
 for(const b of buttons)b.onclick=()=>render(Number(b.dataset.n));
+first.onchange=()=>render(count);
 render(1);
 })();

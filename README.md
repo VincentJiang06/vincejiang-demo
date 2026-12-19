@@ -26,11 +26,9 @@
 
 ## Study 课程笔记
 
-[`/study/2026T1/`](https://vincejiang.com/study/2026T1/) 按 CSCI3130、CSCI3150、CSCI3160、CSCI3230、GENA2122 收录课程伴读、作业题解与实验解析。Markdown 在构建时转成 HTML，公式使用本地 KaTeX，原始课件不发布。五门共298份笔记；CS笔记展开例题、推导与程序过程，GENA2122按历史背景、论点与证据阅读。保留来源年份及ESTR边界。支持按单课同步；命令、范围和验证见 [SPEC §15](SPEC.md#15-study-课程笔记)。
+[Study](https://vincejiang.com/study/) 以四册全题精讲串起 CSCI3130、CSCI3150、CSCI3160 和 CSCI3230。每讲都有概念推导、图解和关联练习。按讲次复习，也可以从[期末复习](https://vincejiang.com/study/2026T1/final/) 选卷计时，或在[期中复习](https://vincejiang.com/study/2026T1/midterm/) 查找 3130 和 3160 的范围与例题。
 
-CSCI3230 与 CSCI3150 的 HW01 另有分级提示版：按小问或实现单元逐层展开，完整解析需要单独确认。
-
-期中复习入口：[`/study/2026T1/midterm/`](https://vincejiang.com/study/2026T1/midterm/)，收录 CSCI3130 的两份复习稿与 CSCI3160 的三份复习/真题稿。主页 Gallery 和公共导航均提供 Study 入口。
+历年题、课程样题、教师专项与 AI 自编题分别标明来源。英文题面、中文题意、提示和中英解答分步展开。原课件、试卷扫描及个人作业保留在本地。GENA2122 与 ESTR1002 仍按文章阅读。维护和验证见 [SPEC §15](SPEC.md#15-study-课程笔记)。
 
 ## 声音仪表盘
 

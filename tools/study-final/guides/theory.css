@@ -1,0 +1,52 @@
+/* Inline machine traces live inside the fourth answer layer. */
+.machineRun{margin:1.1em 0 1.5em;min-width:0}
+.machineRun .machineMap{margin-bottom:.8em}
+.machineMap [data-state][data-active] circle{stroke:var(--s-fig-trial-line);stroke-width:3;fill:var(--s-fig-trial-fill)}
+.machineMap [data-active] text{fill:var(--s-fig-trial-ink);font-weight:760}
+.machineMap [data-hop][data-active] path[stroke]{stroke:var(--s-fig-trial-line);stroke-width:3.2}
+.machineMap [data-hop][data-active] path:not([stroke]){fill:var(--s-fig-trial-line)}
+.tryWord,.sampleWords,.runBar,.runCells{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tryWord{align-items:flex-end}
+.tryWord label,.runCells span{display:flex;flex-direction:column;gap:4px;min-width:0;color:var(--secondary);font-size:14px}
+.machineRun :is(button:not(.see17),input){background:var(--paper);color:var(--text);border:var(--thin);border-radius:4px;padding:7px 12px;font:600 15px/1.45 var(--s-font);min-height:42px}
+.machineRun input{max-width:100%;appearance:none;width:13em;font:600 16px/1.45 var(--s-mono)}
+.machineRun button[type=submit],.machineRun button:not(:disabled,.see17):hover{background:var(--s-fig-focus-fill);border-color:var(--s-fig-focus-line);color:var(--s-fig-focus-ink)}
+.machineRun button:disabled{opacity:.52;cursor:default}
+.machineRun .sampleWords button{padding-inline:9px;font-family:var(--s-mono)}
+.runBar{margin-top:10px}
+.runBar .runIndex{font:600 15px/1.2 var(--s-mono);text-align:center;min-width:4.7em}
+.runBar button[data-end]{margin-left:auto}
+.runCells{margin-top:.8em;gap:8px 24px;padding:14px 16px;background:var(--s-fig-input-fill);border-left:3px solid var(--s-fig-input-line)}
+.runCells b{color:var(--s-fig-input-ink);font:650 18px/1.5 var(--s-mono);overflow-wrap:anywhere}
+.runCells p{flex-basis:100%;margin:0!important;font-size:15px;line-height:1.65}
+.runCells .passed{color:var(--s-fig-focus-ink);font-weight:650}
+.runCells .failed{color:var(--s-fig-stop-ink);font-weight:650}
+.runSteps{margin-top:8px}
+.runSteps summary{cursor:pointer;font-size:15px;line-height:1.6;padding:.5em 0;color:var(--accent)}
+.runSteps table{width:100%;border-collapse:collapse;font-size:16px}
+.runSteps :is(th,td){padding:.4em .7em;border:var(--thin);text-align:left;white-space:nowrap}
+.runSteps tr[data-current] td{background:var(--s-fig-trial-fill);color:var(--s-fig-trial-ink)}
+@media(max-width:570px){
+ .machineRun .runBar{gap:5px}
+ .machineRun .runBar button{padding-inline:7px;font-size:14px}
+ .runBar .runIndex{min-width:3.2em;font-size:14px}
+ .machineRun .runBar button[data-end]{margin-left:0}
+ .machineRun .sampleWords{gap:5px}
+ .sampleWords button{font-size:14px}
+ .runCells{gap:8px 20px;padding:12px}
+}
+@media print{.machineRun :is(.tryWord,.runBar,.runCells,.runSteps){display:none}}
+
+/* Lecture examples use the reader's existing reference and diagram styles. */
+.theoryCase .cooling{margin:1em 0;padding:14px clamp(10px,2vw,22px);background:var(--s-fig-input-fill);border-left:3px solid var(--s-fig-input-line);font-size:16px}
+.theoryCase .cooling label{display:grid;align-items:center;grid-template-columns:6em 1fr 3em;gap:8px;min-height:44px}
+.theoryCase .cooling input{width:100%;min-width:0;margin:0;accent-color:var(--s-fig-focus-line)}
+.theoryCase .cooling label span{text-align:right;font-variant-numeric:tabular-nums}
+.theoryCase .chance{position:relative;height:15px;border:var(--thin);background:var(--paper);margin:.6em 3px}
+.theoryCase .chance span{display:block;height:100%;background:var(--s-fig-focus-line)}
+.theoryCase .chance i{position:absolute;top:-5px;bottom:-5px;transform:translateX(-50%);border-left:4px solid var(--s-fig-stop-ink);box-shadow:0 0 0 1px var(--paper)}
+.theoryCase .cooling output{display:block;min-height:2em;margin:1em 0}
+.theoryCase .cooling output+div{display:flex;gap:7px;flex-wrap:wrap}
+.theoryCase .cooling button{min-height:44px;border:var(--thin);border-radius:4px;background:var(--paper);color:var(--text);padding:6px 10px;font:inherit;cursor:pointer}
+.theoryCase .cooling button:hover{border-color:var(--s-fig-focus-line);color:var(--s-fig-focus-ink)}
+@media print{.theoryCase .cooling{display:none}}

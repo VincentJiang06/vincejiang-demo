@@ -42,280 +42,240 @@ test('source catalog rejects duplicate output keys rather than silently overwrit
  assert.throws(()=>renderDocuments([{key:'CSCI3130/a.md',text:'# A'},{key:'CSCI3130/a.md',text:'# B'}]),/duplicate document/);
 });
 
-test('generated study pages version their UI assets so updated styles reach returning readers', async () => {
+const prefix='/study/2026T1/';
+const origin='https://vincejiang.com';
+const stats={
+ CSCI3130:{chapters:14,notes:80,past:42,sample:0,sp:73,papers:7,workshops:26,cases:0},
+ CSCI3150:{chapters:16,notes:165,past:88,sample:0,sp:102,papers:12,workshops:14,cases:32},
+ CSCI3160:{chapters:22,notes:188,past:51,sample:0,sp:73,papers:5,workshops:5,cases:44},
+ CSCI3230:{chapters:13,notes:80,past:38,sample:3,sp:80,papers:6,workshops:26,cases:0}
+};
+// Count and available marks by actual edition. A partial paper must never
+// silently acquire invented questions or borrow a total from a different year.
+const editions={
+ CSCI3130:{F25:[7,100],F24:[8,100],F23:[7,100],F22:[10,100],F21:[10,100]},
+ CSCI3150:{F25a:[11,100],F25b:[10,90],F24a:[12,100],F24b:[7,45],F23a:[8,100],
+  F23b:[8,100],F22a:[6,100],F22b:[14,100],F21a:[6,100],F21b:[6,100]},
+ CSCI3160:{F25:[9,100],F24:[10,90],F23:[10,125],F22:[8,115],F21:[14,0]},
+ CSCI3230:{F25:[8,40],F24:[7,40],F23:[23,100]}
+};
+const count=(s,part)=>s.split(part).length-1;
+function contains(s,needles,why){
+ for(const piece of needles)assert.ok(s.includes(piece),why+' missing '+piece);
+}
+function checkReader(html,dir,route,course,ids){
+ const total=stats[course], isOriginal=course==='CSCI3160';
+ const markup=html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
+ const allIds=[...markup.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+ for(const id of allIds)ids.add(id);
+ assert.equal(allIds.length,ids.size,course+' duplicate anchor');
+ const anchors=['bookData','night5','lan17','study-theme','catalog','digest','learn','exam','analysis-matrix',
+  'analysis-profile','bank','saved','finals','search',...Object.keys(editions[course]).map(p=>'exam-'+p)];
+ for(const key of anchors)assert.ok(ids.has(key),course+' '+key);
+ for(const [,hash] of markup.matchAll(/href="#([^"]+)"/g)){
+  assert.ok(ids.has(decodeURIComponent(hash)),course+' unresolved #'+hash);
+ }
+ for(const [,href] of dir.matchAll(/href="([^"]+)"/g)){
+  if(href.startsWith(route+'#'))assert.ok(ids.has(href.split('#')[1]),'course index '+href);
+ }
+ contains(html,['data-study-reader="'+course.toLowerCase()+'"','href="/study/"','href="'+prefix+course+'/"',
+  'rel="canonical" href="'+origin+route+'"','property="og:url" content="'+origin+route+'"',
+  'vince-study-theme','study-appearance.css?v=','"@type":"LearningResource"'],course);
+ assert.equal(count(html,'rel="canonical"'),1);
+ assert.ok(!/katex-error|file:\/\/|\/Users\/|\/Volumes\/|data:image|\.pdf\b|<img\b|mailto:|⟦\d+⟧|（、\d|\.pptx\b|\.md["#]/i.test(html),course+' unprocessed material');
+ assert.equal(count(html,'<section class="chapter '),total.chapters);
+ assert.equal(count(html,'class="qAsk"'),total.notes);
+ assert.equal([...dir.matchAll(/<li data-subject="[^"]*"><a [^>]*><b>L\d\d[AB]?<\/b>/g)].length,total.chapters);
+ const listing=dir.slice(dir.indexOf('id="filter-status"')).split('</main>')[0];
+ const entries=[...listing.matchAll(/<li[^>]*><a href="[^"]+#([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(entries).size,entries.length,course+' duplicate search destination');
+ assert.ok(entries.length>=total.notes+total.past+total.sp+total.chapters);
+ assert.equal(count(dir,'data-tags="n'),total.notes);
+ assert.equal(count(dir,'限时练习"'),total.papers);
+ contains(dir,['id="final-heading"','id="filter-status"','class="paperPicker','class="note-list guideContents lookup"',
+  'href="'+route+'"','href="'+prefix+'final/"'],course+' directory');
+ assert.ok(!/作业与题解|PPT 讲解|Final 备考|\/review\.pdf|\/lectures\/|\/special\/|\/archive\//i.test(dir));
+ const book=JSON.parse(html.match(/<script [^>]*id="bookData"[^>]*>([\s\S]*?)<\/script>/)[1]);
+ const questions=new Map(),score={},series=new Set();
+ let core=0;
+ for(const [,type,attrs,body] of html.matchAll(/<article class="card (pastrow|problem)" ([^>]+)>([\s\S]*?)<\/article>/g)){
+  const a=Object.fromEntries(Array.from(attrs.matchAll(/([\w-]+)="([^"]+)"/g),m=>[m[1],m[2]]));
+  const {id}=a,lec=a['data-lec'],paper=a['data-series'],marks=Number(a['data-score']||0);
+  assert.ok(!questions.has(id)&&ids.has('L'+lec),course+' '+id);
+  contains(dir,['href="'+route+'#'+id+'"'],course+' missing title in search');
+  contains(body,['class="prose ask18"','class="prose ans"','class="prose englishbody"',
+   'class="note-ref"','<figure','<svg','data-layer="1"','data-layer="2"','data-layer="3"','data-layer="4"'],course+' '+id);
+  questions.set(id,{lec,kind:a['data-kind'],marks});
+  if(type==='pastrow'){
+   if(isOriginal&&paper==='F21'){
+    const n=Number(id.slice(4));
+    assert.equal(a['data-part'],n<=8?'I':'II');
+    assert.equal(a['data-printed'],n<=8?'I–'+n:'II–'+(n-8));
+    assert.match(attrs,/data-score=""/);
+    assert.ok(body.includes('Part '+a['data-part']+' 共 18 分'));
+   }
+   const row=score[paper]??=[0,0];
+   row[0]++;row[1]+=marks;
+   if(book.core?.includes(lec))core++;
+  }else if(paper!=='Sample')series.add(paper);
+ }
+ assert.equal(questions.size,total.past+total.sp+total.sample);
+ assert.deepEqual(score,editions[course]);
+ if(!isOriginal){
+  contains(html,['AI 自编','id="rapid"','id="rapid-check"','id="workshops"','id="exam-MockA"','id="exam-MockB"'],course);
+  const used=new Set();
+  assert.equal(Object.keys(book.mocks).length,2);
+  for(const mock of Object.values(book.mocks)){
+   assert.equal(mock.score,100);
+   assert.equal(mock.minutes,course==='CSCI3130'?90:120);
+   let marks=0;
+   for(const key of mock.ids){
+    assert.ok(!used.has(key),course+' duplicated mock question '+key);
+    used.add(key);
+    const q=questions.get(key);
+    assert.equal(q.kind,'practice');
+    if(book.core)assert.ok(book.core.includes(q.lec));
+    marks+=q.marks;
+   }
+   assert.equal(marks,100);
+  }
+  assert.ok(book.rapid.length>=8&&book.rapid.every(key=>questions.has(key)));
+  for(const [key,[n,available]] of Object.entries(score)){
+   assert.equal(book.papers[key].count,n);
+   assert.equal(book.papers[key].score,available);
+  }
+  assert.equal(count(html,'class="logRow'),questions.size);
+ }
+ if(course==='CSCI3130'){
+  assert.deepEqual(book.core,['06','07','08','09','10']);
+  assert.equal(book.first,'06');assert.equal(core,26);
+  contains(html,['id="finals-core"','id="machines"','id="pumping"','id="cyk-lab"',
+   'id="midterm"','id="midReview"','id="l07-s20"','id="tm-1"','<code>10+2*5</code>'],course);
+ }else if(course==='CSCI3150'){
+  assert.equal(book.papers.F24b.minutes,54);
+  assert.equal(book.papers.F25b.minutes,108);
+  contains(html,['id="systems"','id="safety"','id="case08-2"','id="outline15"','id="Sp03-4"'],course);
+ }else if(isOriginal){
+  assert.equal(series.size,15);
+  assert.ok(!questions.has('F24-1')&&!html.includes('AI 自编'));
+  for(const k of [1,2,3,4,5,6,7,8,9])assert.ok(questions.has('F25-'+k));
+  assert.equal(count(html,'class="dp7chapter"'),8);
+  assert.equal(count(html,'class="ac6" id="algo'),25);
+  assert.equal(count(html,'class="bankRow'),124);
+  assert.ok(count(html,'class="inkToggle"')>=261);
+  assert.equal(count(html,'data-part="I"'),8);
+  assert.equal(count(html,'data-part="II"'),6);
+  assert.ok(dir.includes('14 题 · 36 分 · 120 分钟'));
+  contains(html,['id="cost"','id="recover"','id="last20"','id="tutorial17"',
+   'id="binary-lab"','id="lcs-lab"','id="center-lab"','id="finals-F21"',
+   'data-vkey="F21-11-in"','data-vkey="F21-14-in"','13 / 51','135 / 430',
+   'id="case00B-2"','id="outline20"','data-vkey="F25-2-in"','id="exam-F25"'],course);
+ }else{
+  assert.equal(book.papers.F25.minutes,48);assert.equal(book.papers.F24.minutes,48);
+  assert.equal(book.papers.Sample.kind,'sample');assert.equal(book.papers.Sample.count,3);
+  contains(html,['联合卷节选','ESTR 节选','ESTR 全卷','id="bank-Sample"','id="algorithms"',
+   'id="diagrams"','id="complexity"','id="t07-eval"'],course);
+  contains(dir,['SVM support vector machine','href="'+route+'#n04-04"'],course+' search');
+ }
+}
+
+
+test('four complete readers share one set of chapters, question identities and public routes',async t=>{
  const {mkdtempSync,readFileSync,rmSync,existsSync}=await import('node:fs');
  const {tmpdir}=await import('node:os');
  const {join}=await import('node:path');
  const {buildStudy}=await import('./study-build.mjs');
+ const {guidePaths}=await import('./study-guides.mjs');
+ const {articleRoutes}=await import('./study-bookmarks.mjs');
  const out=mkdtempSync(join(tmpdir(),'study-output-'));
- try {
-  buildStudy(out);
-  const html=readFileSync(join(out,'study/2026T1/index.html'),'utf8');
-  assert.ok(html.indexOf('vince-study-theme') < html.indexOf('rel="stylesheet"'), 'theme initialization precedes CSS and first paint');
-  assert.match(html, /id="study-theme" aria-label="Study 外观"/);
-  assert.match(html,/study\.css\?v=[a-f0-9]{12}/);
-  assert.match(html,/study\.js\?v=[a-f0-9]{12}/);
-  const finals = '/study/2026T1/final/';
-  const osFinal = finals+'csci3150/';
-  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3150/index.html']){
-   const entryHtml = readFileSync(join(out,entry),'utf8');
-   assert.ok(entryHtml.includes('href="'+finals+'"') && entryHtml.includes('href="'+osFinal+'"'),entry);
-  }
-  const finalHub = readFileSync(join(out,finals.slice(1),'index.html'),'utf8');
-  const theoryFinal = finals+'csci3130/';
-  const theoryReader = readFileSync(join(out,theoryFinal.slice(1),'index.html'),'utf8');
-  for (const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3130/index.html']) {
-   const page = readFileSync(join(out,entry),'utf8');
-   assert.ok(page.includes('href="'+theoryFinal+'"') && page.includes('href="'+finals+'"'),entry);
-  }
-  assert.ok(finalHub.includes('href="'+theoryFinal+'#practice"'));
-  assert.ok(theoryReader.includes('data-study-reader="csci3130"'));
-  const handbookPath=theoryFinal+'handbook/';
-  const handbook=readFileSync(join(out,handbookPath.slice(1),'index.html'),'utf8');
-  for(const entry of [theoryReader,finalHub])assert.ok(entry.includes(handbookPath));
-  assert.equal((handbook.match(/<table>/g)||[]).length,5);
-  const samples=['pda-balance.svg','pda-palindrome.svg','tm-pairing.svg','tm-subtract-two.svg'];
-  assert.equal((handbook.match(/class="study-figure"/g)||[]).length,7);
-  for(const fig of ['pda.svg','window.svg','tm.svg',...samples]){
-   assert.ok(handbook.includes('src="'+handbookPath+fig+'"'));
-   assert.ok(existsSync(join(out,handbookPath.slice(1),fig)));
-  }
-  for(const name of [...samples,'csci3130-cheatsheet.svg']){
-   assert.ok(handbook.includes('href="'+handbookPath+name+'" download="'+name+'"'));
-   const artwork=readFileSync(join(out,handbookPath.slice(1),name),'utf8');
-   assert.match(artwork,/<svg .*viewBox="/);
-   assert.doesNotMatch(artwork,/<(?:script|image|foreignObject)\b|(?:href|src)="/);
-  }
-  for(const id of ['machines','pumping']){
-   assert.ok(handbook.includes('id="'+id+'"') && handbook.includes('href="#'+id+'"'));
-  }
-  assert.ok(handbook.indexOf('id="machines"')>handbook.indexOf('L10 正式复习笔记'));
-  assert.ok(handbook.includes('平方上界的完整反证') && handbook.includes('任意合法分解'));
-  assert.ok(!handbook.includes('本地素材，未公开'));
-
-  const theoryChapters=theoryReader.split('<article class="chapter" id="').slice(1);
-  assert.deepEqual(theoryChapters.map(c=>[c.slice(0,3),(c.match(/class="katex"/g)||[]).length,(c.match(/<table>/g)||[]).length]),
-    [['l06',428,3],['l07',963,21],['l08',692,9],['l09',747,14],['l10',506,10]]);
-  assert.equal((theoryReader.match(/class="tablewrap"/g)||[]).length,57);
-  assert.equal((theoryReader.match(/class="unit"/g)||[]).length,113);
-  const ids=Array.from(theoryReader.matchAll(/ id="([^"]+)"/g),m=>m[1]);
-  assert.equal(new Set(ids).size,ids.length);
-  for(const [,anchor] of theoryReader.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor),anchor);
-  for(const anchor of ['practice','l06-s16','exam-2025-q2','exam-2025-q3','exam-2025-q4','exam-2025-q5','exam-2025-q6','exam-2025-q7','l10-s25'])
-    assert.ok(ids.includes(anchor) && theoryReader.includes('href="#'+anchor+'"'),anchor);
-  assert.ok(!/class="(?:original|sheetface|katex-error)"|href="[^"]*\.pdf|\/Users\/|\.md"|15 篇/.test(theoryReader));
-  const algorithmFinal = '/study/2026T1/CSCI3160/final/';
-  for(const base of [osFinal,algorithmFinal]){
-   const retired = readFileSync(join(out,base.slice(1),'archive/index.html'),'utf8');
-   assert.match(retired,/noindex,follow/);
-   assert.ok(retired.includes('href="'+base+'"'));
-   assert.ok(!finalHub.includes(base+'archive/'));
-  }
-  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3160/index.html']){
-   const entryHtml = readFileSync(join(out,entry),'utf8');
-   assert.ok(entryHtml.includes('href="'+algorithmFinal+'"') && entryHtml.includes('href="'+finals+'"'),entry);
-  }
-  const aiFinal = finals+'csci3230/';
-  for(const entry of ['study/index.html','study/2026T1/index.html','study/2026T1/CSCI3230/index.html']){
-   const entryHtml = readFileSync(join(out,entry),'utf8');
-   assert.equal((entryHtml.match(/id="final-heading"/g)||[]).length,1);
-   assert.ok(entryHtml.includes('href="'+aiFinal+'"'),entry);
-  }
-  const aiFinalReader = readFileSync(join(out,aiFinal.slice(1),'index.html'),'utf8');
-  const quickPath = aiFinal+'quick/';
-  for(const page of [finalHub,aiFinalReader]) assert.ok(page.includes('href="'+quickPath+'"'));
-  const quick = readFileSync(join(out,quickPath.slice(1),'index.html'),'utf8');
-  for(let n=1;n<=10;n++){
-   const num=String(n).padStart(2,'0');
-   assert.ok(quick.includes('id="L'+num+'"') && quick.includes(aiFinal+'#lec'+num));
-  }
-  assert.ok(quick.includes('id="search-cost"') && quick.includes('id="model-cost"'));
-  assert.doesNotMatch(quick,/ESTR|Hessian|拉格朗日|KKT|迁移学习|正交投影/);
-  for(const id of ['bfs','ucs','dfs','dls','iddfs','greedy','astar']){
-   assert.ok(quick.includes('class="topic wide algo" id="algo-'+id+'"'));
-   assert.ok(quick.includes('class="code-link" href="#algo-'+id+'"'));
-  }
-  assert.equal((quick.match(/<pre class="pseudo" aria-label=/g)||[]).length,7);
-  assert.ok(quick.indexOf('id="rnn-figure"')<quick.indexOf('id="transformer-figure"'));
-  for(const id of ['cnn','rnn','transformer']){
-   assert.ok(quick.includes('href="#'+id+'-figure"'));
-   assert.ok(quick.includes('id="'+id+'-figure"') && quick.includes('data-save="'+id+'"'));
-   assert.ok(quick.includes('id="'+id+'-wide-title"') && quick.includes('id="'+id+'-narrow-title"'));
-   assert.ok(quick.includes('aria-label="'+(id==='transformer'?'Transformer':id.toUpperCase())+' 伪代码"'));
-  }
-  assert.equal((quick.match(/class="notes"/g)||[]).length,42);
-  assert.ok((quick.match(/class="method"/g)||[]).length>=30);
-  for(const n of ['01','02','03','04','05','06','07','08','09','10']){
-   assert.ok(quick.includes('class="method" id="L'+n+'-'));
-  }
-  assert.doesNotMatch(quick,/katex-error|file:\/\/|\/Users\//);
-  for(const id of ['paperbank','sheet']){
-   assert.ok(finalHub.includes('href="'+aiFinal+'#'+id+'"'));
-   assert.ok(aiFinalReader.includes('id="'+id+'"'));
-  }
-  const hub=readFileSync(join(out,'study/2026T1/midterm/index.html'),'utf8');
-  const reviewFiles={CSCI3130:['L01-L06-期中详细复习','L01-L06-期中简略复习']};
-  for(const [course,files] of Object.entries(reviewFiles)){
-   const coursePage=readFileSync(join(out,'study/2026T1',course,'index.html'),'utf8');
-   const group=coursePage.match(/<section class="note-group"><h2>期中复习[\s\S]*?<\/section>/)?.[0];
-   assert.ok(group,course+' exposes its midterm group before the ordinary notes');
-   assert.equal((group.match(/<li>/g)||[]).length,files.length);
-   for(const name of files){
-    const target='/study/2026T1/'+course+'/'+name+'.html';
-    assert.ok(decodeURI(hub).includes('href="'+target+'"'));
-    assert.ok(decodeURI(group).includes('href="'+target+'"'));
-    assert.match(readFileSync(join(out,'study/2026T1',course,name+'.html'),'utf8'),/<article>/);
+ t.after(()=>rmSync(out,{recursive:true,force:true}));
+ const metrics=buildStudy(out);
+ const read=name=>readFileSync(join(out,name,name.endsWith('/')?'index.html':''),'utf8');
+ const src=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+ const nginx=src('../docker/site.conf');
+ assert.equal(metrics.documents,13);assert.equal(metrics.moved,292);
+ const indexes={},allIds={};
+ for(const [course,route] of Object.entries(guidePaths)){
+  await t.test(course+' full question bank and chapter index',()=>{
+   const details=metrics.guides[course], {formulas,...values}=details;
+   assert.deepEqual(values,stats[course]);
+   assert.ok(formulas>1500,course+' typeset math');
+   const html=read(route),dir=read(prefix+course+'/');
+   indexes[course]=dir;
+   allIds[course]=new Set();
+   checkReader(html,dir,route,course,allIds[course]);
+   if(course==='CSCI3150'){
+    const mirror=origin+'/csci3150/questions/';
+    assert.ok(html.replaceAll(origin+route,mirror)===read('/csci3150/questions/'),'both OS readers use one source and their own canonical');
    }
-  }
-  assert.ok(hub.includes(algorithmFinal+"#L00A"));
-  assert.doesNotMatch(hub,/CSCI3150|CSCI3230|模拟卷/);
-  for(const entry of ['study/index.html','study/2026T1/index.html'])assert.match(readFileSync(join(out,entry),'utf8'),/href="\/study\/2026T1\/midterm\/"/);
-  const redirects=JSON.parse(readFileSync(new URL('./study-redirects.json',import.meta.url),'utf8'));
-  const nginx=readFileSync(new URL('../docker/site.conf',import.meta.url),'utf8');
-  const course3160=decodeURI(readFileSync(join(out,'study/2026T1/CSCI3160/index.html'),'utf8'));
-  for(const old of ['study/csci3150-neo','study/csci3230-neo','study/2026T1/CSCI3150/handbook','study/2026T1/CSCI3160/quiz3']){
-   assert.equal(existsSync(join(out,old)),false,old);
-  }
-  const guides=[osFinal,algorithmFinal].map(url=>{
-   assert.ok(finalHub.includes('href="'+url+'"'));
-   const page=readFileSync(join(out,url.slice(1),'index.html'),'utf8');
-   assert.ok(page.includes('rel="canonical" href="https://vincejiang.com'+url+'"'));
-   assert.ok(page.includes('href="'+url+'lectures/"'));
-   assert.ok(page.includes('href="/study/"'));
-   assert.doesNotMatch(page,/href="[^"]*\.md|data:image|\/Users\/|file:\/\/|mailto:|原卷影像|扫描件|katex-error/);
-   return page;
   });
-  assert.equal((guides[0].match(/class="pastrow"/g)||[]).length,22);
-  assert.equal((guides[0].match(/class="problem"/g)||[]).length,94);
-  assert.equal((guides[1].match(/class="card /g)||[]).length,101);
-  assert.equal((guides[1].match(/class="prose ask18"/g)||[]).length,101);
-  assert.equal((guides[1].match(/class="dp7chapter"/g)||[]).length,8);
-  assert.equal((guides[1].match(/class="ac6" id="algo/g)||[]).length,25);
-  for (const hash of ['recover','cost']) {
-    assert.ok(finalHub.includes('href="'+algorithmFinal+'#'+hash+'"'));
-    assert.ok(guides[1].includes('id="'+hash+'"'));
+ }
+ await t.test('shelves, appearance, course navigation and diagrams',()=>{
+  for(const route of ['/study/',prefix,prefix+'final/']){
+   const html=read(route);
+   assert.ok(html.indexOf('vince-study-theme')>0&&html.indexOf('vince-study-theme')<html.indexOf('rel="stylesheet"'));
+   assert.match(html,/id="study-theme" aria-label="Study 外观"/);
+   for(const name of ['study.css','study.js','study-appearance.css'])assert.match(html,new RegExp(name+'\\?v=[a-f0-9]{12}'));
+   assert.equal(count(html,'class="guideCover '),4);
+   for(const [code,path] of Object.entries(guidePaths))contains(html,['href="'+path+'"','href="'+path+'#exam"','href="'+prefix+code+'/"'],route);
+   if(route.endsWith('final/'))assert.equal(count(html,'限时练习"'),30);
+   else contains(html,['href="'+prefix+'GENA2122/"','href="'+prefix+'midterm/"','href="'+prefix+'final/"'],route);
   }
-  const standalone=readFileSync(join(out,'csci3150/questions/index.html'),'utf8');
-  assert.equal(standalone.replace('vincejiang.com/csci3150/questions/', 'vincejiang.com'+osFinal),guides[0]);
-  const editions = [osFinal+'lectures/',osFinal+'papers/',osFinal+'handbook/',algorithmFinal+'lectures/',algorithmFinal+'special/',algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
-   assert.ok(finalHub.includes('href="'+url+'"'),url);
-   const html = readFileSync(join(out,url.slice(1),'index.html'),'utf8');
-   assert.ok(html.includes('href="'+url+'" aria-current="page"'),url);
-   assert.doesNotMatch(html,/href="[^"]*\.md|data:image|\/Users\/|file:\/\//);
-   return html;
-  });
-  for(const page of [...editions,...guides,theoryReader,quick,aiFinalReader]){
-   assert.equal((page.match(/id="study-theme"/g)||[]).length,1);
-   assert.equal((page.match(/const key = 'vince-study-theme'/g)||[]).length,1);
-   assert.ok(page.indexOf('vince-study-theme')<page.indexOf('<style'));
-   assert.match(page,/study-appearance\.css\?v=[a-f0-9]{12}/);
+  for(const rel of ['','files/','tlb/','concurrency/','sync/','guide/']){
+   const html=read('/csci3150/'+rel);
+   contains(html,['class="osWeb"','href="'+guidePaths.CSCI3150+'"','id="study-theme"'],'/csci3150/'+rel);
+   if(!rel)contains(html,['88 组历年真题','102 道 AI 自编专项','href="./questions/"'],'OS home');
   }
-  for(const [index,count] of [[0,16],[1,16],[2,16],[3,22],[5,22],[6,22]]){
-   assert.equal((editions[index].match(/<article id="L/g)||[]).length,count);
+  const handbook=guidePaths.CSCI3130+'handbook/';
+  for(const f of ['pda','window','tm','pda-balance','pda-palindrome','tm-pairing','tm-subtract-two','csci3130-cheatsheet']){
+   const art=read(handbook+f+'.svg');
+   assert.ok(/<svg .*viewBox=/.test(art)&&!/<(?:script|image|foreignObject)\b|(?:href|src)="(?!#)/.test(art),f);
+   for(const [,id] of art.matchAll(/href="#([^"]+)"/g))assert.ok(art.includes('id="'+id+'"'),id);
   }
-  for(const [index,chapters,parts,pieces,aliases] of [[0,16,19,27,114],[3,22,0,22,84]]){
-   const html=editions[index];
-   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
-   assert.equal(ids.length,new Set(ids).size,'unique book targets');
-   assert.equal((html.match(/<details class="local">/g)||[]).length,chapters);
-   assert.equal((html.match(/class="piece" id="L\d+-P\d+"/g)||[]).length,parts);
-   assert.equal((html.match(/class="piece"/g)||[]).length,pieces);
-   assert.equal((html.match(/class="jump"/g)||[]).length,index===0?843:411);
-   assert.match(html,/:root\{--paper:var\(--study-canvas,#ffffff\);/);
-   assert.match(html,/:root\[data-theme=dark\]\{--paper:var\(--study-canvas,#000000\);/);
-   assert.doesNotMatch(html,/\bhref="\.\.\/|原件|SHB \d+|（p\.\d+|来源与证据|档位|按页码|OSMath\d+End|:::(counter|blocks|binary|lcs|centers|answer|end)|katex-error/);
-   if(index===0){
-    assert.equal((html.match(/class="katex"/g)||[]).length,637);
-    assert.equal((html.match(/<table>/g)||[]).length,134);
-    assert.equal((html.match(/<pre tabindex="0">/g)||[]).length,146);
-    assert.ok(ids.includes('sfs-lab') && ids.includes('counter-lab'));
-   } else {
-    assert.ok(ids.includes('binary-lab') && ids.includes('lcs-lab') && ids.includes('center-lab'));
-    assert.ok((html.match(/class="katex"/g)||[]).length>5000);
-    assert.ok((html.match(/<table>/g)||[]).length>=60);
-    assert.ok((html.match(/<pre tabindex="0">/g)||[]).length>=24);
-    assert.match(html,/L15 为 Johnson 选读/);
-    assert.match(html,/专项精解/);
-   }
-   assert.equal((html.match(/class="jump" id="L\d+[AB]?-\d+"/g)||[]).length,aliases);
-   for(const [,target] of html.matchAll(/href="#([^"]+)"/g)){
-    assert.ok(ids.includes(target),'missing book target '+target);
-   }
-   for(const [,id,body] of html.matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
-    assert.ok(body.includes('data-piece="'+id) && body.includes('<h4 id="'+id+'-'),id);
-    for(const book of ['papers','handbook']){
-     assert.ok(body.includes('href="'+(index===0?osFinal:algorithmFinal)+book+'/#'+id+'"'),id);
-    }
-    assert.ok(body.includes('class="jump" id="'+id+'-p'),id);
-    if(index===3){
-     assert.equal(body.includes('<details class="quiz">'),Number(id.slice(1))>=11,id);
-     assert.ok(body.includes('id="'+id+'-a1"')&&body.includes('id="'+id+'-r-a1"'),id);
-     for(const [,alias] of body.matchAll(/class="jump" id="([^"]+)"/g))assert.ok(alias.startsWith(id+'-'),alias);
-    }
-   }
-   assert.doesNotMatch(html,/未核-隐藏|mailto:|[\w.-]+@[\w.-]+\.[A-Za-z]+|\.md\)|\.\.\/课件/);
-  }
-  assert.match(editions[0],/两条目录项找到了同一个 inode/);
-  assert.match(editions[0],/调换两者的顺序不会影响后面的人/);
-  assert.ok(editions[0].includes('id="L08-P1-先学会给一个作业计时"'));
-  assert.ok(editions[0].includes('id="L04-硬链接给同一个对象添一个名字"'));
-  assert.doesNotMatch(editions[0],/:::(counter|blocks)|katex-error/);
-  for (const [,key,body] of editions[0].matchAll(/data-piece="(L\d+(?:-P\d+)?)">([\s\S]*?)<\/section>/g)) {
-    assert.ok(body.includes('<h4 id="'+key+'-') && body.includes('<p>'),key);
-    for(const [,alias] of body.matchAll(/class="jump" id="([^"]+)"/g)){
-      // Older numbered links predate the split into individual parts.
-      const scope=/^L\d+-(?:p)?\d+$/.test(alias)?key.slice(0,3):key;
-      assert.ok(alias.startsWith(scope+'-'),alias);
-    }
-  }
-  assert.match(editions[3],/两次搜索都从方案甲出发/);
-  assert.match(editions[3],/id="L00B-二分查找为什么敢一次放弃半边"/);
-  assert.equal((editions[3].match(/<details class="quiz">/g)||[]).length,10);
-  for(const index of [1,6]){
-   for(const [,id,body] of editions[index].matchAll(/<article id="(L\d+[AB]?)">([\s\S]*?)<\/article>/g)){
-    assert.deepEqual([...body.matchAll(/<h3 [^>]*>(\d+) · /g)].map(m=>m[1]),['1','2'],id);
-   }
-  }
-  const specialIds=editions[4].match(/>Sp\d+b? · Q\d+/g)||[];
-  assert.equal(specialIds.length,73);
-  assert.equal(new Set(specialIds).size,73);
-  assert.equal(new Set(specialIds.map(id=>id.split(' ')[0])).size,15);
-  for(const page of editions){
-   assert.doesNotMatch(page.replace(/<code[^>]*>[\s\S]*?<\/code>/g,''),/\*\*|katex-error/);
-  }
-  assert.ok(course3160.includes(algorithmFinal+'#L20'));
-  assert.ok(course3160.includes(algorithmFinal+'special/'));
-  for(const [old,destination] of Object.entries(redirects)){
-   const catalog=readFileSync(join(out,'study/2026T1',old.split('/')[0],'index.html'),'utf8');
-   const [key,fragment]=destination.split('#');
-   const oldUrl='/study/2026T1/'+old.replace(/\.md$/,'.html');
-   const target=key.startsWith('/study/')?key:'/study/2026T1/'+key.replace(/\.md$/,'.html');
-   const page=readFileSync(join(out,oldUrl.slice(1)),'utf8');
-   assert.match(page,/noindex,follow/);assert.doesNotMatch(page,/<article>/);
-   assert.ok(decodeURI(page).includes('href="'+target+(fragment?'#'+fragment:'')+'"'));
-   assert.ok(!decodeURI(catalog).includes('href="'+oldUrl+'"'),'retired URL absent from catalog');
-   assert.ok(nginx.includes('location = "'+oldUrl+'" { return 301 "'+encodeURI(target)+'$is_args$args'+(fragment?'#'+encodeURIComponent(fragment):'')+'"; }'),'exact 301 preserves query and destination');
-  }
-  const aiCatalog=readFileSync(join(out,'study/2026T1/CSCI3230/index.html'),'utf8');
-  assert.doesNotMatch(aiCatalog,/ESTR|拓展阅读/);
-  for(let i=1;i<=12;i++){
-   const id='lec'+String(i).padStart(2,'0');
-   assert.ok(aiCatalog.includes(aiFinal+'#'+id));
-  }
-  const aiTutorial=readFileSync(join(out,'study/2026T1/CSCI3230/T03-支持向量机实践.html'),'utf8');
-  assert.ok(aiTutorial.includes('href="/study/2026T1/final/csci3230/#lec04"'));
-  const retired=readFileSync(join(out,'study/2026T1/CSCI3130/L00-L06-期中全面复习.html'),'utf8');
-  assert.match(retired,/noindex,follow/);
-  assert.ok(decodeURI(retired).includes('url=/study/2026T1/CSCI3130/L01-L06-期中详细复习.html'));
-  assert.doesNotMatch(retired,/<article>/);
-  for(const course of Object.keys(reviewFiles).concat(['CSCI3150','CSCI3230','GENA2122'])){
-   assert.doesNotMatch(readFileSync(join(out,'study/2026T1',course,'index.html'),'utf8'),/作业与题解/);
-  }
+  contains(read(prefix+'midterm/'),['#midterm','#midReview','#outline00A','#pairs00B'],'midterm');
   for(const key of ['CSCI3130/HW05-2026T1-完整解析','CSCI3230/HW01-2026T1-分级提示','CSCI3160/exercise/Ex01-随机算法与期望分析']){
-   assert.throws(()=>readFileSync(join(out,'study/2026T1',key+'.html')), {code:'ENOENT'});
+   assert.equal(existsSync(join(out,prefix,key+'.html')),false);
   }
- } finally {rmSync(out,{recursive:true,force:true});}
+ });
+ await t.test('legacy lecture URLs, section fragments and retired downloads',()=>{
+  const redirects=JSON.parse(src('./study-redirects.json'));
+  assert.equal(Object.keys(redirects).length,280);
+  assert.equal(Object.keys(articleRoutes).length,82);
+  assert.equal(metrics.articleAnchors,1653);
+  const seen=new Set();
+  for(const [key,to] of Object.entries(redirects)){
+   const url=prefix+key.replace(/\.md$/,'.html');
+   const code=key.split('/')[0],page=read(url);
+   const [base,id]=to.split('#');
+   assert.equal(base,guidePaths[code]);assert.ok(allIds[code].has(id),url);
+   contains(page,['noindex,follow','location.search','location.replace(','rel="canonical" href="'+origin+base+'"','href="'+to+'"'],url);
+   assert.ok(!page.includes('<article>')&&!indexes[code].includes('href="'+url+'"'));
+   const block='location = "'+url+'"';
+   if(articleRoutes[url]){
+    seen.add(url);
+    assert.ok(!nginx.includes(block),'a 301 would lose section bookmarks for '+url);
+    const links=JSON.parse(page.match(/const map=(\{.*?\});let key=/)[1]);
+    assert.deepEqual(links,articleRoutes[url]);
+    for(const dest of Object.values(links))assert.ok(allIds[code].has(dest),url+' → '+dest);
+   }else assert.ok(nginx.includes(block+' { return 301 "'+base+'$is_args$args#'+id+'"; }'),url+' 301');
+  }
+  assert.equal(seen.size,Object.keys(articleRoutes).length);
+  const former={CSCI3130:['handbook'],CSCI3150:['handbook','lectures','papers','archive'],
+   CSCI3160:['handbook','lectures','papers','special','archive'],CSCI3230:['quick','papers']};
+  for(const [code,names] of Object.entries(former))for(const folder of names){
+   const route=guidePaths[code],html=read(route+folder+'/');
+   contains(html,['noindex,follow','decodeURIComponent(location.hash','location.search','rel="canonical" href="'+origin+route+'"'],code+' '+folder);
+   const map=JSON.parse(html.match(/const map=(\{.*?\});let key=/)[1]);
+   for(const to of Object.values(map))assert.ok(allIds[code].has(to),folder+' '+to);
+  }
+  for(const num of ['3150','3160']){
+   const url='/assets/study/csci'+num+'-review.pdf';
+   assert.ok(nginx.includes('location = '+url+' { return 301 "'+guidePaths['CSCI'+num]+'$is_args$args#outline00'));
+   assert.equal(existsSync(join(out,url)),false);
+  }
+ });
 });
+
 
 test('hint disclosures are nested, closed by default, and preserve math and checked links', () => {
  const text='# 提示版\n\n## Q1a\n\n:::hint 提示 1 · 切入点\n\n先想概念。\n\n:::hint 提示 2 · 关键关系\n\n$x^2$\n\n:::hint 提示 3 · 自检\n\n[回题目](#q1a)\n\n:::endhint\n:::endhint\n:::endhint\n\n:::hint 查看完整解析前确认\n\n[确认查看](答案.md)\n\n:::endhint';

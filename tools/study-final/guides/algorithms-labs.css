@@ -1,0 +1,76 @@
+/* An overview must show both ends of every edge. The second zoom level
+   uses the original reader's scrollable high-resolution canvas. */
+@media screen {
+  #atlas17:not(.wider) .atlasbody .svgwrap>svg[role=img] {
+    display:block;
+    width:100%;
+    height:auto;
+    min-width:0;
+    max-height:max(220px,calc(94dvh - 250px));
+    margin-inline:auto;
+  }
+  #shell .vector.examGraph .svgwrap:not(.allwidth)>svg[role=img],
+  #compareText .vector.examGraph .svgwrap:not(.allwidth)>svg[role=img] {min-width:0}
+  #profile .topicStats th:not(:first-child) {white-space:nowrap}
+  #profile .topicStats thead span {display:block;font:inherit;font-size:.87em}
+  #profile .topicStats table {min-width:320px}
+  #profile .topicStats tbody th:first-child {min-width:5.1em}
+  .inputEdges {margin:.5em 0}
+  .inputEdges summary {color:var(--s-accent);cursor:pointer;min-height:40px;padding-block:.4em}
+  .inputEdges p {font-variant-numeric:tabular-nums;line-height:1.85}
+}
+
+/* The three in-chapter controls use the same text and diagram tones as the book. */
+#shell .algoLab .widget {
+  --color:var(--s-fig-focus-ink);
+  --ink:var(--text);
+  --dim:var(--secondary);
+  --ochre:var(--s-fig-trial-line);
+  padding:clamp(9px,2vw,20px);
+  border:var(--thin);
+  margin:1em 0;
+}
+.algoLab :is(.widget-head,.trace-controls) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.algoLab .widget-head {
+  justify-content:space-between;
+  margin-bottom:1em;
+  font-weight:650;
+}
+.algoLab .trace-controls {margin-top:12px}
+.algoLab .step {margin-top:12px;line-height:1.6}
+.algoLab :is(button,select) {
+  min-height:40px;
+  font:inherit;
+  font-size:clamp(14px,1em,17px);
+  padding:4px 10px;
+  color:var(--text);
+  background:var(--paper);
+  border:1px solid var(--hair);
+  border-radius:4px;
+  cursor:pointer;
+}
+.algoLab button:disabled {cursor:default;opacity:.48}
+.algoLab button:not(:disabled):hover,.algoLab button[aria-pressed=true] {background:var(--s-fig-focus-fill);border-color:var(--s-fig-focus-line);color:var(--color)}
+.algoLab :is(.array,.matrix) {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;font:600 clamp(13px,1em,18px)/1.7 ui-monospace,monospace;text-align:center}
+.algoLab :is(.array,.matrix) span {background:var(--s-fig-quiet-fill);border-radius:3px;padding:3px 0}
+.algoLab .array small {display:block;font:400 11px/1.5 ui-monospace,monospace;color:var(--secondary)}
+.algoLab .array .out {opacity:.45}
+.algoLab .matrix .label {background:none;color:var(--secondary)}
+.algoLab .matrix .trail-cell {background:var(--s-fig-link-fill);color:var(--s-fig-link-ink)}
+.algoLab .matrix .option {outline:1.5px dashed var(--accent);outline-offset:-2px}
+.algoLab :is(.matrix,.array) .here {background:var(--color);color:var(--paper)}
+.algoLab .array .here small {color:inherit}
+#center-lab svg {display:block;width:100%;margin-top:16px;background:var(--paper)}
+#center-lab svg text {font:600 7px system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:1.2px}
+#center-lab .worst {font-weight:650;background:var(--s-fig-trial-fill);color:var(--s-fig-trial-ink)}
+#center-lab .distanceTable {margin-top:1em}
+#center-lab th,#center-lab td {white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:500px) {
+  .algoLab :is(button,select) {font-size:16px;padding-inline:7px;min-height:44px}
+  .algoLab :is(.array,.matrix) {font-size:15px;gap:2px}
+}
