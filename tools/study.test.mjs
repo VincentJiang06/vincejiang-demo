@@ -176,14 +176,35 @@ test('generated study pages version their UI assets so updated styles reach retu
   for(const old of ['study/csci3150-neo','study/csci3230-neo','study/2026T1/CSCI3150/handbook','study/2026T1/CSCI3160/quiz3']){
    assert.equal(existsSync(join(out,old)),false,old);
   }
-  const editions = [osFinal,osFinal+'papers/',osFinal+'handbook/',algorithmFinal,algorithmFinal+'special/',algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
+  const guides=[osFinal,algorithmFinal].map(url=>{
+   assert.ok(finalHub.includes('href="'+url+'"'));
+   const page=readFileSync(join(out,url.slice(1),'index.html'),'utf8');
+   assert.ok(page.includes('rel="canonical" href="https://vincejiang.com'+url+'"'));
+   assert.ok(page.includes('href="'+url+'lectures/"'));
+   assert.ok(page.includes('href="/study/"'));
+   assert.doesNotMatch(page,/href="[^"]*\.md|data:image|\/Users\/|file:\/\/|mailto:|原卷影像|扫描件|katex-error/);
+   return page;
+  });
+  assert.equal((guides[0].match(/class="pastrow"/g)||[]).length,22);
+  assert.equal((guides[0].match(/class="problem"/g)||[]).length,94);
+  assert.equal((guides[1].match(/class="card /g)||[]).length,101);
+  assert.equal((guides[1].match(/class="prose ask18"/g)||[]).length,101);
+  assert.equal((guides[1].match(/class="dp7chapter"/g)||[]).length,8);
+  assert.equal((guides[1].match(/class="ac6" id="algo/g)||[]).length,25);
+  for (const hash of ['recover','cost']) {
+    assert.ok(finalHub.includes('href="'+algorithmFinal+'#'+hash+'"'));
+    assert.ok(guides[1].includes('id="'+hash+'"'));
+  }
+  const standalone=readFileSync(join(out,'csci3150/questions/index.html'),'utf8');
+  assert.equal(standalone.replace('vincejiang.com/csci3150/questions/', 'vincejiang.com'+osFinal),guides[0]);
+  const editions = [osFinal+'lectures/',osFinal+'papers/',osFinal+'handbook/',algorithmFinal+'lectures/',algorithmFinal+'special/',algorithmFinal+'handbook/',algorithmFinal+'papers/'].map(url=>{
    assert.ok(finalHub.includes('href="'+url+'"'),url);
    const html = readFileSync(join(out,url.slice(1),'index.html'),'utf8');
    assert.ok(html.includes('href="'+url+'" aria-current="page"'),url);
    assert.doesNotMatch(html,/href="[^"]*\.md|data:image|\/Users\/|file:\/\//);
    return html;
   });
-  for(const page of [...editions,theoryReader,quick,aiFinalReader]){
+  for(const page of [...editions,...guides,theoryReader,quick,aiFinalReader]){
    assert.equal((page.match(/id="study-theme"/g)||[]).length,1);
    assert.equal((page.match(/const key = 'vince-study-theme'/g)||[]).length,1);
    assert.ok(page.indexOf('vince-study-theme')<page.indexOf('<style'));

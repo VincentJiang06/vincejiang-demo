@@ -1,0 +1,105 @@
+/* Browser navigation for the public study readers. */
+.studyReturn,.osWeb{display:flex;flex-wrap:wrap;align-items:center;gap:0 15px;font:600 14px/1.45 system-ui,sans-serif}
+.studyReturn{padding:0 6px 7px;margin-bottom:10px;border-bottom:1px solid var(--divider,var(--hair));color:var(--tone,var(--sage))}
+.studyReturn a,.osWeb a{display:inline-flex;align-items:center;min-height:38px;color:inherit;text-decoration:none}
+.studyReturn a:hover,.osWeb a:hover{text-decoration:underline;text-underline-offset:4px}
+#sheet .studyReturn{margin-inline:12px}
+#sheet .studyReturn a{min-height:44px}
+[data-course=CSCI3150] .study-appearance{color:var(--sage);min-height:36px}
+[data-course=CSCI3150] .study-appearance #study-theme{padding:0;min-width:0}
+@media screen and (max-width:1230px){
+ [data-course=CSCI3150] .study-appearance{width:35px;height:36px;padding:0;justify-content:center}
+ [data-course=CSCI3150] .study-appearance #study-theme{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+}
+@media screen and (max-width:1080px){
+ [data-course=CSCI3150] .logo small{display:none}
+ [data-course=CSCI3150] .topline{gap:6px;padding-inline:10px}
+ [data-course=CSCI3150] .modes{gap:11px}
+ [data-course=CSCI3150] .actions{gap:3px}
+}
+@media screen and (max-width:805px){
+ [data-course=CSCI3150] .logo .lineicon{display:none}
+ [data-course=CSCI3150] .modes{gap:4px}
+ [data-course=CSCI3150] .actions button{padding-inline:5px}
+ [data-course=CSCI3150] .switch17 select{padding-inline:4px 18px}
+ [data-course=CSCI3150] .switch17 .icon{right:2px}
+}
+@media screen and (max-width:720px){
+ [data-course=CSCI3150] .topline{gap:0;padding-inline:6px}
+ [data-course=CSCI3150] .menubtn{margin-right:0}
+ [data-course=CSCI3150] .modes{gap:0}
+ [data-course=CSCI3150] .modes button{padding-inline:2px;font-size:clamp(12px,3.65vw,14px)}
+ [data-course=CSCI3150] .actions{gap:0}
+ [data-course=CSCI3150] .actions button{padding-inline:5px}
+ [data-course=CSCI3150] .logo{min-height:54px;font-size:16px}
+ [data-course=CSCI3150] .switch17 select{font-size:13px}
+}
+@media screen and (max-width:360px){
+ [data-course=CSCI3150] .actions button{padding-inline:3px}
+ [data-course=CSCI3150] .logo{font-size:14px}
+ [data-course=CSCI3150] .menubtn{padding:5px}
+}
+.osWeb{color:#076557;max-width:1060px;margin:0 auto;padding:8px 12px;gap:0 18px}
+.osWeb .study-appearance{margin-left:auto}
+.osPlate{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+.osPlate svg{min-width:880px}
+[data-os-page=guide] article svg{background:white}
+[data-os-page=guide] .osWeb{max-width:unset}
+[data-os-page]:not([data-os-page=guide]) body{padding-inline:10px}
+@media screen and (max-width:1120px){
+ [data-os-page=guide] body{min-width:0}
+ [data-os-page=guide] main{margin:0;min-width:0}
+ [data-os-page=guide] aside{position:static;width:100%;box-sizing:border-box;padding:4px 8px}
+ [data-os-page=guide] aside :is(.label,.sidefoot,.brand){display:none!important}
+ #rail{display:flex;overflow-x:auto}
+ #rail button{flex-shrink:0;width:auto;font-size:14px}
+ [data-os-page=guide] header{height:auto;flex-wrap:wrap;padding:7px}
+ [data-os-page=guide] header nav{flex-basis:100%;overflow:auto}
+ [data-os-page=guide] header input{min-width:110px;max-width:100%;width:125px;flex:1}
+ [data-os-page=guide] :is(.lead,.row,.replay,.tail,.jump,.bar){flex-wrap:wrap;gap:6px}
+ [data-os-page=guide] article{padding:10px;max-width:100%;overflow:auto}
+ [data-os-page=guide] #page{padding:10px 0;overflow-wrap:anywhere}
+ [data-os-page=guide] #page h1{font-size:24px}
+ [data-os-page=guide] #stage svg{min-width:760px}
+ [data-os-page=guide] #stage{overflow:auto}
+ [data-os-page=guide]{scroll-padding-top:125px}
+}
+@media(max-width:600px){
+ .osWeb{padding:4px 2px;gap:0 10px;font-size:13px}
+ [data-os-page=home] header{flex-wrap:wrap;gap:8px}
+ [data-os-page=home] .topics a{min-width:0}
+ [data-os-page=guide] header button{padding:6px 4px}
+}
+@media screen{
+ [data-os-page][data-theme=dark]{color-scheme:dark}
+ [data-os-page][data-theme=dark] body{background:#0c1822;color:#e4eef5}
+ [data-os-page][data-theme=dark] :is(header,footer,.topics p,.topics a,.osWeb,.lead,.row,article,.replay,dialog,.bar,figcaption,summary,.ask,small,h1,h2,h3,strong){color:#deebf4}
+ [data-os-page][data-theme=dark] :is(a:not(.top a,.topics a),summary,.mono,.topics b,header b){color:#84e4c8}
+ [data-os-page][data-theme=dark] :is(header,.topics a,article,dialog,.bar,.replay,.ask,input,nav:not(.osWeb)){background:#152737;border-color:#365065}
+ [data-os-page][data-theme=dark] :is(button:hover,button.on,header button.on,button.active,summary:hover){background:#19483e;color:#a1f3dc}
+ [data-os-page][data-theme=dark] :is(.osPlate svg,#stage svg){background:white;color:#152c3a}
+}
+@media screen{
+ html[data-course=CSCI3160][data-theme]{--paper:var(--s-review-paper)}
+ html[data-course][data-theme] body{background:var(--base)}
+ [data-course=CSCI3150] .osRelated{display:inline-flex;align-items:center;font-size:15px;font-weight:600;min-height:40px}
+ [data-os-page] .osWeb{position:static;background:transparent}
+ [data-os-page] .osWeb a{padding:0;background:transparent}
+ [data-os-page] .osWeb a:hover{background:transparent}
+ [data-os-page=guide][data-theme=dark] :is(.lead,.tail,.jump,.bar,.replay) button,
+ [data-os-page][data-theme=dark] nav:not(.osWeb) a{background:#234258;color:#e7f6ff;border-color:#47667c}
+ [data-os-page][data-theme=dark] nav:not(.osWeb) a.on,
+ [data-os-page][data-theme=dark] nav:not(.osWeb) a:hover{background:#8ce7ce;color:#0a2d2a}
+ [data-os-page=guide][data-theme=dark] #rail button :first-child,
+ [data-os-page=guide][data-theme=dark] article .mono{color:#8ce7ce}
+ [data-os-page=guide][data-theme=dark] ::placeholder{color:#becfdb}
+ [data-os-page=guide][data-theme=dark] :is(#search,#list,.match,.bar,.replay span){color:#d8e7f1}
+ [data-os-page] .osPlate{scrollbar-color:#599d94 #d3e0e5}
+}
+@media screen and (max-width:760px){
+ [data-os-page] body>nav:not(.osWeb){flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+ [data-os-page] .osPlate::before{content:"左右滑动查看完整图解";display:block;font:14px/2 system-ui;position:sticky;left:0}
+ [data-os-page=guide] #page .lead:after{content:"轻触图解放大，左右滑动查看细节";font-size:14px}
+ [data-os-page]:is([data-os-page=files],[data-os-page=tlb]) h1{font-size:24px;line-height:1.4}
+}
+@media print{.studyReturn,.osWeb{display:none!important}.osPlate svg{min-width:0}}

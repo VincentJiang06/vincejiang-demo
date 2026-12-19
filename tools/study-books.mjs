@@ -37,7 +37,7 @@ export function makeBooks(code,offline=false){
   const get=name=>readFileSync(join(root,name),'utf8').trim();
   const isOS=code==='3150',subject=isOS?'操作系统':'算法设计与分析';
   const kinds=isOS?['learn','papers','handbook']:Object.keys(labels);
-  const path=k=>offline?files[k]+'.html':routes[code]+(k==='learn'?'':k+'/');
+  const path=k=>offline?files[k]+'.html':routes[code]+(k==='learn'?'lectures/':k+'/');
   const link=(k,id='')=>path(k)+(id?'#'+id:'');
   const courses=names.filter(f=>/^L\d/.test(f)).map(f=>{
     const source=get(f),id=lesson(f);

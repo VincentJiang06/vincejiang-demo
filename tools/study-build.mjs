@@ -9,6 +9,7 @@ import {handbookSamples} from './study-final/handbook3130/samples.mjs';
 import {renderPaperGuide} from './study-final/papers3230/reader.mjs';
 import {renderQuickReview} from './study-final/quick3230.mjs';
 import {appearanceControl, appearanceStyle, themeReader, themeRedirect} from './study-appearance.mjs';
+import {reviewReaders,writeOsWeb} from './study-guides.mjs';
 import {makeBooks} from './study-books.mjs';
 import {metadata} from './seo.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -21,19 +22,24 @@ const osFinalPath = FINAL_PATH + 'csci3150/';
 const aiFinalPath = FINAL_PATH + 'csci3230/';
 const algorithmsFinalPath = BASE + 'CSCI3160/final/';
 const algorithmsFinalTitle = '算法设计与分析 · 期末复习专栏';
-const algorithmsFinalDescription = '逐讲核对算法和证明，用 Handbook 回顾适用条件，再按讲次或年份重做期末、期中和小测题。';
+const algorithmsFinalDescription = '先读英文原题，再按需展开中文翻译、提示和双语图解。逐讲精讲包含 Python 示例、算法伪代码与分步演算。';
 const finalReviewBooks = [
   {course: 'CSCI3130', href: theoryFinalPath, title: '计算理论期末复习笔记', scope: 'L06–L10 五讲详解、核心考点与历年真题'},
-  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '16 讲共 27 篇精讲、32 个真题练习与考前手册'},
-  {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '22 讲独立精讲、44 个真题练习、73 道专项题与考前手册'},
+  {course: 'CSCI3150', href: osFinalPath, title: '操作系统期末复习笔记', scope: '16 讲全题精讲、22 个期末真题选段与 94 道原创题'},
+  {course: 'CSCI3160', href: algorithmsFinalPath, title: '算法设计与分析期末复习笔记', scope: '22 讲全题精讲、2022–2024 年 28 道真题与 73 道专项题'},
   {course: 'CSCI3230', href: aiFinalPath, title: '人工智能期末复习笔记', scope: 'L01–L13 逐讲推导、历年试题讲解与两面速查'}
 ];
 const courseReviewLinks = {
   CSCI3150: [
+    ['/csci3150/', '图解目录', '全课图解速查与文件系统、页表和并发专题。'],
+    [osFinalPath+'lectures/', '分篇阅读', '按主题连读 16 讲，共 27 篇。'],
     [osFinalPath+'papers/', '真题分讲', '按讲次练习调度、内存、文件与并发。'],
     [osFinalPath+'handbook/', '考前 Handbook', '公式、边界与解题顺序，附 PDF。']
   ],
   CSCI3160: [
+    [algorithmsFinalPath+'#recover', 'DP 最优解与方案恢复', '记录决策、回溯路径和构造最优树。'],
+    [algorithmsFinalPath+'#cost', '时间复杂度怎么算', '从循环、递归到图算法。'],
+    [algorithmsFinalPath+'lectures/', '分篇阅读', '按主题连读 22 讲。'],
     [algorithmsFinalPath+'handbook/', '考前 Handbook', '按讲查找公式与证明，附 PDF。'],
     [algorithmsFinalPath+'special/', 'Special Exercises', '15 份练习单，按讲次查找 73 道题的完整推导。'],
     [algorithmsFinalPath+'papers/', '按讲刷题', '按讲次、试卷和题号查找例题与推导。']
@@ -58,7 +64,9 @@ const finalReviewHub = `<main id="main" class="landing">
   <section class="note-group"><h2>CSCI3150 · 操作系统</h2>
     <p>从一次系统调用串起进程、调度、内存、文件系统与并发，再用历年试题和闭卷练习检验推导。</p>
     <ul class="note-list midterm-docs">
-      <li><a href="${osFinalPath}"><strong>逐讲精讲</strong><span>L00–L15 共 27 篇，按主题查找推导，动手推演线程切换与文件读取。</span></a></li>
+      <li><a href="${osFinalPath}"><strong>全题精讲</strong><span>L00–L15，22 个期末真题选段、94 道原创题、中英解答与限时卷。</span></a></li>
+      <li><a href="/csci3150/"><strong>全课图解速查与专题</strong><span>文件系统、TLB 与多级页表、同步机制和并发。</span></a></li>
+      <li><a href="${osFinalPath}lectures/"><strong>分篇阅读</strong><span>27 篇主题讲解，含线程与文件交互算例。</span></a></li>
       <li><a href="${osFinalPath}papers/"><strong>真题分讲</strong><span>每讲两个真题练习，逐步核对过程和答案。</span></a></li>
       <li><a href="${osFinalPath}handbook/"><strong>考前 Handbook</strong><span>考前核对公式和判断条件。</span></a></li>
 
@@ -68,7 +76,10 @@ const finalReviewHub = `<main id="main" class="landing">
   </section>
   <section class="note-group"><h2>CSCI3160 · 算法设计与分析</h2><p>${algorithmsFinalDescription}</p>
     <ul class="note-list midterm-docs">
-      <li><a href="${algorithmsFinalPath}"><strong>逐讲精讲与证明</strong><span>按讲次推演算法，再检查证明与适用条件。</span></a></li>
+      <li><a href="${algorithmsFinalPath}"><strong>全题精讲</strong><span>22 讲、2022–2024 年 28 道期末题和 73 道 Special Practice。</span></a></li>
+      <li><a href="${algorithmsFinalPath}#recover"><strong>DP 最优解与方案恢复</strong><span>从保存选择到实际构造，手动回溯 LCS。</span></a></li>
+      <li><a href="${algorithmsFinalPath}#cost"><strong>时间复杂度怎么算</strong><span>循环次数、递推式与算法分析。</span></a></li>
+      <li><a href="${algorithmsFinalPath}lectures/"><strong>分篇阅读</strong><span>按主题连读 22 讲算法及证明。</span></a></li>
       <li><a href="${algorithmsFinalPath}handbook/"><strong>考前 Handbook</strong><span>核对定义、适用条件与证明步骤，可下载 PDF。</span></a></li>
       <li><a href="${algorithmsFinalPath}special/"><strong>Special Exercises</strong><span>按讲次拆解 15 份练习单的 73 道题，含选读 Sp11。</span></a></li>
       <li><a href="${algorithmsFinalPath}papers/"><strong>按讲刷题</strong><span>44 个练习入口，含跨讲应用与分步演算。</span></a></li>
@@ -137,6 +148,7 @@ export function buildStudy(out,{check=false}={}){
  if(manifest.some(d=>localAssignment(d.key)))throw new Error('Local assignment in public Study catalog');
  const historyPath=path.join(ROOT,'posts-manifest.json');
  const history=existsSync(historyPath)?JSON.parse(readFileSync(historyPath,'utf8')).paths||{}:{};
+ const readers=reviewReaders();
  const editions={CSCI3150:makeBooks('3150'),CSCI3160:makeBooks('3160')};
  const published=manifest.filter(d=>!Object.hasOwn(aiReplacements,d.key));
  if(published.some(d=>/^CSCI3230\/(?:ESTR|L\d{2}-P\d)/.test(d.key)))throw new Error('CSCI3230 lecture requires mapping to the current reader');
@@ -146,7 +158,11 @@ export function buildStudy(out,{check=false}={}){
  for(const [old,target] of Object.entries(STUDY_REDIRECTS)){
   if(editions[old.split('/')[0]]){
    const [route,fragment]=target.split('#');
-   const book=editions[old.split('/')[0]];
+   const code=old.split('/')[0], book=editions[code];
+   if(route===(code==='CSCI3150'?osFinalPath:algorithmsFinalPath)){
+    if(fragment&&!readers[code].includes('id="'+fragment+'"'))throw Error('Invalid guide destination '+target);
+    continue;
+   }
    if(!Object.values(book.views).some(s=>s.includes('href="'+route+'" aria-current="page"')&&(!fragment||s.includes('id="'+fragment+'"'))))throw Error('Invalid replacement '+target);
    continue;
   }
@@ -167,10 +183,12 @@ export function buildStudy(out,{check=false}={}){
  if(check){console.error('study check ✓ '+JSON.stringify(metrics));return metrics;}
  const dest=path.join(out,'study/2026T1');mkdirSync(dest,{recursive:true});
  const write=(key,html)=>{const p=path.join(dest,key);mkdirSync(path.dirname(p),{recursive:true});writeFileSync(p,html.includes('http-equiv="refresh"') ? themeRedirect(html) : html);};
+ writeOsWeb(out,readers.CSCI3150);
  for(const [course,book] of Object.entries(editions)){
   const base=course==='CSCI3150'?osFinalPath:algorithmsFinalPath;
+  write(base.slice(BASE.length)+'index.html',readers[course]);
   for(const [kind,html] of Object.entries(book.views)){
-   write(base.slice(BASE.length)+(kind==='learn'?'':kind+'/')+'index.html',html);
+   write(base.slice(BASE.length)+(kind==='learn'?'lectures/':kind+'/')+'index.html',html);
   }
   write(base.slice(BASE.length)+'archive/index.html',`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=${base}"><link rel="canonical" href="https://vincejiang.com${base}"><title>逐讲精讲</title></head><body><a href="${base}">打开新版精讲</a></body></html>`);
  }
