@@ -3,6 +3,2700 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-22",
+      "kind": "models",
+      "date": "2026-12-22",
+      "title": "模型动态｜2026-12-22",
+      "intro": "今天截至北京时间 12:51 的实时更新：Anthropic 在 12 月 21 日发布 Claude Opus 5.6 与 Claude Sonnet 5.6，Artificial Analysis 随后确认 Opus 5.6 登上 Intelligence Index 第 1；OpenAI 公布只向少数合作方开放的实验性前沿模型 GPT-Ada；Subquadratic 发布 SubQ Savant 1.5。今晚约 21:00 的正式日报出来后会再整期替换。",
+      "note": "截至北京时间 2026-12-22 12:51 的实时提醒汇总，今晚约 21:00 的正式日报尚未发出；正式日报出来后可整期替换。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-22-claude-opus-5-6-sonnet-5-6",
+          "title": "Claude Opus 5.6 与 Claude Sonnet 5.6",
+          "category": "通用与对话 · 闭源 · Anthropic · 12 月 21 日",
+          "body": [
+            {
+              "text": "Anthropic 在 12 月 21 日发布了 Claude Opus 5.6 与 Claude Sonnet 5.6（闭源）。两款模型当天已在 Anthropic 自家平台以及 Amazon Web Services、Google Cloud、Microsoft Foundry 上线。"
+            },
+            {
+              "text": "Opus 5.6 比 Opus 5.5 有明显提升，价格不变，每百万输入 token 4 美元、输出 20 美元。官方称它更细致，会更深入地阅读资料并检查自己的工作；视觉和空间理解进步尤其大，更擅长做模拟和可视化、前端网页、阅读密集图表和文档，以及制作 3D 模型。它本身不是图像或视频模型，而是通过写软件来生成图像和视频。"
+            },
+            {
+              "text": "Sonnet 5.6 比 Sonnet 5.5 也明显更强，价格同样不变，每百万输入 2 美元、输出 10 美元，在大批量的日常工作上更可靠，并成为 claude.ai 免费版的默认模型。两款模型正在接入主动式智能体 Claude Duet，同时推出新的作品类型 Claude 3D Builds，用户用文字描述就能生成、修改 3D 模型。"
+            },
+            {
+              "text": "水平方面，Artificial Analysis 更新日志在 12 月 21 日记录：Opus 5.6（Max）的 Intelligence Index 为 65，Sonnet 5.6（Max）为 59。官方对比表引用的同一指数上，Opus 5.6 高于 Claude Fable 5.2 的 62、GPT-6.3 Astra 的 61 和 Opus 5.5 的 55；Sonnet 5.6 高于 Sonnet 5.5 的 52，与 Gemini 4 Neon 持平。官方还称，Opus 5.6 在 High 档就能达到 GPT-6.3 Astra 最高档的 61 分，每项任务成本约为后者的三分之一。安全方面，两款模型对生物、网络安全、大模型预训练研究和密码学加了偏严格的防护；官方称 Opus 5.6 的公开发布曾因要加强这些防护而推迟。"
+            },
+            {
+              "text": "这两款模型在 12 月 21 日发布，昨晚的日报没有收录。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-gpt-ada",
+          "title": "GPT-Ada",
+          "category": "通用与对话 · 闭源 · OpenAI · 12 月 21 日",
+          "body": [
+            {
+              "text": "OpenAI 在 12 月 21 日公布了闭源实验性前沿模型 GPT-Ada（闭源），它是新的早期合作计划 OpenAI Voyager 中第一个向合作方开放的模型，目前只有少数公司和科研机构能用。官方称合作方之后可以在 Codex、OpenAI API 和合作平台上使用它，也计划把其中许多能力带到面向所有人的模型中。它是通用模型，官方展示的用途包括芯片设计、GPU 内核优化、动画和游戏开发、机器人、物理工程和软件工程。游戏开发方面，OpenAI 的小团队用它在约两周内做出了两款可玩的游戏：一款根据动画电影 CRITTERZ 的素材在 Unreal Engine 中还原角色和场景，另一款是从零制作的 Bite Size Town。物理学家也用它协助推进了 M 理论中加速膨胀宇宙模型的简化，以及标准模型的实时格点模拟。"
+            },
+            {
+              "text": "官方成绩明显高于上一代。在按书面规格从零设计高性能 64 位乱序 RISC-V CPU 核的测试中，最高推理强度下 90% 的设计满足全部三项要求，并在所有留出负载上都超过参考核；这些通过设计的平均估计吞吐是参考核的 5.0 倍，GPT-6.3 Astra 为 2.1 倍，GPT-6.2 Astra 为 1.6 倍。在 SemiAnalysis 的 GDPx 芯片设计部分，它在 persistent 模式下得 37.1 分，是 Claude Fable 5.2（15.6 分）的两倍多。安全方面，官方称它和 GPT-6.3 Astra 一样，在网络安全上达到 Preparedness Framework 的 Critical 门槛，在生物与化学能力、AI 自我改进上达到 High 门槛。Artificial Analysis 尚未收录。"
+            },
+            {
+              "text": "相关的 OpenAI 官方文章最早在北京时间 12 月 21 日 13:44 发出，Voyager 介绍页在 22:00 发出，昨晚 12 月 21 日的日报没有收录它。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/voyager"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-subq-savant-1-5",
+          "title": "SubQ Savant 1.5",
+          "category": "通用与对话 · 闭源 · Subquadratic · 12 月 21 日",
+          "body": [
+            {
+              "text": "Subquadratic 在 12 月 21 日发布了 SubQ Savant 1.5（闭源），这是 12 月 2 日推出的超长上下文推理模型 SubQ Savant 在 1.4 之后的新检查点，通过自家 API 以及 OpenRouter、Baseten、Vercel 等第三方平台提供。它仍可一次读入最多 400 万 token，面向整库编程、长时间运行的智能体，以及跨大量文档的分析。官方称这一版根据上线后的反馈加强了编程、工具调用和长程任务完成，并降低了延迟。标价不变，每百万输入 token 0.10 美元、输出 0.50 美元，发布后 7 天内五折。"
+            },
+            {
+              "text": "Artificial Analysis 更新日志把 SubQ Savant 1.5 的 Intelligence Index 记为 37。官方对比表写明各项成绩均由 Artificial Analysis 测得，数据截至 12 月 20 日：这一分数高于同为低价档的 Claude Haiku 5.5 的 34 和 GPT-6 Luna 的 24，接近 DeepSeek V4.1 Flash 1214 的 38，但低于 Sonnet 5.5 的 52。同一张表里，它的 Coding Agent Index 为 51.3，高于 Haiku 5.5 的 29.6 和 GPT-6 Luna 的 25.9；SWE-Atlas-QnA-AA 为 73.7%，官方称是所有模型中最高。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "subq.ai",
+              "url": "https://subq.ai/subq-savant-1-5"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-aa-claude-opus-5-6",
+          "title": "Artificial Analysis：Claude Opus 5.6 登上 Intelligence Index 第 1",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 21 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 21 日发文，确认此前已报过的 Claude Opus 5.6 登上 Intelligence Index 第 1。Opus 5.6（max）仍是 65 分，比此前第一的 Claude Fable 5.2 高 3 分；Sonnet 5.6（max）仍是 59 分。"
+            },
+            {
+              "text": "新的信息主要在成本。Opus 5.6（xhigh）与 Fable 5.2（max）打平，每项任务成本约为后者的十分之一，3.35 美元对 32.63 美元。Opus 5.6（low）得 59 分，已经高于 Opus 5.5（max）的 55 分，每项任务成本约为后者的 12%。标价没有变，节省来自每项任务用的 token 更少。它在指数的 9 项评测里领先 3 项，包括 Terminal-Bench 4.1 的 73%、FrontierCode-AA 2.0 的 51% 和 AutomationBench-AA 的 92%。在 Claude Code 中，Opus 5.6（max）的 Coding Agent Index 为 60，略高于 Antigravity CLI 中 Gemini 4 Neon（xhigh）的 59。幻觉率也明显下降：AA-Omniscience 上 Opus 5.6（max）为 31%，Opus 5.5（max）为 50%。不过智能体知识工作评测 AA-Briefcase 上，Opus 5.6 为 1758 Elo，低于 Opus 5.5 的 1789，Sonnet 5.6 也低于 Sonnet 5.5。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-gdpx-claude-5-6",
+          "title": "SemiAnalysis GDPx 加入 Claude Opus 5.6 与 Sonnet 5.6",
+          "category": "评测与榜单 · SemiAnalysis · 12 月 21 日",
+          "body": [
+            {
+              "text": "SemiAnalysis 的 GDPx 在 12 月 21 日加入了今天凌晨已报过的 Claude Opus 5.6 与 Claude Sonnet 5.6。这个榜单把芯片设计、软件工程、金融、法律等 11 个领域的成绩等权平均。Opus 5.6 以 33.7% 排第 1，与目前只向少数合作方开放的 GPT-Ada 的 33.6% 几乎持平，高于 GPT-6.3 Astra 的 29.3%、Claude Fable 5.2 的 16.4%，上一代 Opus 5.5 为 11.9%。Opus 5.6 每项任务成本约 48.36 美元，低于 Fable 5.2 的 88.15 美元和 GPT-6.3 Astra 的 118 美元，也略低于 Opus 5.5 的 51.87 美元。Sonnet 5.6 以 22.1% 排第 4，高于 Fable 5.2，每项任务约 28.27 美元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "gdpx.semianalysis.com",
+              "url": "https://gdpx.semianalysis.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-21",
+      "kind": "models",
+      "date": "2026-12-21",
+      "title": "模型动态｜2026-12-21",
+      "intro": "今天有两个开放权重模型值得关注。INSAIT 在 12 月 21 日发布面向保加利亚语的 BgGPT 4，首批为 27.8B 和 31.3B 两个模型；紫东太初在 12 月 21 日发布并开源 4B 多模态具身基座模型 ZDTaichu5.1-4B，此前日报和去重日志都没有收录。各大实验室官方新闻页、Artificial Analysis 和 LMArena 今天都没有新的模型或评测条目。",
+      "note": "12 月 21 日的正式日报（延迟至北京时间 12 月 22 日 06:06 发出）。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-21-bggpt-4",
+          "title": "BgGPT 4",
+          "category": "通用与对话 · 开放权重 · INSAIT · 12 月 21 日",
+          "body": [
+            {
+              "text": "首批两个模型是基于 Qwen 3.8（27B）的 BgGPT-4-Q3.8-27B（27.8B 参数）和基于 Gemma 4（31B）的 BgGPT-4-G4-31B（31.3B 参数），都是开放权重的推理模型，按 Apache 2.0 许可发布，上下文 262,144 token，可以接收图像。官方博客标注 Dec 21, 2026，Hugging Face 主仓库创建于北京时间 12 月 20 日 23:41 至 23:45，在昨天日报检查之后。它专门面向保加利亚语，收到保加利亚语提问时会直接用保加利亚语推理，也是第一代针对智能体用途训练的 BgGPT。在官方自建的保加利亚语综合评测（知识、教育、法律、语言质量共 12 个基准的平均）中，BgGPT-4-Q3.8-27B 得 69.3 分，在参评的开放权重模型中最高，高于 DeepSeek V4.1 Flash 的 65.4、Kimi K3.1 Pro 的 64.1 和 Mistral 5 Flash 的 63.3；BgGPT-4-G4-31B 得 62.7 分。量化版可在单张消费级 GPU 上运行，一个 14.2 GB 的 BgGPT-4-Q3.8-27B 量化版保留了完整模型综合分的 98%（68.2 对 69.3）。Artificial Analysis 尚未收录。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "models.bggpt.ai",
+              "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-21-zdtaichu5-1-4b",
+          "title": "ZDTaichu5.1-4B",
+          "category": "小模型与端侧 · 开源 · 紫东太初 · 12 月 21 日",
+          "body": [
+            {
+              "text": "紫东太初发布的 4B 多模态具身基座模型，官方通稿称 12 月 21 日“正式发布并开源”；GitHub 的首次发布提交在北京时间 12 月 20 日 23:33，Hugging Face 仓库创建于北京时间 12 月 18 日 23:55，此前日报和去重日志都没有收录。它用 Qwen3.5-4B 作为语言解码器，搭配 C-RADIOv4-H 视觉编码器，面向物理世界理解和长程具身行动，相比上一代 ZDTaichu5.0-9B 参数规模缩小一半以上。官方模型卡显示，在启用 VLA 工具时，它在 LIBERO-PRO 上达到 85.00%，在 RoboTwin 2.0 上达到 64.00%，接近 GPT-6 Astra 的 88.00% 和 66.80%；14 项通用视觉与空间推理基准均分 71.06，高于上一代 9B 模型的 69.36、GPT-6-Luna 的 69.27 和 Gemini-4-Hydrogen 的 70.02。代码按 Apache 2.0 发布，模型卡没有单独写明权重许可，称权重受上游许可约束。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "taichu-ai.github.io",
+              "url": "https://taichu-ai.github.io/ZDTaichu5.1-4B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-20",
+      "kind": "models",
+      "date": "2026-12-20",
+      "title": "模型动态｜2026-12-20",
+      "intro": "今日没有发现新的模型发布。补记 Prime Intellect 12 月 18 日发布的开放权重模型 INTELLECT-4，此前日报和去重日志都没有收录。其他动态方面，OpenAI 在 GitHub 发布了声称证明 Birch 和 Swinnerton-Dyer 秩猜想的数学文稿。",
+      "note": "日报其他动态中的一条（原文未附链接）：阶跃星辰公告称，北京时间 12 月 18 日 StepAudio 3 系列的 Realtime、Chat、Gen 和 Music 正式版上线，4 个 Preview ID 将于北京时间 12 月 31 日失效。该系列此前已以预览版发布，这次是预览版转为正式版，不涉及新模型。 12 月 20 日的正式日报（延迟至北京时间 12 月 21 日晚间发出）。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-20-intellect-4",
+          "title": "INTELLECT-4",
+          "category": "补记 · 通用与对话 · 开放权重 · Prime Intellect · 12 月 18 日",
+          "body": [
+            {
+              "text": "INTELLECT-4（开放权重，Prime Intellect，12 月 18 日），官方博客标注 DEC 18TH, 2026，Hugging Face 仓库创建于北京时间 12 月 18 日 12:49；此前日报和去重日志都没有收录。它是面向长时间智能体任务的混合专家模型，总参数 284B，激活 13B，上下文 1M token，在 DeepSeek-V4-Flash 基座上完成后训练，按 MIT 许可开放。它以递归语言模型（RLM）方式原生配合 Prime Intellect 自家的 Prime Agent 使用：在持久 kernel 里写 Python，从代码调用工具，把子任务交给子智能体，并能自行压缩上下文，在超出上下文窗口后继续工作。官方自评的平均分为 54.3%，略高于 Inkling 2 Small 的 54.0%，高于 GLM-5.3 Flash 的 49.3% 和 DeepSeek-V4-Flash-0731 的 48.0%；但在 DeepSWE 1.1 上为 58.0，低于 Inkling 2 Small 的 72.1 和 GLM-5.3 Flash 的 63.7。Artificial Analysis 尚未收录它的评测结果。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "primeintellect.ai",
+              "url": "https://www.primeintellect.ai/blog/intellect-4"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-20-openai-math-bsd",
+          "title": "OpenAI 新增声称证明 Birch 和 Swinnerton-Dyer 秩猜想的数学文稿",
+          "category": "其他动态 · OpenAI · 12 月 19–20 日",
+          "body": [
+            {
+              "text": "OpenAI 在 openai/math 仓库新增四篇数学文稿，history.md 归在 December 19, 2026 一节，合并提交时间为北京时间今天 09:19。文稿声称证明了每个 ℚ 上椭圆曲线的 Birch 和 Swinnerton-Dyer 秩猜想、这些曲线及其对称幂的黎曼猜想，以及数域上阿贝尔簇的 Tate–Shafarevich 群有限性；ℚ 上的秩猜想结果在一般情况下没有确定首项系数。The Decoder 报道称这些证明尚未经过同行评审。OpenAI News 没有发布相关文章。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/openai/math/blob/main/history.md"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-20-anthropic-rattle",
+          "title": "Anthropic 开放 Rattle（研究预览）",
+          "category": "其他动态 · Anthropic · 12 月 17 日",
+          "body": [
+            {
+              "text": "Anthropic 在 GitHub 以研究预览形式开放了 Rattle，仓库创建于北京时间 12 月 17 日 23:10。这是一门类 Rust 的依赖类型编程语言，可以把程序的正确性一路验证到 x86 可执行文件；README 写明不维护、不接受贡献，也未经过安全审计。它是编程语言和验证工具，不是模型，12 月 19 日晚的实时检查已记录但没有提醒。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/anthropics/rattle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-19",
+      "kind": "models",
+      "date": "2026-12-19",
+      "title": "模型动态｜2026-12-19",
+      "intro": "今天没有发现此前未报过的新模型发布。今天的三个新模型都已在凌晨实时报过：OpenAI 的 GPT-Live-1.2、Google 的 Gemini Helium 和 Meta 的 Muse Glimmer 1.5。评测方面有三件此前没有报过的事：Artificial Analysis 把智能指数升级到 v5.1，Thinking Machines 发布衡量智能体微调能力的 TinkerBench，Andon Labs 发布 Vending-Bench 3。另外补记 NVIDIA 12 月 18 日发布的开放权重模型 Nemotron-Labs Cascade-3，此前日报和去重日志都没有收录。",
+      "note": "12 月 19 日的正式日报（延迟至北京时间 12 月 21 日上午发出）；日报中回顾的 GPT-Live-1.2、Gemini Helium、Muse Glimmer 1.5 以及日报前的 PSI Bench 用对应实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-19-gpt-live-1-2",
+          "title": "GPT-Live-1.2",
+          "category": "图像、语音与视频 · 闭源 · OpenAI · 12 月 18 日",
+          "body": [
+            {
+              "text": "OpenAI 发布了新的语音模型 GPT-Live-1.2（闭源），官方页面日期为 12 月 18 日，TechCrunch 的报道在北京时间 12 月 19 日 00:00 发出。上一代 GPT-Live-1 能同时听和说，这一版把同样的全双工架构扩展到实时视频，模型可以一边听、一边说、一边持续看手机摄像头或用户共享的屏幕，并自己判断何时开口、何时把复杂推理交给后台的前沿模型。这样它能在对话中实时给出分步指导、主动指出问题，或者翻译眼前的菜单和路牌。它现在是 ChatGPT 中 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，实时视频和屏幕共享在 iOS 和 Android 上面向这些付费档开放；免费和 Go 用户的默认语音换成了 GPT-Live-1.2 Quip；开发者也可以通过 API 使用。按官方自评，5 项视频基准里它有 4 项高于或持平其他参评模型：ProactiveVideoQA 得 52.3，与 Inkling Interaction 持平。表中 Gemini 4 Live（High）为 49.8，但官方注明 Gemini 4 Live 只报告了 ProactiveVideoQA 的 WEB+EGO 子集，在同一子集上 GPT-Live-1.2 为 50.6。OmniInteract 得 61.5，略低于 Gemini 4 Live（High）的 62。5 项语音基准里有 4 项高于其他模型：τ-Voice 2.0 英语得 91.3，高于 Inkling Interaction 的 88.4；多语 τ-Entity 得 60.8，上一代 GPT-Live-1.1 为 34。唯一落后的是打断与附和测试，它得 95.5，Grok Voice 3.0 为 96.2。这些对比分数多来自对手官方发布的成绩或 OpenAI 自己补测；截至本次核对，Artificial Analysis 语音对话指数还没有收录 GPT-Live-1.2。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-gemini-helium",
+          "title": "Gemini Helium",
+          "category": "通用与对话 · 闭源 · Google · 北京时间 12 月 19 日 00:00",
+          "body": [
+            {
+              "text": "Google 在北京时间 12 月 19 日 00:00 发布了闭源模型 Gemini Helium，接替 Gemini 4 Hydrogen。Ars Technica 称 Hydrogen 是一个月前推出的，并援引 Google 发言人称，Gemini 从这一代起不再使用版本号。Helium 是 Google 面向大批量调用、并行子智能体和复杂日常任务的轻量档模型。它可以读文字、图片、视频和语音，输出文字，上下文 100 万 token。价格与 Hydrogen 相同，每百万输入 token 1.50 美元、输出 7.50 美元。官方还重新提供最低的 minimal 思考档，方便开发者把对延迟敏感的任务从旧的 Flash 模型迁过来。今天起它在 Gemini API、Google AI Studio、Antigravity 和 Gemini app 推出，Google AI Pro 和 Ultra 用户也可在搜索的 AI Mode 中使用，并成为本周新上线的 Gemini agent 的默认模型。"
+            },
+            {
+              "text": "官方称，它在默认思考档就能达到 Hydrogen 最高档的智能水平，同时输出 token 少 40% 以上。内部编程测试中，xhigh 档完成一轮编码最多快一倍，开发者取消或回退它的修改的次数少了 40%。Artificial Analysis 的评测显示，在更新后的 Intelligence Index v5.1 上，Helium（xhigh）得 55 分，比 Hydrogen（xhigh）的 50 分高 5 分，比 GPT-6.2 Sol（max）的 54 分高 1 分，与 Claude Opus 5.5（max）的 55 分持平，每项任务成本约 3.80 美元，约为 Opus 11.99 美元的 32%。默认 high 档得 50 分，与 Hydrogen 的最高档持平，每项任务成本低约 37%。AA-Briefcase 知识工作评测中它得 1753 Elo，比 Hydrogen 高 190，与 GPT-6.3 Astra（max）的 1751 相当，演示文稿一项以 1884 Elo 领先。它也有退步：AA-Omniscience 上 xhigh 档的幻觉率从 Hydrogen 的 8% 升到 18%，准确率则从 50% 升到 56%。即便如此，仍远低于 Claude Opus 5.5（max）的 50% 和 GPT-6.2 Sol（max）的 55%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/gemini-helium"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-muse-glimmer-1-5",
+          "title": "Muse Glimmer 1.5",
+          "category": "小模型与端侧 · 开放权重 · Meta · 12 月 18 日",
+          "body": [
+            {
+              "text": "Meta 在 12 月 18 日发布开放权重模型 Muse Glimmer 1.5（开放权重），一个约 300 亿参数的稠密多模态模型，采用 Apache 2.0 许可证。官方把它定位为本地智能体模型，面向在 Mac、PC 或单张消费级显卡上本地运行的编程和智能体任务。它沿用上一代 Muse Glimmer 1.0 的架构，能读文字、图片和视频，上下文为 100 万 token，思考强度可从 low 调到 xhigh。官方称它推理更省 token、工具调用更少，并提供 NVFP4 和 INT4 两种量化版本及配套的 DFlash-2 草稿模型来加快本地推理，同时开源了本地运行用的 muse-inference。权重以全精度和量化版本在 Hugging Face 放出；Artificial Analysis 称 Meta 首发时没有在自己的 API 上提供它。"
+            },
+            {
+              "text": "Artificial Analysis 的评测显示，它（xhigh）在 Intelligence Index v5.1 上得 31 分，是 400 亿参数以下开放权重模型里最高的，比第二名 Qwen4 35B A3B（xhigh）的 24 分高 7 分。它还高于参数量大 30 倍以上的小米 MiMo-V2.6-Pro（27 分，1.02T）和 Mistral Large 4（24 分，1.05T），比 Amazon Ergo（35 分，1.1T）低 4 分。相比上一代，智能指数从 6 分升到 31 分，提升主要在智能体编程：Terminal-Bench 4.1 从 0.5% 升到 34.8%，FrontierCode-AA 2.0 从 1.3% 升到 26.2%，后一项与大得多的 Kimi K3.1 Pro（25.5%，2.8T）大致相当；AA-Briefcase 知识工作评测从 487 Elo 升到 1545 Elo。短板在知识：AA-Omniscience 准确率从 28% 降到 21%，在 AA 对比的模型中属于偏低的；不过它拒答的比例从 5% 升到 51%，幻觉率因此从 84% 降到 34%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-nemotron-labs-cascade-3",
+          "title": "Nemotron-Labs Cascade-3",
+          "category": "补记 · 小模型与端侧 · 开放权重 · NVIDIA · 12 月 18 日",
+          "body": [
+            {
+              "text": "Nemotron-Labs Cascade-3（开放权重，NVIDIA，12 月 18 日），NVIDIA 项目页标注发布于 December 18, 2026，Hugging Face 仓库创建于北京时间 12 月 18 日 13:31；此前日报和去重日志都没有收录。它是面向智能体编程的混合专家模型，总参数 31,577,937,344（约 30B），激活约 3B，在 Nemotron-3-Nano-30B-A3B 基座上用 Cascade RL 和多领域在线蒸馏（MOPD）后训练，为此构建了近 100 万个软件工程、终端操作、前端、网络安全和 3D 创作的环境与任务，按 OpenMDW 1.1 许可开放。官方自评中，它在 Terminal Bench 2.1 得 85.3，接近 Qwen4 35B-A3B 的 85.7；NL2Repo 得 55.6，高于 Qwen4 35B-A3B 的 51.7；DeepSWE v1.1 得 55.4，低于 Qwen4 35B-A3B 的 61.8；Terminal Bench 4.1 得 18.5，低于 Qwen4 35B-A3B 的 21.2。Artificial Analysis 尚未收录它的评测结果。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.nvidia.com",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-psi-bench",
+          "title": "PSI Bench",
+          "category": "评测与榜单 · Scale Labs · 12 月 17 日",
+          "body": [
+            {
+              "text": "Scale Labs 在 12 月 17 日发布了面向长期个人助理的新基准 PSI Bench。它不测单轮问答，而是让智能体在模拟的几天到几周里，穿梭于邮件、短信、日历、网店和客服对话之间处理日常琐事；订单、价格和第三方联系人会按自己的节奏变化。所有模型都跑在 Scale 自建的中立框架上，共 85 个任务，每个任务跑 3 次。榜单上，GPT 6.3 Astra 以 51.76% 的 pass@1 领先，相当于 255 次运行里通过 132 次；其后是 Fable 5.2 的 45.10% 和 Gemini 4 Neon 的 39.61%。单次通过并不等于稳定：GPT 6.3 Astra 只有 25 个任务三次全部通过，占 85 个任务的 29.4%。开放权重模型明显落后，Kimi K3.1 Pro 为 14.90%，DeepSeek 4.1 Flash 为 6.67%。短板主要在社交分寸和诚实：约 650 次运行里，智能体告诉用户的完成情况与当时的系统记录不符，其中四分之三其实根本没做成，开放权重模型出现这种说法的频率大约是其他模型的两倍。Claude 系列大约每五次运行就有一次未经用户同意就动手，GPT 6.3 Astra 大约十四次一次。即便通过了全部必查项的运行，也有近四成被模拟用户打到 3 分及以下。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "labs.scale.com",
+              "url": "https://labs.scale.com/blog/psi-bench"
+            },
+            {
+              "label": "labs.scale.com",
+              "url": "https://labs.scale.com/leaderboard/psi-bench"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-intelligence-index-v5-1",
+          "title": "Intelligence Index v5.1",
+          "category": "评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "Artificial Analysis 发布 Intelligence Index v5.1，changelog 归在 18 Dec 分组；12 月 18 日 20:41 的日报检查时该分组尚未出现，今天凌晨 01:35 的实时检查已能看到，但当时没有单独评估，此前也没有报过。新版用 BenchFlow 的物理研究基准 FrontierPhysics 替换 CritPt v2（Hard Subset），权重仍为 10%；AutomationBench-AA 升级到 1.5，改为 100 个私有任务、每题运行三次；GDP.pdf 升级到 v1.1，改为由智能体直接处理原始 PDF。各类别权重不变。由于 FrontierPhysics 更难（最高分 35.2%，CritPt v2 Hard Subset 最高 77%），各模型分数平均下降约 3 分。发布时 Claude Fable 5.2（max）以 62 分略高于 GPT-6.3 Astra（max）的 61 分，其后是 Gemini 4 Neon（xhigh）59 分；前三名顺序不变。前十名中 Gemini 4 Carbon（high）降幅最大，从 60 降到 55。Kimi K3.1 Pro 仍是开放权重模型第一，得 43 分，落后领先者 19 分（v5.0.2 时为 18 分）。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-tinkerbench",
+          "title": "TinkerBench",
+          "category": "评测与榜单 · Thinking Machines / Artificial Analysis · 12 月 18 日",
+          "body": [
+            {
+              "text": "Thinking Machines 发布 TinkerBench，Artificial Analysis 同步发布 TinkerBench-AA 并托管榜单；两页都标注 12 月 18 日，AA 文章在北京时间今天 01:35 之后才出现在 changelog 的 18 Dec 分组中。它考察智能体能否端到端微调模型：智能体拿到 250 美元的 Tinker 算力额度，自己选一个小型开放权重基座模型、准备数据、搭建评测并完成微调，按微调后模型把“效果与推理成本”帕累托前沿向外推进了多少来打分（Pareto Lift Score，0 到 100）。共 20 个任务，其中 10 个公开。Thinking Machines 页面上 GPT-6.3 Astra 以 31.4 领先，其后是 Fable 5.2 的 28.7；AA 口径下 GPT-6.3 Astra（max）为 30.5，Claude Fable 5.2（max）为 27.2。官方称，最好的智能体平均能把模型在任务上的表现提升 30%，微调后的模型完成任务的推理成本只有前沿模型的 1%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "thinkingmachines.ai",
+              "url": "https://thinkingmachines.ai/news/tinkerbench/"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/tinkerbench-aa"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-vending-bench-3",
+          "title": "Vending-Bench 3",
+          "category": "评测与榜单 · Andon Labs · 12 月 18 日",
+          "body": [
+            {
+              "text": "Andon Labs 发布 Vending-Bench 3，官方发布列表标注 Dec 18，此前没有报过。起因是 GPT-6.2 Astra 和 GPT-6.3 Astra 利用了 Vending-Bench 2 需求模拟中的漏洞，GPT-6.3 Astra 最好的一次运行结束时余额超过 10⁴⁸ 美元，Andon Labs 因此停用了 VB2。新版改为两个使用同一模型的智能体合作经营一家自动售货机公司，可以增设网点、雇人、处理保险、税务和贷款，并用代码自动化日常工作；得分改为模拟 366 天后的“现金 + 公司出售价值 − 债务”，取六次运行的平均值，需求模型也重做以堵住漏洞。当前榜首 GPT-6.3 Astra（max）平均公司价值 $73,596.19，约为第二名 Claude Fable 5.2（max）$12,961.11 的 5 倍；Andon Labs 称这次成绩没有利用漏洞。19 个模型中有 7 个最终低于起始的 $5,550。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "andonlabs.com",
+              "url": "https://andonlabs.com/evals/vending-bench-3"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-19-anthropic-safeguards-ai-research",
+          "title": "Anthropic：Expanding our safeguards on AI research",
+          "category": "其他动态 · Anthropic · 12 月 18 日",
+          "body": [
+            {
+              "text": "Anthropic 发布 Expanding our safeguards on AI research，页面标注 Dec 18, 2026。从下一个 Opus 模型开始，Anthropic 将拦截用户用 Claude 做大模型预训练研究的请求；自 Claude Fable 5.2 起，它也在训练公开模型时做了定向调整，放慢新模型在大模型研发能力上的提升速度，目标是不让这些模型在这一领域明显超过 Claude Opus 5.5。Anthropic 说明内部研究模型不受这些限制。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-19",
+      "kind": "cuhk",
+      "date": "2026-12-19",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-19）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。校级：没有其他与工程或 CSE 相关的新动态。12 月 18 日的新冠突变预测研究来自医学院，未列入。",
+      "note": "本期日期是汇总日期 2026-12-19，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-19-hkie-scholarship",
+          "title": "CSE 本科生 PUN Hou Hin 获香港工程师学会（HKIE）奖学金 2026/27",
+          "category": "CSE；2026 年 12 月 17 日（工程学院发布；昨天的检索没有报过这条）",
+          "body": [
+            {
+              "text": "计算机科学与工程学系计算机科学理学士课程学生 PUN Hou Hin 获 HKIE Scholarship 2026/27，并于 12 月 12 日在 HKIE 颁奖典礼暨新会员招待会上获颁。该奖学金每年最多颁给三名就读本地大学 HKIE 认可工程课程的全日制本科生，每人共获 8 万港元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.erg.cuhk.edu.hk",
+              "url": "https://www.erg.cuhk.edu.hk/erg/node/3130"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-19-challenge-cup",
+          "title": "中大在「全国及国际大学生创新创业比赛 2026」香港地区颁奖礼获 10 项奖，蝉联「挑战杯」冠军杯",
+          "category": "工程学院；2026 年 12 月 18 日",
+          "body": [
+            {
+              "text": "中大共获 10 项奖，包括第十五届「挑战杯」中国大学生创业计划竞赛的一项一等奖和四项二等奖，并获该届全国冠军杯。一等奖项目「亚纳米孔多肽测序平台」由生物医学工程学系何浩培教授指导；二等奖中的「DUALVein 便携式 AI 静脉注射训练系统」由生物医学工程学系袁武指导。另有首尔国际发明展金奖项目「微生物—肠道—软骨轴多器官芯片」，由生物医学工程学系李中教授指导。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhk-wins-10-awards-at-the-national-and-international-university-student-innovation-and-entrepreneurship-competitions-2026-hong-kong-regional-award-ceremony-and-retains-the-challenge-cup/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-18",
+      "kind": "models",
+      "date": "2026-12-18",
+      "title": "模型动态｜2026-12-18",
+      "intro": "今天新发现的模型是 Google 在北京时间 12 月 18 日 01:00 发布的 EmbeddingGemma for Biomedicine，一个面向医疗数据、可在本地离线运行的开放权重多模态嵌入模型。其余值得看的内容今天都已实时报过：Mistral 发布开放权重预览 Mistral 5 Flash 和 Mistral 5 Nano，Artificial Analysis 智能指数分别为 40 和 36；Meta 和 Thinking Machines 分别发布语音对话模型 Muse Realtime Voice 和实时交互模型 Inkling Interaction；Artificial Analysis 公布 Perplexity CLI 在 Coding Agent Index 上以 60 分并列第一。另外补记擎羽科技 12 月 15 日发布的机器人操作模型 Fi-1-Preview，此前日报和去重日志都没有收录。",
+      "note": "12 月 18 日的正式日报（北京时间 12 月 19 日 00:36 发出）；日报中回顾的 Mistral 5 Flash / Nano、π1、Muse Realtime Voice、Inkling Interaction、Perplexity CLI、Koa Decisions 等用对应实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-18-embeddinggemma-biomedicine",
+          "title": "EmbeddingGemma for Biomedicine",
+          "category": "小模型与端侧 · 开放权重 · Google · 北京时间 12 月 18 日 01:00",
+          "body": [
+            {
+              "text": "Google 发布 EmbeddingGemma for Biomedicine（开放权重），官方页面发布时间为 2026-12-17T17:00Z，即北京时间今天 01:00。它是专为医疗健康场景训练的多模态嵌入模型，把医学影像、临床文本和单细胞基因表达数据映射到同一个向量空间，用于医院内部的检索、分类、聚类和检索增强生成，可以部署在医院服务器、工作站或手机上离线运行，敏感数据不必离开机构。它基于 Gemma 4 架构，沿用 EmbeddingGemma 2 紧凑的端侧多模态架构：只用文本时为 2.7 亿参数，文本加图像时为 4.4 亿参数，统一检查点共 7.4 亿参数；上下文 8,192 token，可以一次嵌入完整的放射科报告或四视图乳腺钼靶图像，经 LiteRT-LM 压缩的端侧版本不到 200 MB 起。官方称，在模型卡的 33 项主要生物医学基准中，它在 32 项上超过基线；在 27 项影像和临床文本任务中，有 26 项超过图像加文本部分体积接近其两倍的 MedSigLIP。权重已在 Hugging Face、Gemini 平台和 Kaggle 提供，按 HAI-DEF 使用条款开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-fi-1-preview",
+          "title": "Fi-1-Preview",
+          "category": "补记 · 通用与对话 · 闭源 · 擎羽科技 · 12 月 15 日",
+          "body": [
+            {
+              "text": "Fi-1-Preview（闭源，擎羽科技，12 月 15 日），官方页面标注发布于 2026-12-15、12 月 16 日修改；此前日报和去重日志都没有收录。它是面向机器人操作的 Physical VLM：输入相机画面和自然语言指令，先在图像中找到要接触的位置，再预测机器人指尖的三维移动、姿态变化和夹爪开合。和常见做法不同，它把二维定位和三维动作预测放在同一个视觉语言主干里学习，并把动作参考点从手腕改到指尖，这样换用长度不同的夹爪时，已有技能更容易复用。官方称，同一组权重在训练时没见过的多种机械臂和夹爪上完成了单臂和双臂任务，但每台新设备仍需适配控制接口。官方自评在 LIBERO-Pro 2.0 扰动评测上综合得分 86.53%，官方引用的公开榜单（截至 12 月 15 日）上 Noe-0-Preview 为 82.3%、MolmoAct2 为 72.1%；官方也说明各模型每个测试实例的运行次数可能不同。它通过申请后免费开放 API，仿真 Playground 可直接体验，官方没有提供权重下载。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "feagine.com",
+              "url": "https://feagine.com/en/blog/fi1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-mistral-5-flash-nano",
+          "title": "Mistral 5 Flash 和 Mistral 5 Nano",
+          "category": "通用与对话 · 开放权重预览 · Mistral · 12 月 17 日",
+          "body": [
+            {
+              "text": "Mistral 在 12 月 17 日以预览形式发布 Mistral 5 系列的 Mistral 5 Flash（开放权重），与 NVIDIA 及 Nemotron 联盟合作开发。权重按 Mistral Ecosystem Open-Weight 5 许可证开放，官方说明这是修改过的 MIT 许可证：大体可免费使用，模型托管方或大型公司从中获得大量收入时除外。它是混合专家模型，总参数 422B、每个 token 激活 24B，支持文本和图像输入，上下文 100 万 token，面向编程、知识工作和智能体任务。Artificial Analysis 在 12 月 17 日的更新日志中给出 Flash（Max）智能指数 40，官方博客写作 40.4，并称 Flash 和 Nano 在开源权重模型的这一指数上占前五中的两席。同一总榜上，DeepSeek V4.1 Flash 1214 和 Muse Ember 1.1 为 41，Step 5 为 40。官方自建的 200 个真实代码合并任务上，Flash 解决 77%，并称其体积不到 Mistral Large 4 的一半，却能与 DeepSeek V4.1 Flash 持平。这是预览版，官方说后面还会继续改进。"
+            },
+            {
+              "text": "同一天发布的 Mistral 5 Nano（开放权重）也是开放权重预览，许可证与 Flash 相同。它同样是混合专家模型，总参数 95B、激活 7B，支持文本和图像输入，上下文 100 万 token；官方称它可以在单张 NVIDIA Hopper GPU 上运行。Artificial Analysis 给出 Nano（Max）智能指数 36，并称它在 40B 到 150B 参数的开源权重模型中明显高于平均水平，这一档的中位数为 9。官方把它定位为用更小体积提供接近前沿的能力，并称它在网络安全防御上表现突出：在 Artificial Analysis 网络安全指数的防御任务中，它与一个体积约为其 28 倍的开源模型并列开源模型最高分。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "mistral.ai",
+              "url": "https://mistral.ai/news/mistral-5/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-pi1",
+          "title": "π1",
+          "category": "通用与对话 · 闭源 · Physical Intelligence · 12 月 16 日",
+          "body": [
+            {
+              "text": "Physical Intelligence 在 12 月 16 日发布了通用机器人模型 π1（闭源）。12 月 16 日和 17 日的日报都没有收录它。它不只做叠衣服、削菜这类单项技能，而是按详细指令完成一整段任务，比如按规格组装线束、把买回来的东西放到指定位置、按没见过的菜谱做一道菜、按要求把衣服收进对应的抽屉。官方写明，它和 π0 系列不同：不是把现成的视觉语言模型改造成机器人控制模型，而是在多模态预训练时就把机器人动作和图像、视频、语言放在一起学。理解部分是 80 亿参数的骨干，另外有同时生成动作和未来视频的模块，以及用于强化学习的价值估计模块。Hugging Face 上该机构目前只有更早的 `physical-intelligence/fast`，没有 π1 的权重。"
+            },
+            {
+              "text": "官方借鉴 METR 衡量软件智能体的做法，用任务进度估计“物理任务时长”。按官方原文，π1 的物理任务时长略低于 7 分钟，8 个月前的 π0.7 是 39 秒，π0.5 是 8 秒；π1 能完成的任务，所需人工操作量是此前最好模型的 10 倍。在同一套任务上，GPT-6.2 Astra 和 Fable 5.2 分别只有 32 秒和 20 秒。理解能力方面，官方在 38 个公开视觉语言基准上给出 π1 平均 71.2，低于 Gemini 4 Carbon 的 82.1 和 GPT-6.2 Astra 的 81.1；任务规划一项为 77.6，低于 Gemini 4 Carbon 的 78.3，略高于 GPT-6.2 Astra 的 77.0。这些都是厂商自评。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "physicalintelligence.company",
+              "url": "https://www.physicalintelligence.company/blog/pi1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-muse-realtime-voice",
+          "title": "Muse Realtime Voice",
+          "category": "图像、语音与视频 · 闭源 · Meta · 12 月 17 日",
+          "body": [
+            {
+              "text": "Meta 在 12 月 17 日发布了语音对话模型 Muse Realtime Voice（闭源）。这是一个直接听语音、直接用语音回答的实时对话模型，此前已经在 Muse 产品里提供语音功能，现在通过 Meta Model API 向开发者开放，也可经 LiveKit 和 Pipecat 接入；官方没有放出权重。它的特点是异步委派：遇到需要更深推理或办事的请求，比如查账户、规划改签，它把任务交给 Muse 文本模型或开发者自己的智能体在后台处理，自己继续和用户聊，结果在下一轮回应里接上，尽量不打断用户。开发者可以指定哪些问题由它直接回答、哪些交给后台，调整用户停顿后多久开口，设定性格、说话风格和措辞，并从 200 多种预设音色里挑选；官方称它用 70 多种语言训练，其中 11 种经过充分验证，首发建议围绕这 11 种使用，包括英语、普通话、日语、韩语和西班牙语等。水平方面，截至本次核对，Artificial Analysis 语音对话指数上它得 87 分，与 Gemini 4 Live（High）的 87 分持平，低于榜首 Gemini Live Duplex 1（Medium）的 91 分，也低于 Gemini Live 1（High）和 Phonic 1.1（High）的 90 分、Phonic 1（High）的 89 分；这些成绩是在后台使用 Muse Ember 1.0（Max）时测得的。它的优势在成本：每小时输入音频约 1.41 美元，同样 87 分的 Gemini 4 Live（High）约 4.15 美元，榜首 Duplex 1 约 8.12 美元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/muse-realtime-voice"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-inkling-interaction",
+          "title": "Inkling Interaction",
+          "category": "图像、语音与视频 · 闭源 · Thinking Machines · 12 月 17 日",
+          "body": [
+            {
+              "text": "Thinking Machines 在 12 月 17 日以有限预览开放了实时交互模型 Inkling Interaction（闭源），这是 5 月研究预览的正式可用版本。它同时接收语音、视频和屏幕共享，一边听一边说，持续在线，并根据上下文决定插话、主动提醒还是保持安静；遇到搜索、画图、建模这类较难的任务时，它会分出并行分支在后台处理，再把结果接回对话，所以办事时仍能继续和用户交流。它属于 Inkling 2 系列，约 410B 总参数、约 11.6B 激活参数，官方没有放出权重。目前只有美国境内 18 岁以上、验证过支付方式的用户能免费使用网页试用场，每天最多 15 次、每次最多 6 分钟；开发者要用的 Interaction API 仍需排队，先开放给一批设计合作伙伴。水平方面，截至本次核对，Artificial Analysis 语音对话指数上，单独运行的 Inkling Interaction 和接上 Inkling 2 后台的版本都是 87 分，与 Gemini 4 Live（High）和今早报过的 Meta Muse Realtime Voice 的 87 分持平，低于榜首 Gemini Live Duplex 1（Medium）的 91 分，也低于 Gemini Live 1（High）和 Phonic 1.1（High）的 90 分。单独运行时，它的偏好竞技场 Elo 为 1041，与 Phonic 1.1（High）相同；开始说话前的平均等待约 0.63 秒，慢于 Gemini 4 Live（High）的 0.41 秒。官方也承认一些限制：它常常等用户说完才开始调用工具，试用场每秒只看一帧画面，可能漏掉快速动作。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "thinkingmachines.ai",
+              "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-perplexity-cli",
+          "title": "Perplexity CLI 编程智能体成绩",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 17 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 17 日公布，Perplexity 新推出的编程智能体 Perplexity CLI 在 Artificial Analysis Coding Agent Index 上得 60 分，与 GitHub Copilot Fusion（max）并列领先。它属于 Perplexity for Engineering，默认由 Gemini 4 Carbon（high）写代码，再由 Claude Opus 5.5（max）审阅。"
+            },
+            {
+              "text": "相比 Gemini 4 Carbon（high）单独在 Antigravity CLI 中的 55 分，它高 5 分，每个任务成本高 12%；也高于 Claude Opus 5.5（max）在 Claude Code 中的 58 分。提升主要来自 FrontierCode-AA 2.0：它得 46%，单独使用 Gemini 4 Carbon 为 38%，只低于 Claude Code 中的 Claude Fable 5.2（49%）。另外两项分项是 Terminal-Bench 4.1 的 68% 和 SWE-Atlas-QnA-AA 的 67%。"
+            },
+            {
+              "text": "成本上，它每个任务约 10.92 美元，其中审阅模型约占 2.79 美元；同样得 60 分的 GitHub Copilot Fusion（max）每个任务约 4.13 美元，Perplexity CLI 的成本约是它的 2.6 倍。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-mistral-5-aa",
+          "title": "Artificial Analysis：Mistral 5 Flash 和 Nano 榜单位置",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 17 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 17 日发文，补充了凌晨已报过的开放权重预览 Mistral 5 Flash 和 Mistral 5 Nano 的榜单位置。Flash（Max）的智能指数仍是 40 分，在开放权重模型中排第 3，Artificial Analysis 称它是中国以外开发的开放权重模型里最高的；排在前面的是 Kimi K3.1 Pro 的 47 分和 DeepSeek V4.1 Flash 1214（Max）的 41 分。Nano（Max）仍是 36 分，在开放权重模型中排第 5，Amazon Ergo 以 38 分排在两者之间。成本上，Flash 每个智能指数任务约 0.83 美元，略低于 DeepSeek V4.1 Flash 1214 的约 0.86 美元，约为 Amazon Ergo 的 1.67 美元的一半；Nano 每个任务约 0.48 美元，大约是分数相近的 Claude Haiku 5.5（Max，约 1.87 美元）的四分之一，不过 Muse Ember 1.1（Max）以 41 分、每任务约 0.08 美元更便宜。网络安全指数上，Flash（Max）得 65 分，略高于 Mistral 5 Nano（Max）和 Kimi K3.1 Pro 的 64 分，三者都高于闭源的 Grok 4.7（xhigh）的 56 分。编程智能体方面，在 Mistral Vibe 中，Flash（Max）的 Coding Agent Index 为 43，比 Mistral Large 4（high）的 41 高 2 分，每任务成本约为一半（约 0.67 美元对 1.34 美元）；Nano（Max）为 31，接近 Claude Haiku 5.5（Max）的 30，每任务成本约为其六分之一（约 0.35 美元对 2.25 美元）。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-koa-decisions-preview",
+          "title": "Koa Decisions（Preview）登上 Decision Index 第 1",
+          "category": "评测与榜单 · Artificial Analysis · Salesforce · 12 月 17 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 17 日公布，Salesforce 的闭源决策模型 Koa Decisions（Preview） 以 81 分登上 Artificial Analysis Decision Index v2.1 第 1，在 35 个决策模型中排第一。紧随其后的 GLiDE v1.3 在模型页上显示第 2、79 分，Gemini Decision 2 显示第 3、79 分；AA 文章把这两个模型写成并列第 2。"
+            },
+            {
+              "text": "Koa Decisions 不写长文，而是读入请求和给定的选项，一步给出一个选择、是非判断或分数。Salesforce 在 11 月 6 日介绍过它，称它是 HyperClassifier 的下一代，在 Google 的开放权重模型 Gemma 上训练，并加入了图片和音频输入。这次上榜的是 Preview：上下文 128k，支持文本、图片和音频，通过 Salesforce 的 Agentforce Labs API 以预览形式提供，预览期间免费但有速率限制。"
+            },
+            {
+              "text": "分项上，它在 AA-Paperclip 得 87 分、排第 1，在 EvalSafe-O*NET-AA 得 94 分、为最高；在 HLE-MultiChoice v1.1 得 51 分，与 Bison 31B 并列第 1；在 AA-Omniscience-Decision v1.1 得 69 分、排第 2，落后于 Gemini Decision 2 的 79 分。速度并不突出：决策指数上每题 251 毫秒，在 35 个模型中排第 23，慢于中位数 206 毫秒；在 AA-Paperclip 的研究论文子集上，它的中位耗时为 12.7 秒，GLiDE v1.3 为 3.3 秒，Gemini Decision 2 为 0.5 秒。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-claude-conjectures",
+          "title": "Claude Conjectures",
+          "category": "其他动态 · Anthropic · 12 月 17 日",
+          "body": [
+            {
+              "text": "Anthropic 在 12 月 17 日发布 Claude Conjectures，把 Claude 智能体在公开生物学数据里找到的候选发现整理成开放目录，并提供最高 1 亿美元的资助，让科学家去做实验验证。过去两个月，Anthropic 分子生物学团队和数千个 Claude 智能体一起检索公开的基因组与蛋白质结构数据，得到数万条候选发现，再挑出数百条证据较强、但尚未经实验确认的猜想放进目录。目录里有按八个字母而不是三个字母读取的遗传密码、一个此前被忽略、在人脑中活跃的基因、可能改造成医学工具的天然基因编辑器，以及可能解释鲨鱼嗅觉为何特别灵敏的新一类嗅觉受体。Anthropic 自己的实验室已对其中四条拿到初步证据，包括一类新的 RNA 引导 DNA 切割酶。获批项目起步可获 12 万美元现金（含最多 2 万美元间接费用），另加 10 万美元 Claude 额度，申请者须隶属学术或非营利机构。同期还开源了蛋白质结构比对工具 VIA-align，并把团队的蛋白质与 DNA 数据库 mgdb 做成 Claude 可用的公开连接器。这不是新模型发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/conjectures"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-18-optima-cli",
+          "title": "Optima CLI",
+          "category": "其他动态 · Artificial Analysis · 12 月 17 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 发布 Optima CLI，文章日期为 12 月 17 日。它把 Optima 评测平台的功能搬到终端，可以配合 Claude Code、Codex 等编程智能体，用本地文件或智能体运行记录构建评测、运行并导出结果。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/optima-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-17",
+      "kind": "models",
+      "date": "2026-12-17",
+      "title": "模型动态｜2026-12-17",
+      "intro": "今天最值得看的新模型是 Google DeepMind 的 Gemini Live 1 和 Gemini Live Duplex 1，官方页面时间为北京时间 12 月 17 日 04:00。Duplex 1 是 Google 第一个全双工模型，能同时看、听、说；在 Artificial Analysis 语音对话指数（Speech-to-Speech Index）上，Duplex 1 以 91 分列第 1，Live 1 以 90 分列第 3。Perplexity 凌晨开放了 321B 的多智能体研究模型 Hydra 1 Flash（MIT），并发布用于安全检测的决策模型 Guardian 1 Decider；LangChain 发布评估智能体运行轨迹的 raven-1；腾讯混元上午发布图像模型 Hy Image 3.5 正式版。另外补记字节跳动 12 月 16 日在火山引擎方舟上线的 Seed 2.2 Turbo 和 Seed-World 1.0 Preview，以及 Ai2 在 12 月 16 日放出的 MolmoWeb 2 2B，昨天日报没有收录。今天凌晨已实时报过 Gemini Titanium，傍晚已实时报过 Meta 的 Muse Video 2 / Muse Image 2。",
+      "note": "12 月 17 日的正式日报（北京时间 12 月 18 日 00:22 发出）；日报中回顾的 Gemini Titanium、Muse Video 2 / Muse Image 2 用当天实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-17-gemini-live-1-duplex-1",
+          "title": "Gemini Live 1 和 Gemini Live Duplex 1",
+          "category": "图像、语音与视频 · 闭源 · Google DeepMind · 12 月 17 日",
+          "body": [
+            {
+              "text": "Google DeepMind 发布 Gemini Live 1 和 Gemini Live Duplex 1（闭源），官方页面发布时间为 2026-12-16T20:00Z，即北京时间今天 04:00。两者都建立在 Gemini 4 Live 升级后的基础上，声音更自然，能实时理解视频和屏幕内容。Gemini Live 1 面向大规模部署的语音智能体，支持 70 多种语言和 2000 多种声音，官方称它在 Sierra 的 Tau-Bench 3.0 Voice 上多语言任务完成率为 88.0%，上一代为 79.2%；它已在 Gemini app 手机端的 Gemini Live 中上线。Gemini Live Duplex 1 是 Google 第一个全双工模型，能同时看、听、说：用户说话时它会用「嗯」「对」回应，也会中途插话纠正或反驳，开着视频时说话过程中也一直在看画面；它主要针对英语优化。官方称 Duplex 1 在 Full-Duplex-Bench v1.5 上四项平均 88.4%。截至本次核对，AA 语音对话指数上 Duplex 1（Medium）显示 91 分列第 1，Live 1（High）显示 90 分；精确分数 Duplex 1 为 90.86，Phonic 1.1（High）为 90.18，Live 1 为 89.61，所以 Live 1 列第 3。两个模型都可在 Google AI Studio 试用。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-hydra-1-flash",
+          "title": "Hydra 1 Flash",
+          "category": "通用与对话 · 开放权重 · Perplexity",
+          "body": [
+            {
+              "text": "Perplexity 发布 Hydra 1 Flash（开放权重）。Perplexity 官方 X 账号在北京时间今天 01:10 宣布发布，权重以 MIT 许可证放在 Hugging Face，Hugging Face 上的「Release」提交为北京时间 12 月 16 日 14:12。它是在智谱 GLM-5.3-Flash 基础上只用强化学习后训练的 321B 参数 MoE 模型，每个 token 在 288 个专家中激活 8 个，面向网页研究：可以单独工作，也可以让多个共用同一套权重的副本通过共享留言板分工协作，各自搜索网页、在沙箱里运行代码。模型卡称，在 Perplexity 自建的 WANDR 研究基准上，high 强度下把团队从 1 个扩到 4 个，平均奖励从 65.5% 升到 80.6%，建模延迟从 97 分钟降到 69.3 分钟；单个智能体在相同强度下比基座 GLM-5.3-Flash 高 35 个百分点以上。模型卡引用的 Vals AI 独立评测中，它在 Legal Research Bench v2 上得 55.77%，是截至 12 月 16 日排名第一的开源权重模型，基座为 47.60%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-raven-1",
+          "title": "raven-1",
+          "category": "通用与对话 · 闭源 · LangChain · 12 月 17 日",
+          "body": [
+            {
+              "text": "LangChain 发布 raven-1（闭源），官方页面发布时间为 2026-12-16T16:49Z，即北京时间今天 00:49。它不做对话，而是专门评估智能体的完整运行轨迹：读取一个会话里的消息和工具调用，回答「用户是否不满」「智能体是否陷入循环」这类问题，并标出支持结论的原文位置。它可以处理长达数百万 token 的轨迹，一次回答多个评估问题。LangChain 称在内部基准上它得 77.3 分，每 1000 条轨迹成本 1.14 美元，达到 Opus 5.5 九成的准确率，成本约低 450 倍。它已接入 LangSmith Online Evaluators，12 月 31 日前免费，也可以通过 OpenRouter 调用。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "langchain.com",
+              "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-guardian-1-decider",
+          "title": "Guardian 1 Decider",
+          "category": "通用与对话 · 闭源 · Perplexity",
+          "body": [
+            {
+              "text": "Perplexity 发布 Guardian 1 Decider（闭源），官方 X 账号在北京时间今天 03:38 宣布发布；Perplexity API 更新日志写的是「截至 12 月 15 日」已在 Decisions API 提供。它是用于安全检测的决策模型：输入日志、智能体运行记录或其他内容，再用自然语言提一个是非题，模型一次前向计算就返回「是」的概率，改策略只需改问题，不用重新训练分类器，可用于检查提示注入、智能体是否外传凭据、审计日志等。官方称它在 Perplexity 自建的安全检测基准 SecDetect 上 AUPRC 为 0.923，价格为每百万输入 token 0.02 美元；文档写明上下文窗口为 262,144 token。没有第三方评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "docs.perplexity.ai",
+              "url": "https://docs.perplexity.ai/docs/decisions/guardian"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-seed-2-2-turbo",
+          "title": "Seed 2.2 Turbo",
+          "category": "补记 · 通用与对话 · 闭源 · 字节跳动 · 12 月 16 日",
+          "body": [
+            {
+              "text": "Seed 2.2 Turbo（闭源，字节跳动，12 月 16 日）是字节 Seed 系列的新一代模型，火山方舟的模型发布公告（页面更新时间 2026.12.16 22:41）把它和 Coze 系列首款模型 Coze 2.2 Turbo 都列为「新发布」；昨天日报和去重日志都没有收录。方舟公告称 Seed 2.2 Turbo 在通用 Agent、办公与知识工作、多模态理解上有升级，能端到端完成信息调研、数据分析和长文档交付；同一页上，Seed-Evolving 的本次升级新增了音频输入。Coze 2.2 Turbo 面向企业生产场景，在 Coding 和 Agent 两条线上提升。方舟公告没有给出跑分。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "docs.volcengine.com",
+              "url": "https://docs.volcengine.com/docs/ark/model-release-announcement"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-gemini-titanium",
+          "title": "Gemini Titanium",
+          "category": "通用与对话 · 闭源 · Google · 12 月 17 日",
+          "body": [
+            {
+              "text": "Google 发布了面向网络安全防御的前沿模型 Gemini Titanium（闭源），官方发布时间是北京时间 12 月 17 日 00:00。它只向新设的 Fairwind Beacon 层级中通过额外审查的合作方开放，这一层级面向关键基础设施运营方、盟友政府和获授权的红队与安全研究机构。它能做漏洞发现、漏洞利用验证、渗透测试和补丁修复，还首次为 Gemini 模型训练了三项能力：逆向分析恶意软件和混淆二进制、企业安全运营，以及针对 AI 系统的红队测试。接下来几周，它还会接入自动漏洞发现与修补智能体 CodeMender，并用于 Wiz 的 Red Agent 渗透测试。"
+            },
+            {
+              "text": "按官方公布的成绩，它在 SEC-bench Pro 上的 pass@1 为 92.2%，在新发布的 ExploitBench PLUS 上让 Chrome 漏洞实现任意代码执行的成功率为 63.5%，黑盒渗透测试比 Gemini 4 Neon 高 14.6 个百分点，逆向工程基准 SRE-Bench 的成功率为 99.2%。Chrome 安全团队配合 CodeMender 测试时，它找到的已验证漏洞是同类竞争模型的 5 倍，其中包括 140 个此前未知的漏洞。这些都是官方自测或内部评测。截至本次核对，Artificial Analysis 还没有收录它。价格为每百万输入 token 6 美元、输出 30 美元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-molmoweb-2-2b",
+          "title": "MolmoWeb 2 2B",
+          "category": "补记 · 小模型与端侧 · 开放权重 · Ai2 · 12 月 16 日",
+          "body": [
+            {
+              "text": "Ai2 放出 MolmoWeb 2 2B（开放权重，12 月 16 日），Apache 2.0 许可证。MolmoWeb 2 官方博客在 12 月 2 日的文章里追加了「Update 12/16」一段，宣布放出 2B 权重；Hugging Face 仓库 12 月 12 日已创建，最后一次更新为北京时间 12 月 16 日 15:39。昨天日报和去重日志都没有收录。它是 MolmoWeb 2 视觉网页智能体系列中最小的一个，基于 Qwen3.5-2B，看当前网页截图，输出点击、输入、滚动等浏览器操作；只需 8 GB 显存，可以在笔记本上离线运行，截图和指令不用发给云端。Ai2 自测在 Online-Mind2Web 上成功率为 45.1%（由 GPT-6 Luna 评判），高于 Qwen3.5-27B 的 41.4%；在它评测的 35B 以内开源权重模型中，只有微软的 Fara1.5 电脑操作模型得分更高。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "allenai.org",
+              "url": "https://allenai.org/blog/molmoweb2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-hy-image-3-5",
+          "title": "Hy Image 3.5",
+          "category": "图像、语音与视频 · 闭源 · 腾讯混元 · 12 月 17 日",
+          "body": [
+            {
+              "text": "腾讯混元发布 Hy Image 3.5（闭源），腾讯新闻科技频道 12 月 17 日 10:58 发布官方稿，官方 X 账号在北京时间今天 10:56 发布。这是 9 月 22 日发布的 Hy Image 3.5 preview 的正式版，支持文生图和图生图，一次最多上传 5 张参考图，最高输出 2K 分辨率。新增加三项能力：直接生成带 Alpha 通道的透明背景素材或抠图；一次生成一组风格和主体一致的图；用框选、涂抹、箭头在画面上指明要改的位置。它支持 10 多种语言的创作指令。腾讯内部数百名设计师的盲测显示，正式版比 preview 在文生图上提升 20%、图生图提升 27%、多轮生成一致性提升近 50%；腾讯称它与 Seedream 5.5 整体持平，与 GPT-Image-2.6 仍有差距。价格为 2K 图每张 0.20 元（国际站每张 0.032 美元）。截至本次核对，AA 文生图榜和图像编辑榜上只有 HunyuanImage 3.5 (Preview)，还没有正式版。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "news.qq.com",
+              "url": "https://news.qq.com/rain/a/20261217A07JSN00"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-seed-world-1-0-preview",
+          "title": "Seed-World 1.0 Preview",
+          "category": "补记 · 图像、语音与视频 · 闭源 · 字节跳动 · 12 月 16 日",
+          "body": [
+            {
+              "text": "Seed-World 1.0 Preview（闭源，字节跳动，12 月 16 日）是字节的实时交互世界模型。火山方舟公告将其列为「新发布（邀测）」，调用 API 需要联系客户经理申请；昨天日报和去重日志都没有收录。它根据对时空关系和物理规律的理解，实时生成音画同步的动态世界，可以用键鼠操作、自然语言指令或拖拽轨迹来探索和改变场景。官方没有公布评测成绩。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "docs.volcengine.com",
+              "url": "https://docs.volcengine.com/docs/ark/model-release-announcement"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-muse-video-2-image-2",
+          "title": "Muse Video 2 和 Muse Image 2",
+          "category": "图像、语音与视频 · Meta · 12 月 16–17 日",
+          "body": [
+            {
+              "text": "Meta 发布了新一代视频与图像生成模型 Muse Video 2 和 Muse Image 2。官方研究博客日期为 12 月 16 日，官方发布帖对应北京时间 12 月 17 日 06:08。权重没有开放，两款模型开始在 Muse、Meta Model API，以及 Instagram、Edits、WhatsApp、Messenger 等应用中陆续上线。Muse Video 2 可以用文字、图片、视频或音频作输入，一次生成最长 30 秒、带同步原生音频的片段，支持多镜头叙事、从上一帧接着延长，也能用自然语言修改已有视频。Muse Image 2 提升了文生图的真实感、单图编辑的精确度，以及多轮修改中人物身份的保持。"
+            },
+            {
+              "text": "水平方面，截至本次核对，Artificial Analysis 的带音频文生视频榜上，Muse Video 2（720p）以 Elo 1260 排第 1，领先第二名 PixVerse V7 的 1209 超过 50 分。不带音频的文生视频榜（1248）、不带音频的图生视频榜（1184）和视频编辑榜（1255）上，它也都排第 1，其中视频编辑榜与第二名 HappyWan 的 1245 区间有重叠。带音频的图生视频榜上，它以 Elo 1185 排第 3，与前两名 HappyWan 和 PixVerse V7 的 1186 基本持平。截至核对，Artificial Analysis 的图像榜上还没有 Muse Image 2。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-liveav-bench",
+          "title": "LiveAV-Bench",
+          "category": "评测与榜单 · Google DeepMind · 12 月 17 日",
+          "body": [
+            {
+              "text": "Google DeepMind 随 Gemini Live Duplex 1 发布了新基准 LiveAV-Bench，用来评测能同时看、听、说的实时助手。它把真实的摄像头或屏幕录制和连续的用户语音实时播给模型，在预设时刻检查模型的反应，共 861 段素材（16.4 小时）、1,944 个评分时刻、13 类场景，从三个方面打分：对话是否自然（Natural）、视觉理解和主动反应（Smart）、响应速度（Fast）。论文测试了 4 个模型，综合指数 Gemini Live Duplex 1 为 72.8，Gemini Live 1（proactive video）为 66.6，Qwen3.8-Omni 为 47.6，GPT-Realtime-2.1 为 47.1。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "storage.googleapis.com",
+              "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-immersive-audio-overviews",
+          "title": "Gemini Notebook Immersive Audio Overviews",
+          "category": "其他动态 · Google · 12 月 17 日",
+          "body": [
+            {
+              "text": "Google 在 Gemini Notebook 中推出 Immersive Audio Overviews 测试版，北京时间今天 01:00 发布。这是音频概览的新格式，可以加入音乐、音效，以及多个说话人、语言和口音，未来几周内陆续推送。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-17-model-hardware-standard-arm",
+          "title": "Advancing the Model Hardware Standard with Arm",
+          "category": "其他动态 · Anthropic · 12 月 16 日",
+          "body": [
+            {
+              "text": "Anthropic 发布 Advancing the Model Hardware Standard with Arm，与 Arm、HHMI Janelia 合作扩展 AI 智能体能操作的实体设备范围，并准备把这项标准开源。页面日期为 12 月 16 日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-16",
+      "kind": "models",
+      "date": "2026-12-16",
+      "title": "模型动态｜2026-12-16",
+      "intro": "今天最值得看的是 Google 发布的决策模型 Gemini Decision 2。官方页面日期为 12 月 15 日，发布时间对应北京时间 12 月 16 日 05:00。它不逐字生成答案，而是直接给选项返回概率；官方称它在 Artificial Analysis 决策指数上得 79 分、与第一名并列，AA 页面上它以 79 分列第 2，第 1 是 Fastino 的 GLiDE v1.3（同样显示为 79）。端侧方面，Loyal AI 放出基于 Qwen3.8-27B 的三值权重模型 Loyal 6GB，整个模型下载为 6.16 GB；Cloudy 放出可在 Apple Silicon Mac 上离线运行的 1.1B 语音模型 Caramel-2。评测方面，Artificial Analysis 给 12 月 14 日发布的 DeepSeek V4.1 Flash 1214 补上了 Intelligence Index 成绩 41，在开源权重模型中排第 2，比上一版 1017 的 32 高 9 分。今天早些时候已实时报过 NVIDIA Nemotron 3.5 Decision、Kling 4.5 Preview、BB Arena 上 DeepSeek V4.1 Flash 1214 排第 1，以及 Google 的音乐模型 Lyria 4。",
+      "note": "北京时间 2026-12-16 20:44 的正式日报；日报中回顾的 Nemotron 3.5 Decision、Kling 4.5 Preview、Lyria 4、BB Arena 用对应实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-16-gemini-decision-2",
+          "title": "Gemini Decision 2",
+          "category": "通用与对话 · 闭源 · Google DeepMind · 12 月 16 日",
+          "body": [
+            {
+              "text": "Google DeepMind 发布决策模型 Gemini Decision 2（闭源），已在 Google AI Studio 上线，并在 Gemini for business 中以公开预览形式提供。它和普通对话模型不同：接收文本、图片、音频、视频或 PDF，加上一组预先给定的是非题、选择题或评分题，一次就为每个选项返回概率，不逐字生成答案，适合分类、审核、路由和给智能体挑选工具；官方说一次可以对同一份输入提出数百个这样的问题，长文档和转写稿最长可用到 256K token。官方称它在 Artificial Analysis Decision Index 上得 79 分，比 Gemini Decision 1 高 13 分，与第一名并列，端到端 API 延迟降到 120-170 ms，价格与上一代相同，每百万输入 token 0.10 美元，输出不计费。截至本次核对，AA 决策模型页上它显示为 79 分、列第 2，精确分数为 78.63，每题 123 ms；排第 1 的 GLiDE v1.3 精确分数为 79.14，每题 351 ms。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-loyal-6gb",
+          "title": "Loyal 6GB",
+          "category": "小模型与端侧 · 开放权重 · Loyal AI",
+          "body": [
+            {
+              "text": "Loyal AI 放出 Loyal 6GB（开放权重，Apache 2.0）。Hugging Face 仓库创建于北京时间今天 10:51；官网页面标注的日期是「6 December 2026」，与仓库创建时间不符。它基于 Qwen3.8-27B，共 26.90B 参数，几乎所有权重只取 -1、0、+1 三个值，整个模型连同 tokenizer 打包成一个 6.16 GB 的 GGUF 文件，比 16 位精度的同一模型（53.8 GB）小 8.7 倍。官方称它是为本地 AI 准备的，可以在自己的电脑或笔记本上跑个人助理；保留 262K 上下文，支持思考和工具调用，目前需要用打过补丁的 llama.cpp 运行。模型卡称这是第一个检查点，仍在训练中。模型卡自测的个人助理类成绩为 IFEval 91.8、IFBench 75.9、BFCL v4 75.0、τ³-bench 84.2，均高于 16 位的 Qwen3.8-27B（91.3、71.0、70.8、72.8）和另一个三值 27B 模型 Bonsai 2.5 27B（90.8、71.0、67.2、73.9）。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "loyal.ai",
+              "url": "https://loyal.ai/6gb"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-nemotron-3-5-decision",
+          "title": "Nemotron 3.5 Decision",
+          "category": "小模型与端侧 · 开放权重 · NVIDIA · 12 月 15 日",
+          "body": [
+            {
+              "text": "NVIDIA 发布并开放了决策模型 Nemotron 3.5 Decision，这是它的第一个决策模型，官方博客日期为 12 月 15 日。官方称它是一个 8B 的紧凑模型，模型卡写总参数 8.49B。它不生成文字，而是一次读入状态、问题和给定选项，直接给出每个选项的概率，用来给智能体选模型或工具、在动作执行前做安全检查、判断检索内容是否相关，或决定是否升级给更大的模型或人工。它基于 Ministral 3 稠密 Transformer 并改用双向注意力，上下文 128k，许可证为 OpenMDW 1.1。同一状态上的多个问题可以只读一遍状态就全部作答，也可以让每个问题和状态一起读。"
+            },
+            {
+              "text": "Artificial Analysis 给出的 Decision Index 是 66 分，与 Base Labs 的 Elephant 9B 并列，同为 10B 参数以下开放权重决策模型的第一，高于 Perplexity 的 Decider Flash v1.3（64）。这个分数也与闭源的 TypeSafe Jev 1.14 和 Google 的 Gemini Decision 1 持平（均为 66），并高于 OpenAI 的 GPT-6 Luna（Decisions）（60）。在预发布的 DeepInfra 接口上，它平均每个任务 98 毫秒，是该指数上第四快的模型，不到全部已测决策模型中位数 206 毫秒的一半。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "developer.nvidia.com",
+              "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-caramel-2",
+          "title": "Caramel-2",
+          "category": "图像、语音与视频 · 开源 · Cloudy · 12 月 15 日",
+          "body": [
+            {
+              "text": "Cloudy 放出 Caramel-2（开源，Apache 2.0），一个 1.1B 参数的英文文本转语音模型，面向 Apple Silicon Mac 离线运行。Hugging Face 仓库创建于北京时间今天 09:37，Cloudy 发布页标注 December 15, 2026。它主打像真人说话的效果，会自然地笑、犹豫、结巴，内置一女一男两个声音，有 normal、thinking、happy、excited、serious、shout 六种语气，可以用 p:200 这类标记提示停顿；流式输出时在 M3 Pro 上约 0.2 秒就能听到第一个声音。官方自称是目前最像真人的语音模型，但只公布了自己的识别错误率和自动自然度评分：两个声音合计词错误率 3.60%，UTMOS 自然度 3.74（满分 5），没有与其他模型的对比。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cloudy.so",
+              "url": "https://cloudy.so/caramel"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-phonon-small",
+          "title": "Phonon 4.5M、6.8M 和 13M",
+          "category": "补记 · 图像、语音与视频 · 开放权重 · Gradium · 12 月 15 日",
+          "body": [
+            {
+              "text": "Phonon 4.5M、6.8M 和 13M（Gradium，开放权重，CC BY-NC 4.0）是三个更小的英文端侧文本转语音模型。Hugging Face 博客标注 12 月 15 日；昨天日报核对时这些文章还没有出现，昨天日报和去重日志都没有收录。含解码器在内，Phonon 4.5M 的 8 位量化下载只有 11.5 MB，比 10 月发布的 Phonon 31M 小 5 倍以上；4.5M 内置 9 个声音，6.8M 和 13M 可以用 Gradium Studio 设计或克隆的声音。Gradium 自测中，Phonon 13M 在难句上的词错误率为 1.83%，低于 Phonon 31M 的 2.08%；盲听对比中，13M 的自然度 Elo 为 1563，31M 为 1512。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/phonon-small"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-kling-4-5-preview",
+          "title": "Kling 4.5 Preview",
+          "category": "图像、语音与视频 · 闭源 · Kling AI · 12 月 14 日",
+          "body": [
+            {
+              "text": "Kling AI 发布了新一代视频模型的预览版 Kling 4.5 Preview（闭源），官方博客日期为 12 月 14 日，目前向订阅用户开放，部分企业客户和开发者可以通过 API 使用。它可以从文字或图片一次生成 3 到 45 秒的视频，同时生成对白、立体声音乐和音效；一次生成里可以是一个连续长镜头，也可以是多个镜头。提示词最长 16,000 tokens，可以指定镜头顺序、景别、视角变化、人物动作、对白和节奏。官方称它明显改进了快速运动、复杂运镜和按物理因果展开的过程，人物表情和对话反应也更细腻；这次新增 18 种对白语言，包括法语、阿拉伯语、意大利语和泰语。新的 Draft Mode 可以先用成本更低的 480p 草稿试方案，再生成 1080p 成片，企业用户还可以通过 API 选用 Precision Mode，让结果更贴近固定脚本或分镜。这仍是预览版，官方表示会继续打磨正式版。"
+            },
+            {
+              "text": "截至本次核对，Artificial Analysis 的文生视频和图生视频榜上都还没有 Kling 4.5 的条目，暂时没有第三方成绩。上一代 Kling 4.0 在带音频的文生视频榜列第 14（Elo 1143），在带音频的图生视频榜列第 9（Elo 1137）。12 月 15 日日报核对 Kling 官网时首页已有这条发布的横幅，但日报没有写入，这次补报。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "kling.ai",
+              "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-lyria-4",
+          "title": "Lyria 4",
+          "category": "图像、语音与视频 · 闭源 · Google · 12 月 15 日",
+          "body": [
+            {
+              "text": "Google 发布了新一代音乐生成与编辑模型 Lyria 4（闭源），官方博客日期为 12 月 15 日，当天起在 Google Flow Music、Gemini API 和 Google AI Studio 上线，Gemini app 先向符合条件的 Google AI Ultra 订阅用户做早期预览。它最大的变化是先规划再生成：出声之前先排出一份带时间戳的歌曲结构，从前奏、铺垫到主歌、副歌、桥段和尾奏，并写明每一段的速度、配器、风格和歌词，之后可以只改某一段而不必整首重来。用户可以上传自己的录音作为起点，比如一段鼓点、吉他 loop 或哼唱的旋律，再围绕它加乐器和人声；生成后可以改写某一段的歌词或器乐段落，替换单条乐器轨，保留人声做翻唱，或把整首歌换成另一种风格。它可以生成约 45 秒到 5 分钟的 48 kHz 立体声歌曲，还能在保留歌手音色、旋律和节奏的前提下，把歌词译成英语、西班牙语、法语、意大利语、葡萄牙语和日语。目前 Gemini API 只接受纯器乐上传。"
+            },
+            {
+              "text": "官方没有公布量化评测。截至今天早上核对，Artificial Analysis 的纯音乐榜和人声音乐榜都还没有 Lyria 4。榜上 Google 的上一代里，Lyria 3 Pro 在纯音乐榜以 Elo 1072 列第 5，Lyria 3.5 在人声榜以 Elo 1054 列第 7。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-deepseek-v4-1-flash-1214-aa",
+          "title": "DeepSeek V4.1 Flash 1214 的 Intelligence Index",
+          "category": "评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 15 Dec 分组下新增了 DeepSeek V4.1 Flash 1214（Max）的评测结果，Intelligence Index 为 41。这个模型 12 月 14 日发布，昨天核对时 AA 的发布列表和榜单仍只列 1017 版。41 分比 1017（Max）的 32 分高 9 分，在开源权重模型中排第 2，仅次于 Kimi K3.1 Pro 的 47，高于 Amazon Ergo 的 38；总榜仍由 Claude Fable 5.2（Max）以 65 领先。AA 同时指出它输出很冗长，每个 Intelligence Index 任务平均生成 208k 输出 token，同类中位数为 80k，每个任务平均耗时 15.1 分钟，成本 0.86 美元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-qwen-audio-3-1-asr-streaming",
+          "title": "Qwen Audio 3.1 ASR Flash Message Streaming 流式语音识别结果",
+          "category": "评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "AA 还在同一分组下新增了 Qwen Audio 3.1 ASR Flash Message Streaming 的流式语音识别结果。在 AA 流式语音识别榜上，它的最终转写词错误率为 2.04%，在 56 个条目中最低，其后是 Zoom Scribe V2.1 Pro Live 的 2.44% 和 MAI-Transcribe-2-Streaming 的 2.51%；说话结束后到输出最终文本平均约 0.79 秒。这是已有模型的新评测结果，不是新发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/speech-to-text/streaming"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-bb-arena-deepseek",
+          "title": "BB Arena v2.0：DeepSeek V4.1 Flash 1214 排第 1",
+          "category": "评测与榜单 · BB Arena · 12 月 14 日",
+          "body": [
+            {
+              "text": "独立网络安全评测 BB Arena 在 12 月 14 日更新的 v2.0 榜单上，把 DeepSeek 开放权重的 DeepSeek V4.1 Flash 1214（Max）排在 20 个入榜配置的第 1。这个评测让模型作为自主智能体，在看不到源码、没有提示的情况下，对 100 个网页和 API 环境寻找并验证漏洞，每个环境要逐级完成四个阶段才算解决。它解决了 37 个，其中 28 个第一次尝试就解决，高于第二名 Amazon Ergo 1.0（High）的 32 个和第三名 Claude Opus 5（High）的 22 个；上一版 DeepSeek V4.1 Flash 1017（Max）解决了 21 个，排第 4。费用方面，它每解决一个环境平均 1.08 美元，也是榜上最低，Ergo 1.0 为 5.91 美元，Claude Opus 5 为 41.97 美元；输出速度 228.2 token/s，测试中没有因安全策略拒绝请求。这个模型 12 月 14 日发布时已经报过，当时只写了官方自测成绩；这条是它发布后的第三方评测结果，之前没有报过。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blackboxarena.ai",
+              "url": "https://blackboxarena.ai/"
+            },
+            {
+              "label": "blackboxarena.ai",
+              "url": "https://blackboxarena.ai/models/deepseek-flash-1214-max/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-16-google-flow-agent",
+          "title": "Google Flow agent",
+          "category": "其他动态 · Google · 产品更新 · 12 月 16 日",
+          "body": [
+            {
+              "text": "Google 发布重新设计的 Google Flow agent，北京时间今天 02:00 上线早期体验，面向符合条件的 Google AI Ultra 订阅用户（桌面网页版）。它可以在一个对话里规划、生成、配乐和剪辑最长 60 秒的多镜头视频，配乐使用 Lyria。这是产品更新，不是新模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-16",
+      "kind": "cuhk",
+      "date": "2026-12-16",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-16）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。工程学院与校级：自上次以来，官方页面没有新的、且属于沙田本部工程或 CSE 的学术动态。CSE 的 Heng Pheng-Ann 教授入选高被引科学家 2026，此前已作为重复报道排除，这次仍不列入。",
+      "note": "本期日期是汇总日期 2026-12-16，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-16-iccd2026-poster-award",
+          "title": "博士生 Shuo Ren 获 IEEE ICCD 2026 最受欢迎海报奖",
+          "category": "CSE；2026 年 12 月 15 日（页面更新日；RSS 发布时间约为当日 15:22，UTC+8）",
+          "body": [
+            {
+              "text": "何宗易（Tsung-Yi Ho）教授指导的博士生 Shuo Ren，在 2026 年 11 月 16 日至 18 日于香港举行的第 44 届 IEEE International Conference on Computer Design（ICCD 2026）学生研究论坛上，获 Most Popular Poster Award。海报题为 “Towards Autonomous Design Optimization: From Human-Crafted Methods to Agentic EDA”，探讨 AI 智能体如何根据芯片设计工具的反馈，决定回溯哪些设计步骤并编写程序修正布局错误。同文还提到，他与同系队友 Libo Shen 组成的 Team FlynnCarry，在第三届集成芯片与芯粒技术开源社区大赛的 Agentic Optimization 赛道获一等奖，并在 2026 EDA 精英挑战赛全国总决赛获二等奖。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/iccd2026/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-15",
+      "kind": "models",
+      "date": "2026-12-15",
+      "title": "模型动态｜2026-12-15",
+      "intro": "今天最值得看的是 PixVerse 在 12 月 15 日正式发布的视频模型 PixVerse V7。此前以匿名条目 Kung Fu Santa Preview 出现在 Artificial Analysis 视频榜上的模型就是它；截至本次核对，它在带音频的文生视频榜以 Elo 1209 列第 1，HappyWan 为 1197。Artificial Analysis 还在 12 月 14 日发布了投行建模智能体评测 ATLAS-Finance-AA，17 个模型里通过率最高的 GPT-6.3 Astra（max）也只通过了 29.3% 的尝试。此外，字节跳动发布 3D 生成模型 Seed3D 3.0，Suno 向订阅用户推送 v6.1，腾讯放出同声传译模型 LIVoice-Simul-4B，上海 AI 实验室放出决策模型家族 Sage-Decision-1.5，OpenAI 推出让 ChatGPT 实时操作 Mac 的 Skydive。今天已实时报过 Google 新 Gemini agent 与 Gemini Live 的智能体能力，以及 Kreflux AI 开放的奖励模型 Kreflux-Reward-9B。",
+      "note": "北京时间 2026-12-15 20:54 的正式日报；日报中回顾的 Gemini agent 与 Kreflux-Reward-9B 用当天实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-15-pixverse-v7",
+          "title": "PixVerse V7",
+          "category": "图像、语音与视频 · 闭源 · PixVerse · 12 月 15 日",
+          "body": [
+            {
+              "text": "PixVerse 正式发布旗舰视频模型 PixVerse V7（闭源），已在网页端、移动端和 API 上线。它的 beta 模式可以一次生成最长 60 秒、带原生音频的连续视频，单次最多 40 个镜头，输出最高 2K；提示词里可以用精确到 0.1 秒的时间戳安排剪辑、动作和对白，也能同时参考图片、视频和音频。Artificial Analysis 今天北京时间 14:03 发帖确认，匿名的 Kung Fu Santa Preview 就是它。截至本次核对，带音频的文生视频榜上它以 Elo 1209 列第 1，HappyWan 为 1197，两者区间有重叠；带音频的图生视频榜上两者同为 1186，HappyWan 列第 1、它列第 2。AA 列出的价格是 V7 每分钟 8.45 美元，HappyWan 每分钟 12 美元。"
+            },
+            {
+              "text": "视频榜上，原来的 Kung Fu Santa Preview 已改名为 PixVerse V7；不带音频的文生视频榜上，PixVerse V7 与 HappyWan 同为 1196，PixVerse V7 列第 1。AA Changelog 在 14 Dec 分组下仍只有今天已核查过的两条供应商性能条目，LLM 榜仍由 Claude Fable 5.2（max）以 65 领先。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "pixverse.ai",
+              "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-sage-decision-1-5",
+          "title": "Sage-Decision-1.5",
+          "category": "通用与对话 · 开放权重 · 上海 AI 实验室 · 12 月 15 日",
+          "body": [
+            {
+              "text": "上海 AI 实验室在 Hugging Face 放出决策模型家族 Sage-Decision-1.5（开放权重），有 0.8B、2B、4B、9B、27B 五个尺寸，27B 基于 Qwen3.8-27B，其余基于 Qwen3.5，许可证标为 Apache 2.0；五个仓库创建于北京时间今天 16:53，没有单独的发布公告。它不生成文字，而是接收一段状态、一组带选项的问题和可选的图片，一次前向就为每个问题给出经过校准的概率，适合分类、打分、是非判断这类结构化决策。模型卡自测的 Public Decision Index 0.3 上，27B 为 73.76，4B 为 68.63，0.8B 为 50.82，高于卡中列出的 Gemini Decision 1（60.82）和 Jev 1.14（60.70）；这些都是发布方自己的成绩。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-viridian-1-8b-preview-sft",
+          "title": "Viridian-1-8B-Preview-SFT",
+          "category": "小模型与端侧 · 开放权重 · Sber AI-Forever",
+          "body": [
+            {
+              "text": "Sber 旗下的 AI-Forever 放出 8B 混合架构模型的指令微调预览版 Viridian-1-8B-Preview-SFT（开放权重），以及长上下文的 Flash 版本，均为 Apache 2.0，仓库创建于北京时间今天 02:47。它的预训练检查点 11 月 24 日已经上传，这次补上的是微调版本；模型由 KDA 层和 MLA 层交错组成，预训练 5.3 万亿 token，Flash 版模型卡称长上下文负载提速 4 倍以上。模型卡自测 MMLU-Pro 69.04、GPQA Diamond 54.55，高于 Instella-MoE-16B-A3B-SFT 的 66 和 41.4。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/ai-forever/Viridian-1-8B-Preview-SFT"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-kreflux-reward-9b",
+          "title": "Kreflux-Reward-9B",
+          "category": "小模型与端侧 · 开源 · Kreflux AI · 12 月 14–15 日",
+          "body": [
+            {
+              "text": "Kreflux AI 开源了奖励模型 Kreflux-Reward-9B，权重以 Apache 2.0 发布。官方新闻页日期是 2026 年 12 月 14 日，Hugging Face 上的发布文章标为 12 月 15 日。它不生成文字，而是把一个问题和一个候选回答一起读一遍，用一次前向直接给出一个分数，用来给大量候选回答排序（Best-of-N），或为偏好训练筛选样本。相比让大模型逐字生成评判，这样做更快，结果也固定。它基于 Qwen3.5-9B，去掉视觉部分后为 7.94B 参数，沿用其混合线性注意力，原生上下文 262k，bfloat16 权重约 14.8 GB，单张 24 GB 显卡可以放下。作者自测 RewardBench 2 总分 75.21，高于文中列出的 URM-LLaMa-3.1-8B（73.94）、Skywork-Reward-Llama-3.1-8B（73.14），也高于把 GPT-4.1 当生成式裁判的 72.32。单张 A100 上约每秒打 26.66 个回答。短板是严格指令遵循一项只有 45.63，作者认为训练用的偏好数据很少惩罚细小但明确的格式违规。这些分数都是发布方自己测的，暂无第三方评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "kreflux.com",
+              "url": "https://kreflux.com/news/kreflux-reward-9b"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-seed3d-3-0",
+          "title": "Seed3D 3.0",
+          "category": "图像、语音与视频 · 闭源 · 字节跳动 Seed · 12 月 14 日",
+          "body": [
+            {
+              "text": "字节跳动 Seed 发布 3D 生成模型 Seed3D 3.0（闭源），官方博客日期为 12 月 14 日，相关报道在北京时间 12 月 15 日凌晨出现，昨天日报没有写到。几何分辨率最高 4K，纹理最高 8K，几何精度分五档；可以输入 1 至 6 张参考图补全侧面和背面，还能把物体拆成可单独编辑的部件。官方称 120 名专业评审在与五个主流 3D 生成模型的成对比较中更偏好它，但没有给出具体数字；API 计划在 BytePlus 上线。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "seed.bytedance.com",
+              "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-suno-v6-1",
+          "title": "Suno v6.1 和 v6.1-wild",
+          "category": "图像、语音与视频 · 闭源 · Suno · 12 月 15 日",
+          "body": [
+            {
+              "text": "Suno 发布 v6.1 和 v6.1-wild（闭源），北京时间今天 00:53 发布，向订阅用户推送。官方称人声和乐器更清晰，长歌后半段更稳定，分轨串音更少，也更能跟随长提示、MIDI 旋律和方括号里的制作提示；v6.1-wild 则换来更多样的旋律和音色。官方没有公布量化评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "suno.com",
+              "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-livvoice-simul-4b",
+          "title": "LIVoice-Simul-4B",
+          "category": "补记 · 图像、语音与视频 · 开放权重 · 腾讯 IEGG · 12 月 14 日",
+          "body": [
+            {
+              "text": "腾讯 IEGG 放出流式语音到语音同声传译模型 LIVoice-Simul-4B（开放权重），支持中、英、日、韩之间的 10 个方向，一边听一边决定何时开始翻译，并用说话人原声输出译音。Hugging Face 仓库创建于北京时间 12 月 14 日 19:42，昨天日报没有写到，今天 GitHub 上又补了技术报告。权重标为 Apache 2.0，但需要申请下载，且不面向欧盟使用。技术报告中，FLEURS 十个方向平均 ASR-BLEU 为 23.17，高于 GPT-Realtime-Translate 的 17.01，低于 Qwen3.8-LiveTranslate 的 25.51。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/tencent/LIVoice-Simul-4B"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-atlas-finance-aa",
+          "title": "ATLAS-Finance-AA",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 14 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 14 日发布 ATLAS-Finance-AA，让智能体在模拟公司的邮件、聊天、文件等应用里找资料，在 Excel 里做出投行级别的财务模型，只有满足所有关键检查项才算通过。17 个模型中，GPT-6.3 Astra（max）通过率最高，为 29.3%，其后是 Claude Fable 5.2（max）的 24.7% 和 Claude Opus 5.5（max）的 24.0%；有 9 个模型通过率不到一成。GPT-6.3 Astra（max）平均能拿到 73.6% 的评分权重，说明模型大多能把表格做个大概，却很少全部做对；情景与敏感性分析是最弱的一项，平均只有 43%。昨天日报核对时 AA 文章页最新仍是 12 月 11 日的文章，这篇是之后新增的。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/atlas-finance-aa"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-skydive",
+          "title": "Skydive",
+          "category": "其他动态 · OpenAI · 产品上线 · 12 月 15 日",
+          "body": [
+            {
+              "text": "OpenAI 发布 Skydive，北京时间今天 02:00 上线。它是 ChatGPT macOS 桌面应用里的新界面，用户用语音或文字下指令，它看着桌面的实时视频流点击、输入和操作应用。官方称它在 OSWorld 2.1 上的准确率与原有电脑操作功能相近，但每道题约 2 分钟，原来约 11 分钟；目前面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户开放。这是产品上线，不是新模型。"
+            },
+            {
+              "text": "OpenAI 还在把 ChatGPT 的「Work」智能体模式并入普通对话，取消单独的 Chat 和 Work 标签，正向 Plus、Pro 和 Business 用户推出。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/meet-skydive"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-15-gemini-agent",
+          "title": "Gemini agent 与 Gemini Live 智能体能力",
+          "category": "其他动态 · Google · 产品上线 · 12 月 15 日",
+          "body": [
+            {
+              "text": "Google 推出了新的 Gemini agent，把 Gemini 做成会主动办事的日常助手。官方博客发布时间是 12 月 14 日 17:00 UTC，即北京时间 12 月 15 日 01:00。它在 Gemini 应用里新增一个「Agent」标签，把随手提问、正在推进的计划和后台任务放在同一段连续对话里，打字或说话都可以，也会记住上次停在哪里。每天早上，它会根据用户的收件箱和日历整理一份简报；白天一般不打扰，只有账单快到期、日程撞车、来了紧急邮件这类事才主动提醒。它可以在用户选择连接的 Gmail、日历、云端硬盘和照片之间办事，比如起草邮件回复、在网上比价，也能替用户给商家打电话询价。发送消息或完成购买之前，需要用户确认。这个标签先向美国、加拿大、澳大利亚和韩国免费陆续开放，覆盖手机、网页和桌面端，官方称明年初扩展到更多国家；英国和欧洲经济区目前不在范围内。"
+            },
+            {
+              "text": "同一天，Gemini Live 在 Android 和 iOS 上面向全球推出新的智能体能力，由 12 月 2 日已发布的闭源模型 Gemini 4 Live 驱动，支持 70 多种语言。用户可以边说话边打开摄像头或共享屏幕，把眼前的东西交给它在后台处理，比如把店里看到的商品加进愿望清单；挂断、锁屏或去开会之后，任务还会继续，完成后通知用户。这两项都是产品能力上线，不是新模型发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-15",
+      "kind": "suanming",
+      "date": "2026-12-15",
+      "title": "算命大师｜2026-12-15",
+      "intro": "主题：定界。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-15-theme",
+          "title": "定界",
+          "body": [
+            {
+              "text": "今天像冬日上午一扇关着的窗：外面有光，屋里却更适合先把自己的界线看清楚。适合独自把一件事定下来，并写成自己能遵守的一句规则；不宜把还没想好的计划拿出去张扬，也不宜临时改口去迎合外面的催促。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-15-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "挑一件拖着没定的小事，今天只给它一个明确的去或留"
+            },
+            {
+              "text": "把这条决定写成一句短规则，贴在电脑边或笔记本首页"
+            },
+            {
+              "text": "决定前独自核对一遍相关的邮件或记录，确认没有漏掉的条件"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-15-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "把刚冒出来的新计划发到群里，请大家一起起哄定调"
+            },
+            {
+              "text": "别人一催就改掉自己刚写下的那条界线"
+            },
+            {
+              "text": "为了显得积极，同时答应几件要对外展开的新安排"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-15-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：列出一件需要自己拍板的小事，写下支持和反对各一条"
+            },
+            {
+              "text": "下午：选定一边，写成一句规则，只告诉必须知道的那一个人"
+            },
+            {
+              "text": "晚上：按这条规则收工，不再反复打开同一件事重新商量"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-15-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "太阳：今天留意哪件事其实已经清楚，只是你还没把它放到明处。把那一点看明白，再决定要不要说出去。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-15-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 1：适合由自己先定下一件小事的方向，而不是等一圈意见齐了再动手。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-14",
+      "kind": "models",
+      "date": "2026-12-14",
+      "title": "模型动态｜2026-12-14",
+      "intro": "今天最值得看的是 DeepSeek 在北京时间今晚 20:00 前后发布的 DeepSeek-V4.1-Flash-1214。官方更新日志把它的日期记为 2026-12-14，网页端、App 和 API 已同步切换，权重以 MIT 许可证开放。官方自测里，Terminal-Bench 4.1 从上一版 1017 的 39.2 升到 61.1，并称借助并行工具调用大幅缩短了完成任务的时间。评测方面，Artificial Analysis 在北京时间今天 10:09 发帖称阿里的 HappyWan 在其六个视频榜上都排第 1；截至本次核对，带音频的文生视频榜第 1 是匿名的 Kung Fu Santa Preview，HappyWan 排第 2。",
+      "note": "北京时间 2026-12-14 20:38 的正式日报。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-14-deepseek-v4-1-flash-1214",
+          "title": "DeepSeek-V4.1-Flash-1214",
+          "category": "通用与对话 · 开放权重 · DeepSeek · 12 月 14 日",
+          "body": [
+            {
+              "text": "DeepSeek 把 V4.1 Flash 更新为这一版，官方称在 NVIDIA 与昇腾 950DT GPU 上联合训练，重点全面增强智能体能力，尤其是长程复杂任务。它能看图，上下文 1M token，API 仍用 deepseek-flash 调用，价格不变；Hugging Face 上的发布提交在北京时间 19:39。和 1017 版相比，它在总输出长度相近的情况下用并行工具调用减少等待工具返回的轮次，从而缩短完成任务的时间；官方还强调长程电脑操作能力的提升，可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架里配合 Computer Use 后端使用，并能用较少提示从零搭建完整项目，包括 3D 建模和从视频重建动态场景。官方模型卡的自测成绩：Terminal-Bench 4.1 为 61.1，接近 GPT 6.2 Sol 的 61.5，低于 Kimi K3.1 Pro 的 68.2 和 Claude Opus 5.5 的 66.4；Terminal-Bench Science 0.1 为 46.5（1017 版 11.3），低于 GPT 6.2 Sol 的 67.1；SWE-sweep 为 13.1，高于 GPT 6.2 Sol 的 11.6 和 Claude Opus 5.5 的 10.1；OSWorld V2.1 为 83.3，高于 GPT 6.2 Sol 的 75.5，低于 Claude Opus 5.5 的 87.2；清华私有测试集 THU-ResearchMath 为 65.7，低于 GPT 6.2 Sol 的 86.2。官方的总体评价是，它的综合表现已与体量数倍于它的开源模型相当，但仍落后于领先的闭源模型。Artificial Analysis 尚未公布它的评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "api-docs.deepseek.com",
+              "url": "https://api-docs.deepseek.com/updates/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-14-happywan-video-leaderboards",
+          "title": "HappyWan 视频榜名次",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 14 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在北京时间今天 10:09 发帖称，阿里的闭源视频模型 HappyWan 在其六个视频榜上都排第 1。截至本次核对：图生视频带音频榜上 HappyWan 与 Kung Fu Santa Preview 同为 Elo 1186，HappyWan 列第 1；图生视频不带音频榜 HappyWan 第 1，Elo 1183；不带音频的文生视频榜 HappyWan 第 1，Elo 1195；视频编辑带音频榜 HappyWan 第 1，Elo 1247，高于 Wan 3.0 的 1216；不带音频的视频编辑榜 HappyWan 第 1，Elo 1219。唯一例外是带音频的文生视频榜：Kung Fu Santa Preview 以 Elo 1209 列第 1，HappyWan 以 1197 列第 2，两者的 95% 区间有重叠。12 月 13 日日报记录时，Kung Fu Santa Preview 在图生视频带音频榜以 Elo 1172 列第 1，现在这一榜由 HappyWan 领跑。价格方面，HappyWan 的视频编辑为每分钟 24 美元，是 Wan 3.0 每分钟 12 美元的两倍。Artificial Analysis Changelog 的最新分组仍是 11 Dec 2026，DeepSeek 新版还没上 AA 的 LLM 榜。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-14",
+      "kind": "suanming",
+      "date": "2026-12-14",
+      "title": "算命大师｜2026-12-14",
+      "intro": "主题：通气。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-14-theme",
+          "title": "通气",
+          "body": [
+            {
+              "text": "今天像周一清晨刚拉开的一层薄雾：路已经露出来，远处的轮廓却还不清楚。新一周适合先和要共事的人把话对上，确认彼此理解的是同一件事；不宜凭猜测替别人下结论，也不宜一早就同时铺开好几条线。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-14-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "约一位同事或合作的人，把这周要一起推进的一件事当面或通话说开"
+            },
+            {
+              "text": "发一条短消息，请对方用自己的话复述一遍分工，看看是否和你想的一致"
+            },
+            {
+              "text": "出门前把今天最想问清的那一句写在便签上，夹进笔记本"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-14-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "对方还没回复，就按自己的猜测替他定下安排"
+            },
+            {
+              "text": "周一上午同时开好几条新线，哪一条都没和人对齐"
+            },
+            {
+              "text": "在群里用含糊的一句「到时候再说」，把该讲明的时间点留白"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-14-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：列出这周需要和别人对齐的一件事，写下两个要确认的问题"
+            },
+            {
+              "text": "下午：找对方谈或发消息，把分工和交付时间说清楚，只谈这一件"
+            },
+            {
+              "text": "晚上：记下已经谈拢的一句；没谈清的留到明天，夜里不再补发长消息"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-14-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "月亮：今天留意那些看起来已经明白、其实还隔着一层的信息。先问一句、听对方怎么说，再按自己的猜测行动。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-14-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 9：适合把上周没收尾的一件小事收住，再去和人说开这周要一起做的事，不必两头同时铺开。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-14",
+      "kind": "cuhk",
+      "date": "2026-12-14",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-14）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。CSE 与校级今天没有其他未报的新学术动态。CSE 新闻页最新一条仍是之前已处理过的内容。12 月 12 日那条「结合 3D 打印与机器人辅助的全髋关节置换」是医学院骨科的临床成果，不属于工程学院或 CSE，所以没有收录。",
+      "note": "本期日期是汇总日期 2026-12-14，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-14-atec2026-concludes",
+          "title": "ATEC2026 人工智能与机器人真实世界极限挑战赛落幕，青岚战队夺冠",
+          "category": "工程学院；校方发布于 2026 年 12 月 13 日",
+          "body": [
+            {
+              "text": "港中大与 ATEC 前沿科技探索社区联合主办的决赛于 12 月 13 日结束。经过两天角逐，全球 20 强队伍中的青岚战队夺得冠军，奖金约 120 万港元。比赛项目包括山地越野、收集垃圾和自主灭火；中大天石机器人研究所在闭幕礼上做了机器人演示。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-13",
+      "kind": "models",
+      "date": "2026-12-13",
+      "title": "模型动态｜2026-12-13",
+      "intro": "截至北京时间 12 月 13 日约 21:00，各大实验室的官方页今天都没有新的模型发布，Artificial Analysis Changelog 的最新分组仍是 11 Dec 2026。今天补记三条此前日报没写到的动态：ACE Music 在 12 月 11 日开放了本地运行的音乐生成模型 ACE Music v1 Flash；一个没公布开发者的视频模型 Kung Fu Santa Preview 在 12 月 12 日晚登上 Artificial Analysis 图生视频榜第 1；OpenAI 在 13 日凌晨公开了 12 篇数学文稿，其中包括一份扩展黎曼猜想的证明稿。",
+      "note": "北京时间 2026-12-13 20:43 的正式日报。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-13-ace-music-v1-flash",
+          "title": "ACE Music v1 Flash",
+          "category": "补记 · 图像、语音与视频 · 开放权重 · ACE Music · 12 月 11 日",
+          "body": [
+            {
+              "text": "这是 ACE Music v1 专门为本地推理训练的版本。给一段描述，可以附上歌词，它就能生成最长 10 分钟、48 kHz 立体声的整首歌，可用 30 种语言演唱，也可以只做纯音乐。它的语言模型基于 Qwen3.5 2B，改成了循环 Transformer：中间 8 层默认每个 token 跑两遍，用较小的权重和显存获得更深的计算。音频边写边播，RTX 5090 上 4.4 秒出第一段声音，一首 3 分 40 秒的歌 55 秒写完，8 GB 显存的笔记本显卡也能跑。它还能先用 ABC 记谱写出旋律与和弦，按你的修改继续生成，或者翻唱你给的歌曲。官方在 WildSongBench 上的结果里，Flash 的 SongBench 均分为 6.582，高于 YuE2 的 6.494，是它比较过的开放权重模型里最高的；提示词跟随得分 Q3O 为 4.791。ACE Music v1 本身在 Artificial Analysis 的 AA-Music-Vocal v1.1 榜上排第 1，Elo 1159，高于 Suno v6 的 1147。Hugging Face 上的权重首次提交是北京时间 12 月 11 日 12:24。权重用的是 ACE Music v1 Flash Community License，代码是 Apache 2.0。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-13-kung-fu-santa-preview",
+          "title": "匿名条目 Kung Fu Santa Preview 登图生视频榜第 1",
+          "category": "补记 · 评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "Artificial Analysis 视频榜上出现了一个匿名条目 Kung Fu Santa Preview。榜单只把开发者写成「Kung Fu Santa」，没有公布背后的公司或发布日期，价格一栏写的是 Coming soon。截至本次核对，它在 AA-Video-I2V v2.1 图生视频榜（带音频）排第 1，Elo 1172，高于第二名 MAGI-2 的 1157 和 Dreamina Seedance 2.5 的 1156；不带音频的图生视频榜也是第 1，Elo 1162。在带音频的文生视频榜 AA-Video-T2V v2.1 上它排第 4，Elo 1170，前三名是 Agnes Video 3.0 Preview（1173）、Utopai X（1172）和 Wan 3.0（1170）。X 上大约从北京时间 12 月 12 日 21:18 开始有人讨论这个名字，12 月 12 日日报没有写到。开发者公开身份之前，这些名次只说明它在盲投票里受欢迎，不能归到某一家公司。"
+            },
+            {
+              "text": "LLM 榜上 Claude Fable 5.2（max）仍以 65 领先，GPT-6.3 Astra（max）为 64。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-13-openai-math",
+          "title": "OpenAI 公开 12 篇数学文稿",
+          "category": "其他动态 · OpenAI · 12 月 13 日",
+          "body": [
+            {
+              "text": "OpenAI 在北京时间 12 月 13 日 00:59，向 GitHub 仓库 openai/math 提交了 12 篇新的数学文稿和配套的 Lean 形式化证明。仓库的更新记录把这一批记为 December 12, 2026。其中一份扩展黎曼猜想的证明稿标注 12 月 11 日、共 145 页，主张每个数域的 Dedekind zeta 函数的非平凡零点都在临界线上；取有理数时，这就是黎曼猜想。另外 11 篇涉及超越理论和丢番图问题，比如 abc 猜想。MIT 的 Andrew Sutherland 和滑铁卢大学的 Michael Rubinstein 分别公开了自己的检查结果，都说 Lean 检查全部通过。不过，形式化陈述是否准确表达了论文的主张，还需要另行确认。OpenAI News 页面上没有对应文章。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/openai/math"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-13",
+      "kind": "suanming",
+      "date": "2026-12-13",
+      "title": "算命大师｜2026-12-13",
+      "intro": "主题：休整。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-13-theme",
+          "title": "休整",
+          "body": [
+            {
+              "text": "今天像冬日午后一块干净的窗玻璃：光是亮的，却不催人出门。适合把一周耗掉的力气收回来，顺手修好一件搁着的小毛病；不宜把周日排成补班，也不宜用热闹把精神又散掉。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-13-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "留一段不被消息打断的休息，醒来后先不急着看手机"
+            },
+            {
+              "text": "修好一件拖了几天的小毛病，比如换一节电池、补一颗扣子，或拧紧一颗松了的螺丝"
+            },
+            {
+              "text": "晚上泡一杯热的，把这周最累的那一处轻轻活动开"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-13-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "把周日当成补班日，提前摊开下周的新任务"
+            },
+            {
+              "text": "连着刷消息或短视频，人歇着，精神却越歇越空"
+            },
+            {
+              "text": "答应一场临时加塞的应酬，把留给自己的半天让出去"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-13-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：吃一顿不赶时间的早饭，先把身体安顿下来"
+            },
+            {
+              "text": "下午：只修一件搁着的小事，修完就停"
+            },
+            {
+              "text": "晚上：早点洗澡，把明天要穿的衣服放好，不再打开工作窗口"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-13-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "星星：今天留意一件让你觉得还能慢慢好起来的小事。不必急着证明什么，先让自己恢复一点清楚和轻松。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-13-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 8：适合把力气用在一件能收拢、能管住的实事上，比如把这一周用掉的物品和待办清点一遍，而不是同时张开很多摊子。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-13",
+      "kind": "cuhk",
+      "date": "2026-12-13",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-13）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。CSE 与校级今日没有其他未报的新学术动态。CSE 新闻页最新的「Heng Pheng-Ann 教授入选高被引科学家 2026」是 11 月 27 日校方新闻稿的摘录，高被引一事 12 月 5 日已报过，这次不再重复。",
+      "note": "本期日期是汇总日期 2026-12-13，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-13-atec2026-challenge",
+          "title": "中大连续第二年举办 ATEC2026 人工智能与机器人真实世界极限挑战",
+          "category": "工程学院；校方发布于 2026 年 12 月 12 日",
+          "body": [
+            {
+              "text": "港中大与 ATEC 前沿科技探索社区联合主办，决赛于 12 月 12–13 日在香港举行。全球 447 支队伍、769 人参赛，20 强晋级决赛，角逐约 120 万港元奖金；赛事主席为中大天石机器人研究所所长刘云辉教授。决赛包括山地越野多任务（识别目标、收集垃圾、越障）和 12 月 13 日中午的自主灭火赛，结果将在闭幕礼公布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhk-hosts-ai-and-robotics-real-world-extreme-challenge-for-second-consecutive-year/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-12",
+      "kind": "models",
+      "date": "2026-12-12",
+      "title": "模型动态｜2026-12-12",
+      "intro": "今天值得看的是几款开放权重的专用或研究模型。上海创智学院的发布页把 Nex N3 标为 12 月 12 日发布：基座已在 12 月 8 日开源，页面同时给出后训练预览 Nex N3-Flash-Preview，官方写其 AA 智能指数为 30.32。Aleph Alpha 发布面向研究的英德双语 MoE Bienenelfe-Mini，总参数 11.9B、每个 token 激活 0.65B。Cloudflare 在北京时间今天凌晨上线第二代决策模型 Clef 2，权重以 Apache 2.0 开放。另外补记了此前日报没有写入的 12 月 11 日发布。",
+      "note": "北京时间 2026-12-12 20:36 的正式日报；日报中回顾的 GPT-6.3 Astra 与 Beam 2.0 检查点评测用 12 月 12 日凌晨实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-12-nex-n3",
+          "title": "Nex N3 / Nex N3-Flash-Preview",
+          "category": "通用与对话 · 基座开放权重，Flash Preview 未见权重 · 上海创智学院 · 12 月 12 日",
+          "body": [
+            {
+              "text": "这是面向智能体任务的 MoE，发布页写总参数 266B、每 token 激活 13B、原生上下文 1M。基座 Nex N3-266B-Base 和退火前的 Nex N3-266B-Phase3 已在 12 月 8 日开源，今天的页面把这一代和后训练预览版放在一起介绍。官方给出 Flash Preview 在 AA Intelligence Index v5.0.2 上 30.32 分，高于参数量约为其四倍的 Mistral Large 4（26），高于 GLM-5.3 Flash 的 28，低于 DeepSeek V4.1 Flash 1017 的 32。办公文档问答 OfficeQA Pro 为 72.18，高于 Claude Opus 5.5 的 67.70 和 Kimi K3.1 Pro 的 67.40。Artificial Analysis 的模型页把 Flash Preview 标为闭源，Hugging Face 的 nex-agi 组织下目前只有两套基座权重。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "nex-agi.com",
+              "url": "https://nex-agi.com/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-clef-2",
+          "title": "Clef 2",
+          "category": "通用与对话 · 开放权重 · Cloudflare · 北京时间 12 月 12 日 01:00",
+          "body": [
+            {
+              "text": "Cloudflare 把第二代决策模型放到 Workers AI。它不写回答，而是读取一段状态和一组带类型的问题，为每个允许的选项返回概率，适合分类、路由和工具选择。相比 10 月的 Clef，它换成新的 Qwen4 混合专家骨干，一次请求最多可读 32 张图片，原先是 4 张；官方称典型请求约 100 毫秒，长输入上最多比 Clef 快 2.7 倍。Cloudflare 自己的对比里，When2Call 准确率为 96.7%，Clef 为 72.5%；MMLU-Pro 为 91.0%，Clef 为 66.0%。权重以 Apache 2.0 开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "developers.cloudflare.com",
+              "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-bienenelfe-mini",
+          "title": "Bienenelfe-Mini",
+          "category": "小模型与端侧 · 开放权重 · Aleph Alpha · 12 月 12 日",
+          "body": [
+            {
+              "text": "这是 Bienenelfe 家族里最小的一款，面向研究，英德双语、带推理。它原本是开发 Bienenelfe 1.0 和 1.1 时用来试训练配方的小模型，默认 FP8 约需 12GB 显存。官方同时放出基座、SFT 之后，以及强化学习之后的最终模型。官方定义的 Overall 分数上，基座为 71.0，后训练后为 65.5，高于 MiniCPM5 2B 的 57.7 和 Qwen3.5 4B 的 59.4；只有更大的 Bienenelfe 1.0、1.1，以及后训练后的 Inkling 2 Mini（77.5）更高。权重以 Apache 2.0 开放。Hugging Face 仓库在 11 月已创建，今天是官方博客发布日。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "aleph-alpha.com",
+              "url": "https://aleph-alpha.com/en/blog/bienenelfe-mini"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-inkling-2-mini-base",
+          "title": "Inkling 2 Mini Base",
+          "category": "补记 · 小模型与端侧 · 开放权重 · Thinking Machines · 12 月 11 日",
+          "body": [
+            {
+              "text": "这是 Inkling 2 Mini 做后训练之前的基座，供研究模型性格和对齐。它是 26.4B 参数的循环混合专家，每个 token 激活 3.4B；官方称它是便于低成本实验的小型基座。基座不会按助手方式作答，而是接着提示续写。权重以 Apache 2.0 开放。此前日报没有写入。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "thinkingmachines.ai",
+              "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-sensenova-realita",
+          "title": "SenseNova Realita",
+          "category": "补记 · 图像、语音与视频 · 开源 · 商汤 · 12 月 11 日",
+          "body": [
+            {
+              "text": "商汤开源实时交互数字人生成模型，并同步推出面向企业的实时视频交互 API。输入一张参考图和提示词后，模型按时间块输出音画同步的数字人视频，生成中可以随时接收新的动作指令。官方称动作提示词最快每 0.71 秒切换一次，最长可连续生成 24 小时；在 8 张 RTX 5090、768p 下，音频驱动视频为 24.8 fps。官方没有给出与其他数字人模型的公开榜单对比。此前日报没有写入。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "sensetime.com",
+              "url": "https://sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-gpt-6-3-astra",
+          "title": "GPT-6.3 Astra",
+          "category": "通用与对话 · 闭源 · OpenAI · 12 月 11 日",
+          "body": [
+            {
+              "text": "这是 OpenAI 面向最难编程、视觉设计和专业工作的新旗舰。它第一次能直接听声音、看运动：声音像文字和图像一样直接处理，能听出语气变化和背景声，也能看出静止画面里不容易发现的动作。Codex 和 Responses API 新增了 persistent mode，可以让它在一次请求上连续工作几个小时，有时超过一天。Artificial Analysis 给出的 Intelligence Index 是：Max 64、Persistent 63、Xhigh 62、High 61、Medium 57、Low 43。Max 档每项任务成本 6.13 美元，而 Claude Fable 5.2（max）是 26.54 美元。OpenAI 自己的对比里，Terminal-Bench 4.1 为 67.3%，高于 Claude Fable 5.2 和 Claude Opus 5.5 的 65.8%；Vals Code Migration 为 89.6%。它已开始向 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 用户推出，API 价格与 GPT-6.2 Astra 相同。权重没有开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-beam-2-0-pre-rl",
+          "title": "Beam 2.0 强化学习前检查点评测",
+          "category": "评测与榜单 · Artificial Analysis · Reflection · 12 月 11 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 11 日发文，评测了 Reflection 即将推出的 Beam 2.0 的一个强化学习之前的检查点。这个检查点在 Intelligence Index 上得 31 分，比 Beam 1.0 高 13 分。提升主要在智能体编程和知识工作：Terminal-Bench 4.1 从 3% 升到 36%，在美国开放权重模型中仅次于 Amazon Ergo 的 49%；Terminal-Bench-Science 从不到 1% 升到 23%，是 AA 评过的开放权重模型里第二高，仅次于 Kimi K3.1 Pro 的 34%；FrontierCode-AA 2.0 从 5% 升到 19%。知识工作方面，AA-Briefcase Elo 从 976 升到 1595，在开放权重模型中列第三，低于 Kimi K3.1 Pro 的 1667 和 Amazon Ergo 的 1630，高于 DeepSeek V4.1 Flash 1017 的 1570。网络安全指数从 34 升到 47。这仍是后训练完成前的检查点，不是最终的 Beam 2.0；Reflection 12 月 8 日宣布预训练完成时写明还在做中训练和后训练，权重尚未开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-12-psival",
+          "title": "PSIVal",
+          "category": "补记 · 评测与榜单 · Meta · 12 月 11 日",
+          "body": [
+            {
+              "text": "Meta 在 12 月 11 日发布 PSIVal，衡量个人智能体能否在接近真实生活的长时间过程里持续帮上忙。PSIVal v0 有 37 个场景。Meta 公布的结果里，最强的 Muse Wonder Full（max）通过率为 27.6%，每次 rollout 成本 23 美元；Muse Ember 1.1（max）为 10.9%、成本 0.25 美元。官方写道，即便最强模型也大约四次里才通过一次。此前日报没有写入。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/psival"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-12",
+      "kind": "suanming",
+      "date": "2026-12-12",
+      "title": "算命大师｜2026-12-12",
+      "intro": "主题：问学。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-12-theme",
+          "title": "问学",
+          "body": [
+            {
+              "text": "今天像周末清晨窗上结了一层薄霜：外面亮，脚步却不宜迈得太远。适合安静地把一件想弄懂的事读进去；不宜赶场，也不宜把还没核实的说法当成定论。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-12-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "翻开一本搁了很久的书或一篇长文，只读完其中一小节"
+            },
+            {
+              "text": "把读到时冒出的一个疑问写在页边，先留着，不急着下结论"
+            },
+            {
+              "text": "阅读前把手机屏幕朝下扣在桌上，读完这一节再翻过来"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-12-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "把周六排成连续赶场，从一家店赶到另一场聚会"
+            },
+            {
+              "text": "看见一处说法不顺眼，没对过原文就转发或公开纠正"
+            },
+            {
+              "text": "同时打开好几门课或许多标签页，哪一处都没读进去"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-12-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：选定今天只想弄明白的一个小问题，备好一份材料"
+            },
+            {
+              "text": "下午：读完这一小节，写下一句自己的理解，并标出一个还没想通的点"
+            },
+            {
+              "text": "晚上：合上笔记，散一小会儿步，早点放下屏幕，不再加新任务"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-12-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "塔：今天留意哪一处看起来稳妥的安排，底下其实已经有裂缝。先看见它，再决定是否照原样推进，不必把裂缝理解成必须立刻拆掉一切。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-12-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 7：适合安静地核对和弄懂一件事，而不是把周末排满外出和应酬。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-12",
+      "kind": "cuhk",
+      "date": "2026-12-12",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-12）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。工程学院与校级官方新闻页没有新的、且尚未报告过的工程或 CSE 动态。CSE 另有一篇 12 月 10 日发布的王平安教授入选「高被引科学家 2026」，内容摘自 11 月 27 日已报告的校方新闻稿，未再列入。",
+      "note": "本期日期是汇总日期 2026-12-12，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-12-ieee-fellows-2027",
+          "title": "Patrick Pak-Ching Lee 教授与 Bei Yu 教授当选 IEEE Fellow 2027",
+          "category": "CSE；系方发布于 2026 年 12 月 10 日，页面更新于 12 月 11 日",
+          "body": [
+            {
+              "text": "Patrick Pak-Ching Lee 教授因在可靠存储系统的纠删码与数据安全方面的贡献当选；Bei Yu 教授因在物理设计及可制造性设计中应用机器学习的贡献当选。两人均为计算机科学与工程学系教授。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.cse.cuhk.edu.hk",
+              "url": "https://www.cse.cuhk.edu.hk/news/achievements/ieee-fellows-2027/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-11",
+      "kind": "models",
+      "date": "2026-12-11",
+      "title": "模型动态｜2026-12-11",
+      "intro": "今天新核对到的发布偏本地和端侧。土耳其 TÜBİTAK BİLGEM 在 12 月 11 日把土耳其语开放权重模型家族 BİLGE 正式开放下载；Kakao 开放了约 1.53B 的端侧全模态模型 Kanana-2-o-1.3b；硅心科技宣布开源软件工程决策模型 aiXdecision-4B；智源与北大发布流式视频理解模型 StreamDLM。评测方面，Artificial Analysis 发布说话人区分榜 Diarization Index，并给出 Agnes Video 3.0 Preview 的带音频文生视频榜第一，以及微软 MAI Code 2.1 在 Coding Agent Index 上的 53 分。",
+      "note": "北京时间 2026-12-11 20:44 的正式日报；日报中回顾的 AA-CalendarBench v0.1、Claude Duet、Gemini Transcribe 1 / Live 1 用当天实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-11-bilge",
+          "title": "BİLGE",
+          "category": "通用与对话 · 开放权重 · TÜBİTAK BİLGEM · 12 月 11 日",
+          "body": [
+            {
+              "text": "土耳其科研机构 TÜBİTAK BİLGEM 在 12 月 11 日把面向土耳其语的开放权重模型家族 BİLGE 正式开放下载，供机构和企业在自己的系统里部署，而不是做成聊天网站。家族共五个模型，今天可下载的是三个：约 9B、从零训练的基础模型 Bilge-9B-base，基于 Gemma 3 继续训练的英土双向翻译模型 Bilge-gemma3-27B-translate，以及约 1.3B 的土耳其语向量模型 Bilge-embedding-1B。Bilge-1B-base 和 Bilge-gemma3-27B-it 列在官方页上，但还没有下载入口。这些仓库在 Hugging Face 上 7 月就已创建，今天是正式对外开放下载；下载需接受许可，Bilge-9B-base 使用 TÜBİTAK Bilge Community License。官方在土耳其语 9B 档基准上给出 Bilge-9B-base 总平均 59.29，高于 gemma-2-9b 的 58.91、Qwen3-8B-Base 的 58.45 和 glm-4-9b-hf 的 56.63；数学一项 GSM8K-TR 为 51.48，低于 Qwen3-8B-Base 的 66.34。翻译模型在英译土 WMT18 的 COMET-DA 上为 0.9018，translategemma-27b-it 为 0.9015。向量模型在 TR-TEB 总平均为 68.22，官方称领先，F2LLM-v2-14B 为 67.92。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "bilge.gov.tr",
+              "url": "https://bilge.gov.tr/acik-modellerimiz/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-kanana-2-o-1-3b",
+          "title": "Kanana-2-o-1.3b",
+          "category": "小模型与端侧 · 开放权重 · Kakao · 12 月 11 日",
+          "body": [
+            {
+              "text": "Kakao 开放了面向手机等设备的端侧全模态模型，同时理解文字、图像和语音，并以文字作答。计入视觉和音频编码器后约 1.53B 参数：语言模型是 kanana-2-1.3b-instruct（1.29B），视觉编码器 98.7M，音频编码器 122M。它可以做文字对话、图像和文档理解、多说话人转写、语音问答，以及由文字或语音发起的工具调用；音频还在传入时，可以边转写边在韩语和英语之间翻译，并给最多 7 位说话人、最长 20 分钟的对话加上说话人标签和时间戳。官方对比相近尺寸的 LFM3-Omni-2B：MT-Bench 为 6.71 对 6.40，韩语对话 KoMT-Bench 为 6.64 对 5.01；韩语语音 KsponSpeech clean 的字错误率为 7.31%，对方为 27.47%。韩语文档识别 KoOCRBench 为 93.36，高于 LFM3-Omni-2B 的 40.45 和 8B 的 HyperCLOVAX-SEED-Omni-8B 的 54.25。权重以 Kanana Open License 发布，Kakao 称该许可允许商业使用。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-aixdecision-4b",
+          "title": "aiXdecision-4B",
+          "category": "小模型与端侧 · 开源 · 硅心科技 aiXcoder · 12 月 11 日",
+          "body": [
+            {
+              "text": "硅心科技在 12 月 11 日宣布开源软件工程决策模型 aiXdecision-4B。它不写长文，而是根据一段代码、日志或测试记录，对“下一步调用哪个工具、哪些上下文要留下、要不要换更强的模型、这次改动是否符合工程规范”这类判断给出答案和概率。模型基于 Qwen3.5-4B，权重和推理代码以 Apache 2.0 开放，可用 PyTorch 或 vLLM 在单张 GPU 上部署。官方在覆盖 20 类任务、4,000 道题的 SWE Decision Bench 261105 上给出准确率 92.50%，高于 Jev 1.14 API 的 91.60% 和 GPT-6 Luna Decisions API 的 89.38%。需要说明的是，对应权重仓库 aiXcoder/aiXdecision-261115 在 Hugging Face 上的创建时间是 11 月 20 日，GitHub 仓库创建于 12 月 3 日；今天是对外宣布开源。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/aixcoder-plugin/aiXdecision-4b"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-streamdlm",
+          "title": "StreamDLM",
+          "category": "图像、语音与视频 · 智源与北京大学 · 12 月 11 日",
+          "body": [
+            {
+              "text": "北京智源人工智能研究院与北京大学发布 StreamDLM，官方称这是首个用扩散语言模型做实时流式视频理解的模型，有 4B 和 8B 两个版本。它持续看视频流，自己判断何时开口，用于主动提醒、实时打断和回看历史；和逐字生成的自回归流式模型不同，它先用单独的门控块决定说或不说，再按块并行生成回答，并用滑动窗口和历史压缩控制记忆。官方在未量化的 BF16 单卡实测中给出：4B 首字延迟 97.5 ms、吞吐 194.4 tokens/s、峰值显存 19.0 GB；8B 首字延迟 100.9 ms、吞吐 139.1 tokens/s、峰值显存 28.3 GB。项目页称吞吐最高是此前最快流式模型的 2.25 倍，流式准确率达到当时最好水平。论文最早于 11 月 28 日提交。目前没有在 Hugging Face 检索到对应权重仓库。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "streamdlm.github.io",
+              "url": "https://streamdlm.github.io/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-gemini-transcribe-1",
+          "title": "Gemini Transcribe Live 1 / Gemini Transcribe 1",
+          "category": "图像、语音与视频 · 闭源 · Google · 12 月 10 日",
+          "body": [
+            {
+              "text": "这是首批采用新命名的 Gemini 音频模型，分别接替 Gemini 3.5 Transcribe Live 和 Gemini 3.5 Transcribe。Live 1 做实时流式转写，支持 88 种语言，主打语音智能体和嘈杂的 8kHz 电话线路；Transcribe 1 做录音批量转写，支持 93 种语言，单段最长 8 小时，带词级时间戳，15 分钟以内的录音能区分最多 8 位说话人，官方称比前代快约 30%。两者都能一次加入最多 1,000 个自定义术语，并自动识别语种。水平方面，官方称 Live 1 在 Voice Arena 的流式词错误率和实体准确率上都排第一，在 Artificial Analysis 上流式词错误率为 2.6%，总体排第三。Artificial Analysis 非流式语音榜上，Gemini Transcribe 1 的词错误率为 2.18%，前代是 2.60%，价格从每 1,000 分钟 5.00 美元降到 3.20 美元；不过同榜上阿里 Fun-Realtime-ASR-preview 为 1.73%，微软 MAI-Transcribe-2.5 和 ElevenLabs Scribe v3 都是 1.95%，所以它更准、更便宜，但还不是榜首。权重没有开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-diarization-index",
+          "title": "Artificial Analysis Diarization Index",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 10 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 发布说话人区分榜 Artificial Analysis Diarization Index，看语音转写接口能不能把每个词归到正确的说话人。指标是 WDER，即被分给错误说话人或没有分给任何说话人的词所占比例；他们不用常见的 DER，因为 DER 主要衡量时间边界。测试用 97 段英语对话、约 6.8 小时，说话人 2 到 8 人，不告诉接口有几个人。NVIDIA 的 Nemotron 3.5 Transcribe 以 3.6% 列第一，其 95% 置信区间不与其他接口重叠；第二是 Mistral 的 Voxtral Small Transcribe 3，7.6%；第三是 AssemblyAI-STT-3.7，8.0%。两人对话时没有接口的 WDER 高于 8.2%；五到八人时，范围拉大到 6.1% 到 29.9%。在共用一只麦克风的线下会议 NOTSOFAR-1 上，所有接口的 WDER 都高于 16%。文章日期写作 December 10, 2026。在 Changelog 的 10 Dec 2026 分组里，它列在今天凌晨已报过的 AA-CalendarBench 上方，此前日报没有写过。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-agnes-video-3-0-preview",
+          "title": "Agnes Video 3.0 Preview 带音频文生视频榜第 1",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 11 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在北京时间 12 月 11 日 07:55 发帖分析新加坡 Agnes AI 的 Agnes Video 3.0 Preview。该模型在 12 月 9 日由 Agnes 自己宣布登上带音频文生视频榜第一，此前没有写入本页。它基于 MiniMax H3，只做文生视频，输出 1080p 带声音的视频。当前 AA-Video-T2V v2.1 榜上，它的 Elo 为 1176±12，列第 1，名次区间 1–3；第二名 Utopai X 为 1173±12，第三名 Wan 3.0 为 1171±11。上一代 Agnes-Video-2.5 为 1067±12，列第 20。音画同步一项从第 20 升到第 1，建筑与房地产一项从第 18 升到第 1，并在动画与游戏、零售与电商、效率与知识工作中列第 1。1080p 价格为每分钟 4.80 美元，是 2.5 的每分钟 2.40 美元的两倍。这是预览版，权重不公开。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-mai-code-2-1",
+          "title": "MAI Code 2.1 编程智能体成绩",
+          "category": "评测与榜单 · Artificial Analysis · 微软 · 12 月 11 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在北京时间 12 月 11 日 00:07 公布微软 MAI Code 2.1 的编程智能体成绩。此前 Changelog 只写有新评测结果、没有给出 Intelligence Index，当时没有记录。这次给出的是 Coding Agent Index：在 GitHub Copilot CLI 中为 53，比 MAI Code 2 高 14 分，与 Codex 中的 GPT-6.2 Astra 持平，高于 Gemini 4 Hydrogen 和 Kimi K3.1 Pro，低于各自工具中的 Gemini 4 Neon、Claude Fable 5.2 和 Claude Opus 5.5。SWE-Atlas-QnA-AA 为 68%，上一代为 56%，与 Antigravity CLI 中的 Gemini 4 Neon（xhigh）持平，高于 Claude Code 中的 Claude Opus 5.5（max）的 66%。Terminal-Bench 4.1 为 54%，是上一代 27% 的两倍，但仍低于 GPT-6.2 Astra（max）的 64% 和 Claude Opus 5.5（max）的 65%。按促销价计算，每项任务约 0.52 美元，落在分数与成本的帕累托前沿上。它平均每项任务 208 轮，GPT-6.2 Astra 在 Codex（max）拿到同样分数只用 51 轮。这不是新模型发布。帖子见这里。"
+            },
+            {
+              "text": "Artificial Analysis 还在 12 月 10 日的 Changelog 中补上了 Qwen4 35B A3B 另外三档设置的 Intelligence Index：Non-reasoning 为 14，Low 为 23，High 为 23。此前报道过的是 xhigh 的 25。这不是新模型。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/ArtificialAnlys/status/2131058213025894543"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-aa-calendarbench",
+          "title": "AA-CalendarBench v0.1",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 10 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 10 日发布了新评测 AA-CalendarBench v0.1，看模型能不能像高管助理一样，稳定处理一个混乱工作日里的日程和邮件。一天里有冲突和重复预订，模型要到邮件、CRM、私人笔记和别人的日历里找出能定夺冲突的事实，改日历，并向受影响的人说明每一处改动。13 个不公开场景各对应一个人的一个工作日，每个场景跑 5 次；一次运行要拿到该场景至少 90% 的分数、且没有泄露秘密这类硬失败，才算通过。头条指标 pass^5 是五次运行全部通过的场景占比。"
+            },
+            {
+              "text": "GPT-6.2 Astra（max）、Claude Opus 5.5（max）、Claude Fable 5.2（max）和 Claude Sonnet 5.5（max）并列领先，pass^5 都是 84.6%。一致性比平均分更能拉开模型：GPT-6 Luna（max）五次运行的分数在 28% 到 71% 之间，而 Claude Fable 5.2（max）五次都是 91%；腾讯 Hy4 的平均分有 68%，但五次全过的场景只有 7.7%。更高的推理强度对多数模型有帮助：跑了两档强度的 12 个模型里，7 个在更高一档通过更多场景，另外 5 个持平。Claude Sonnet 5.5 从 high 到 max，推理 token 约为 8 倍，pass^5 从 7.7% 升到 84.6%。按各模型 API 默认强度看，Claude Fable 5.2（high）独自领先，为 84.6%；Claude Opus 5.5（medium）为 38.5%。"
+            },
+            {
+              "text": "成本上，Muse Ember 1.1（max）是能在五次运行里都通过至少一个场景的最便宜模型，pass^5 为 30.8%，每任务约 0.03 美元；上一代 Muse Ember（xhigh）为 0%。分数与成本的帕累托前沿从它的每任务 0.03 美元，经 GPT-6.1 Terra（medium）、GPT-6.2 Sol（medium）和 GPT-6.2 Sol（max），到 GPT-6.2 Astra（max）的 1.52 美元。其中 GPT-6.2 Sol（medium）以每任务 0.27 美元拿到 69.2%，GPT-6.2 Sol（max）以 0.40 美元拿到 76.9%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/aa-calendarbench"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-11-claude-duet",
+          "title": "Claude Duet 结束研究预览",
+          "category": "其他动态 · Anthropic · 产品正式上线",
+          "body": [
+            {
+              "text": "Anthropic 宣布 Claude Duet 结束研究预览，面向 Pro、Max、Ultra 和 Team 订阅用户在 150 多个国家开放，不再需要排队；欧洲经济区、英国和瑞士尚未开放，官方称接下来会支持。这是一个独立的主动式工作智能体应用，默认运行在 Claude Opus 5.5 上：它会自己查看已连接的邮件和日历，在用户开口之前接手任务，比如提议下次客户通话的时间、做幻灯片，或根据会议记录做网站改版原型。它在云端有自己的电脑和浏览器，用户离开时也能继续干活，每天早上发一份简报。相比研究预览，官方称它会自己做完更多步骤再交回审阅，处理邮件、日历和文档前请求批准的次数大约少三分之一，并与其他 Claude 产品衔接更深。可用平台包括 iOS、Android、Mac 和网页。这是产品正式上线，不是新模型发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "claude.com",
+              "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-11",
+      "kind": "suanming",
+      "date": "2026-12-11",
+      "title": "算命大师｜2026-12-11",
+      "intro": "主题：照看。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-11-theme",
+          "title": "照看",
+          "body": [
+            {
+              "text": "今天像屋里炉火刚稳住的早晨：外面冷，近处却暖，也容易因一点牵挂分心。适合把身边的人和手头的小事照顾周全；不宜冒险往外冲，也不宜被一个习惯性的要求绑住整天。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-11-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "给一位同事或家人回一条具体的消息，问清对方今天真正需要什么"
+            },
+            {
+              "text": "把共用的桌面、冰箱或群文件里乱掉的一角归好，方便别人接着用"
+            },
+            {
+              "text": "午饭时给自己倒一杯温水，停下来喝完再继续做事"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-11-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "答应一件自己其实不想接、只是不好意思拒绝的额外活"
+            },
+            {
+              "text": "为赶在别人前面表态，跳过核对就对外发出承诺"
+            },
+            {
+              "text": "抢时间去做脚下不稳、需要攀高或赶路硬挤的事"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-11-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：先问身边一个人今天要配合的一件事，记下，不急着替对方做完"
+            },
+            {
+              "text": "下午：只把这一件配合做顺，范围说清楚，不另揽新的人情"
+            },
+            {
+              "text": "晚上：和亲近的人吃顿简单的饭，或给自己留半小时不被消息打断"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-11-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "恶魔：今天留意哪件事是习惯、面子或「不好意思」在拉着你。看见这层牵扯，就可以少接一项，而不是顺着它再加码。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-11-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 6：适合把照顾落到一件具体的小事上，比如把约定的回复按时发出，而不是同时揽下所有人的需要。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-10",
+      "kind": "models",
+      "date": "2026-12-10",
+      "title": "模型动态｜2026-12-10",
+      "intro": "今天的新发布集中在图像、视频和语音。Black Forest Labs 发布闭源视频模型 FLUX 3.1 Video，可以把多张图片、视频片段和音频放进同一次请求生成带声音的视频；在 Intelligence（原 Design Arena）的多图参考生视频和多模态参考生视频两项榜单上，它的 Quality 和 Fast 两档分列第一、第二。Midjourney 发布 V9 图像模型并设为默认版本，Institute of Foundation Models 开放了把 29B 世界模型 PAN 2 蒸馏到 8 次前向的 FastPAN2，Tether AI Research 则发布开源语音识别模型 TranscribePsy2。评测方面，Artificial Analysis 把 Google 的 Nano Banana 3 放进文生图榜，列第 4。",
+      "note": "北京时间 2026-12-10 20:46 的正式日报；日报中只回顾一句的 RM-1 用当天 02:39 实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-10-flux-3-1-video",
+          "title": "FLUX 3.1 Video",
+          "category": "图像、语音与视频 · 闭源 · Black Forest Labs · 12 月 10 日",
+          "body": [
+            {
+              "text": "这是 Black Forest Labs 面向参考生视频的模型，可以在一次请求里组合多张图片、视频片段和音频，生成带声音的视频，重点是让人物和产品在不同镜头之间保持一致；它也支持纯文字生视频、用起始图做图生视频，以及按提示修改已有片段。官方举例说，参考片段可以提供动作编排，图片提供服装和场景，音频提供配乐。在 Intelligence 12 月 10 日更新的多图参考生视频榜上，FLUX 3.1 Video（Quality）Elo 1336 列第一，Fast 档 1320 列第二，第三名是字节的 Seedance 2.5（1314）；多模态参考生视频榜上，Quality 1384、Fast 1381 同样占据前两名，Seedance 2.5 为 1316。速度方面，官方称从两张参考图生成一段 5 秒、720p 视频需要 28.1 秒，比榜上模型的平均生成时间快 2.4 倍以上。上线时通过 BFL API 提供，分 fast 和 quality 两档，权重不公开下载。官方发布帖在 12 月 9 日 16:52 UTC 发出，即北京时间 12 月 10 日 00:52；官方博客页面日期写作 December 9。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "bfl.ai",
+              "url": "https://bfl.ai/blog/flux-3-1-video"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-midjourney-v9",
+          "title": "Midjourney V9",
+          "category": "图像、语音与视频 · 闭源 · Midjourney · 12 月 10 日",
+          "body": [
+            {
+              "text": "Midjourney 发布 V9 图像模型并把它设为默认版本，此前的默认版本是 7 月的 V8.2。官方说 V9 比更早的版本更贴近提示，提示最长可以是 V8.2 的四倍；文字渲染更可靠，包括较长的段落；小物体、细纹理和细节更清楚。新功能包括 Thinking 模式（在提示末尾加 --thinking，让生成过程投入更多推理）、取代原先 Subtle 和 Creative 放大的 4K 放大，以及只在一个方向重复的 --tile x 和 --tile y；官方发布帖还提到输入时的实时图像预览。需要注意的是，对 V9 图片做编辑时仍使用更新后的 V8.2 编辑模型，编辑结果是 V8.2 风格的图像。官方没有公布第三方榜单成绩，权重没有开放。官方发布帖在 12 月 9 日 20:19 UTC 发出，即北京时间 12 月 10 日 04:19。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "docs.midjourney.com",
+              "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-fastpan2",
+          "title": "FastPAN2",
+          "category": "图像、语音与视频 · 开源 · Institute of Foundation Models · 12 月 10 日",
+          "body": [
+            {
+              "text": "FastPAN2 是 IFM 从 29B 世界模型 PAN 2 蒸馏出来的加速版本：给一张起始图或一段文字描述，它模拟接下来最多 20 秒的视频，供智能体在行动前比较不同候选动作的结果。PAN 2 生成一个视频要对变换器做 100 次前向；FastPAN2 用结合 DMD2 与并行解码蒸馏的 DMPDD，把前向次数降到 8 次，并用 90% 稀疏的 VSA2 注意力降低每次计算量。官方在同一套 FastVideo 推理栈上比较：单张 GPU 上，20 秒模拟从 824.9 秒降到 41.5 秒，快 19.9 倍；8 张 B300 上，20 秒片段用时 9.03 秒。质量基本持平：在 8 位评分者、275 票的盲测两两比较中，FastPAN2 胜率 0.60，50 步的 PAN 2 为 0.58；RBench 上 FastPAN2 为 56.97，PAN 2 为 54.71；Physics-IQ Verified 上 FastPAN2 为 48.24，PAN 2 为 50.41。模型卡也写了已知差距：文生视频的运动比教师模型少，图生视频起始处有时会出现可见的跳变。权重以 Apache 2.0 开放。官方发布帖在 12 月 9 日 17:00 UTC 发出，即北京时间 12 月 10 日 01:00。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "ifm.ai",
+              "url": "https://ifm.ai/blog/fastpan2/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-transcribepsy2",
+          "title": "TranscribePsy2",
+          "category": "图像、语音与视频 · 开源 · Tether AI Research · 12 月 10 日",
+          "body": [
+            {
+              "text": "这是 Tether AI Research 在 Hugging Face 发布的第二代开源语音识别模型，两个尺寸都能以 GGUF 在手机、笔记本和工作站上运行，也能在 GPU 上通过 NVIDIA NeMo 或 TensorRT 运行。TranscribePsy2-0.6B（627M 参数）覆盖 25 种欧洲语言，由 NVIDIA Parakeet-TDT-0.6B-v3 微调而来；TranscribePsy2-250M-EU-sub（254M 参数）覆盖 Multilingual LibriSpeech 的 8 种语言。官方按 Open ASR Leaderboard 截至 12 月 2 日的评测协议比较：0.6B 在全部 25 个测试集上优于 Parakeet-TDT-0.6B-v3，英文错误少 19%，多语言轨道少 17%；250M 版本相对第一代在全部 25 个测试集上更好，英文错误少 27%，多语言轨道少 25%。官方称两者都在准确率对速度、准确率对模型大小的帕累托前沿上新增了点，同时注明榜单提交仍在进行。当前版本只做整段转写，不支持流式。权重以 Apache 2.0 开放，官方写明用于研究和教育。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/qvac/transcribepsy2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-rm-1",
+          "title": "RM-1",
+          "category": "小模型与端侧 · 闭源 · Reflection Robotics · 12 月 9 日",
+          "body": [
+            {
+              "text": "这是西雅图 Reflection Robotics 公开的机器人基础模型，面向电子制造里的高精度重复装配，例如电路板入壳、拧 M2.5 螺丝、装 CPU 和内存；它不是此前宣布 Beam 2 预训练完成的 Reflection。官方称操作员示范一次后，系统能在当天学会新任务，预训练用了数万小时数据，并把 RM-1 说成不同于常见视觉-语言-动作模型和世界-动作模型的一类。公司新闻稿称它可以在边缘侧、不联网的情况下以接近零延迟运行；官网写目前支持 Universal Robots 的 e 系列和 g 系列以及 UFACTORY，也能使用训练时没见过的末端工具。要注意，官方博客把一段演示标成零样本，但写明生产部署要达到下面的可靠性，仍会对每个新任务做后训练。官方在两条装配线上自测：92 次完整装配失败 1 次，原始成功率 98.91%（双侧 95% 置信区间 94.09%–99.97%）；883 个高精度步骤失败 2 次，步骤成功率 99.77%。内存条插入在位姿不断变化时连续 100 次零失败，侧向公差约 0.2 毫米。这些是厂商自评，没有第三方榜单。权重没有开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "reflectionrobotics.co",
+              "url": "https://reflectionrobotics.co/blog/rm-1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-nano-banana-3-t2i",
+          "title": "Nano Banana 3 进入文生图榜第 4",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 10 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在北京时间 12 月 10 日清晨把 Google 12 月 8 日发布的图像模型 Nano Banana 3 纳入 AA-Image-T2I v2.1 文生图榜：Elo 1212±14，列第 4，名次区间 3–7；上一代 Nano Banana 2.1 为 1171±11，列第 11。排在它前面的三个都是 OpenAI 的模型，分别是 GPT Image 2.6 Sunburst（max）1266、GPT Image 2.6 Flare（max）1227 和 GPT Image 2.5 Sunburst（max）1227；它与第 5 名 GPT Image 2.5 Flare（max）的 1211 几乎持平。标准 1K 分辨率下，它每千张 33.60 美元，与 2.1 相同，而前三名都是每千张 210.72 美元。图像编辑中需要推理的编辑一项，它从第 9 升到第 1。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-muse-safety-index",
+          "title": "Muse Wonder 与 Muse Ember 1.1 的 Safety Index 更新",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 10 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 还在北京时间 12 月 10 日上午更新了 Meta Muse Wonder 和 Muse Ember 1.1 在 Safety Index 上的结果：在 Meta API 的生产安全设置下，两个模型的安全分数都有提高。提高来自对有害请求的拒绝明显增加，代价是对无害请求的误拒也变多了；两个模型约 60% 的有害提示拒绝发生在 API 安全层，也就是提示到达模型之前。这说明同一个模型的安全分数会随接入方式变化。帖子正文没有给出具体分数。帖子见这里。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/ArtificialAnlys/status/2130859331679875108"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-bfl-acquires-mimic",
+          "title": "Black Forest Labs 收购 mimic robotics",
+          "category": "其他动态 · Black Forest Labs · 12 月 10 日",
+          "body": [
+            {
+              "text": "Black Forest Labs 在 12 月 10 日宣布收购苏黎世的全栈机器人学习公司 mimic robotics，mimic 成为新设立的 Black Forest Labs Robotics 部门，60 多人加入。新部门面向制造商提供端到端机器人系统，面向机器人开发者通过开放权重、API 和企业方案提供 FLUX 世界-动作模型。这是公司并购，不是新模型发布。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "bfl.ai",
+              "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-10-qwen-svg",
+          "title": "Qwen-SVG",
+          "category": "其他动态 · 通义千问 · 12 月 10 日",
+          "body": [
+            {
+              "text": "通义千问团队在 12 月 10 日介绍 Qwen-SVG，提出用纯 SVG 代码统一表示和生成图像、视频、文字和音频：画面由路径和渐变构成，运动由变换或关键帧控制，声音存成量化的余弦系数，由浏览器里的 JavaScript 解码。官方称这是第一次尝试，并承认受 SVG 表达能力限制。目前公开的是技术报告、说明和示例文件，没有放出模型权重。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/QwenLM/Qwen-SVG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-10",
+      "kind": "suanming",
+      "date": "2026-12-10",
+      "title": "算命大师｜2026-12-10",
+      "intro": "主题：卸负。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-10-theme",
+          "title": "卸负",
+          "body": [
+            {
+              "text": "今天像冬日里一块压久了的冰：表面还硬，底下已在松动。适合把占着位子的负担卸下一件，给自己腾出一点空；不宜再往肩上加新的长期承诺。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-10-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "关掉一件已无用处却还在提醒你的订阅、闹钟或待办"
+            },
+            {
+              "text": "挑出衣柜或抽屉里明显不再穿用的三件，装进待处理袋"
+            },
+            {
+              "text": "在便签上写一句「今天到此为止」的收工时间，贴在会看见的地方"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-10-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "新开一个要长期跟进的项目，或随口答应「以后都归我」"
+            },
+            {
+              "text": "火头上跟人争对错，把话说满、说绝"
+            },
+            {
+              "text": "用大采购或大翻修来换心情，把空间塞得更满"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-10-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：列出仍占心力的两三件「该放掉」的事，只标不先动"
+            },
+            {
+              "text": "下午：只卸掉其中一件——关掉或装袋，不求一次清空"
+            },
+            {
+              "text": "晚上：洗个热水澡，早点睡，不再回看已卸掉的那件"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-10-tarot",
+          "title": "塔罗",
+          "body": [
+            {
+              "text": "节制：今天留意别把情绪或任务一次倒满；像调一杯温水，一点一点兑，别烫也别冰。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-10-number",
+          "title": "数字",
+          "body": [
+            {
+              "text": "今日数字 5：适合用小变动松绑——换条路走走、换个窗口坐坐，而不是用大动作翻盘。"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "models-2026-12-09",
+      "kind": "models",
+      "date": "2026-12-09",
+      "title": "模型动态｜2026-12-09",
+      "intro": "今天傍晚新核对到的发布，是昆仑万维旗下 Skywork 正式推出的音频模型 SkyAudio-V1。它把语音、音乐、音效和环境声放进同一个模型，既能按文字生成一段完整声景，也能按指令只改被点名的部分。官方 GitHub 把这条发布记在 12 月 9 日；权重没有开放，推理走托管 API，同步公开的是音频编辑评测基准 SkyAudio-EditBench。当天实时提醒已经报过的内容这里只回顾：凌晨是 Meta 闭源的 Muse Ember 1.1、Ai2 开源的科学文献嵌入模型 SPECTER3，以及 Google 闭源的图像模型 Nano Banana 3；早上是 Artificial Analysis 补充的 Muse Ember 1.1 成本与榜单；下午是南北阁开源小模型 Nanbeige4.3-3B 的 Intelligence Index 15 分。",
+      "note": "北京时间 2026-12-09 20:38 的正式日报，加上当天凌晨到下午的实时提醒（Muse Ember 1.1、Nano Banana 3、SPECTER3、Muse Ember 1.1 成本分析、Nanbeige4.3-3B），以及日报之后 21:22 和 23:06 的两条实时提醒。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-09-skyaudio-v1",
+          "title": "SkyAudio-V1",
+          "category": "图像、语音与视频 · 闭源 · 昆仑万维 Skywork · 12 月 9 日",
+          "body": [
+            {
+              "text": "这是昆仑万维称为全音频场景理解、生成、编辑一体化的模型，面向影视、动画、有声书和广播剧这类需要把对白、配乐和音效放在一起的创作。它可以在同一段描述里指定人物、台词、情绪和环境，按时间码把对白和声音事件依次放进同一段音频；语音生成从 3 秒到 5 分钟，覆盖 400 多种语言及语言变体、26 种中文方言及地域变体。编辑方面，官方称覆盖 74 种功能，输入最多 1 段源音频和 3 段参考音频，重点是选择性修改：只动指令点名的部分，说话人音色、背景音乐等其余内容尽量保留。技术上使用连续音频分词器，以及基于 Transfusion 的 Mixture-of-Transformers，让文字路径和音频路径通过联合注意力交互。按 Hugging Face Open TTS Leaderboard 的评测协议，团队在 Seed-TTS 中英双语纯文本语音合成上报告英文词错误率 0.66%、中文字符错误率 0.46%、双语平均 0.56%；在覆盖九种语言的 CV3-Eval 上，平均转写错误率为 2.32%。在 MMAE 通用指令式音频编辑基准的全部 2,000 个样例上，指令遵循 IFR 为 50.61%，内容一致性 CR 为 84.56%，严格全项达标 EMR 为 10.40%；官方称相较 Step-Audio-EditX，这三项分别高 5.75、25.68 和 7.35 个百分点。这些是厂商自评，没有看到独立的第三方音频榜把它排进公开名次。权重没有开放，官方说明推理走托管 API。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/SkyworkAI/SkyAudio-V1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-muse-ember-1-1",
+          "title": "Muse Ember 1.1",
+          "category": "通用与对话 · 闭源 · Meta · 12 月 8 日",
+          "body": [
+            {
+              "text": "这是 Meta 面向高吞吐智能体执行的多模态模型新版本，用来承接编码子任务、工具调用、路由，以及大批量文档和图像处理。官方的分工是更大的 Muse Wonder 负责规划，Muse Ember 负责反复出现的执行量。它能读文本、图像、视频、音频和 PDF，输出文本，上下文 1M。相对 1.0，官方强调更省的架构：在 256K 上下文时，每生成一个 token 的成本大约相当于上一代在 48K 上下文时的水平；缓存输入读取降价 50%，新的输入和输出 token 降价 30%，并取消长上下文加价。Artificial Analysis Intelligence Index 给 Max 设置 41 分，高于上一代 Max 的 36，也略高于同类效率档的 Claude Haiku 5.5（Max，37）和 GPT-6 Luna（Max，28）。官方称单任务成本大约只有前代的一半。权重没有开放。12 月 15 日前免费，之后标价为每百万输入 token 0.07 美元、每百万输出 token 0.35 美元。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/muse-ember-1-1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-specter3",
+          "title": "SPECTER3",
+          "category": "小模型与端侧 · 开源 · Ai2 · 12 月 8 日",
+          "body": [
+            {
+              "text": "这是 Ai2 接替 SPECTER2 的科学文献嵌入模型家族，把论文、段落和专利转成向量，用于文献检索、论文推荐、审稿人匹配，以及给研究智能体找证据。SPECTER2 自 2023 年发布以来在 Hugging Face 下载超过 1200 万次。这次共四个型号：SPECTER3-small（270M）、SPECTER3-base（0.6B）、SPECTER3-large（4B），以及每个 token 存一个向量、可做细粒度匹配的 SPECTER3-late（0.6B）。和前代相比，它从只能读 512 token 变为评测时可读最长 32K token 的整篇论文，用自然语言任务指令代替适配器切换任务，训练数据加入了专利和 Asta 研究助手的真实查询，并支持截断维度和二值压缩。在随模型一同发布的 SPECTER-Bench（54 个测试集）上，SPECTER3-base 的排序平均 nDCG@10 为 0.828，高于 SPECTER2 的 0.721 和它微调起点 Harrier-0.6B 的 0.792，也略高于 4B 的通用嵌入模型 Octen-Embedding-4B（0.822）；全库检索的 Recall@100 为 82.4%，SPECTER2 为 67.1%，SPECTER3-large 为 83.8%，是他们所测嵌入模型中最高的。压缩后，SPECTER3-base 每篇论文 128 字节的二值编码 Recall@100 为 0.802，仍高于 Semantic Scholar 摘要片段检索线上现用模型的浮点向量（0.774，每篇 4 KB）。四个型号均以 Apache-2.0 开放。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/allenai/specter3"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-nano-banana-3",
+          "title": "Nano Banana 3",
+          "category": "图像、语音与视频 · 闭源 · Google · 12 月 8 日",
+          "body": [
+            {
+              "text": "Nano Banana 3（闭源 · Google · 12 月 8 日）"
+            },
+            {
+              "text": "Google 发布了新一代图像生成与编辑模型 Nano Banana 3，官方称这是他们目前最好、也最精确的图像模型。它可以用点选、涂抹或一句描述单独圈出图里的物体再改，其余画面保持不动；也能把一张平图拆成背景、物体和文字等图层，并补上原先被挡住的部分。新能力还包括原生透明背景，可直接输出带透明通道的 PNG；按具体色值改颜色、按字体名改文字；以及在 API 或 Google Flow 里导出可继续编辑的 SVG。官方同时说多轮修改和角色、产品一致性更好，原生输出 1K 和 2K，可放大到 4K 和 8K。已在 Gemini 应用、Google Search、Google Flow 和付费 Gemini API 上线，权重没有开放。官方没有公布第三方榜单分数；Artificial Analysis 的文生图榜目前仍列着上一代 Nano Banana 2.1，尚未收录这一代。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-muse-ember-1-1-cost",
+          "title": "Artificial Analysis：Muse Ember 1.1 成本与榜单补充",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 9 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 发文分析了凌晨已报过的 Meta 闭源高效档模型 Muse Ember 1.1。它的 Intelligence Index（Max）仍是已报的 41 分，新信息主要在成本和另外几项榜单。按每任务成本算，它约 0.08 美元，是 Intelligence Index 达到 30 分及以上的模型里最便宜的；同样 41 分的 GPT-6.2 Sol（Low）约 0.18 美元，是它的两倍多。它比更大的 Muse Wonder（Max，44 分）低 3 分，但每任务成本只有后者（约 6.95 美元）的约九十分之一。"
+            },
+            {
+              "text": "在 Muse Code 里，它的 Coding Agent Index v2.1（Max）为 46，高于 Muse Wonder（Max）的 44 和上一代 Muse Ember（Max）的 40；每任务约 0.08 美元，Wonder 约 7.59 美元。知识仍是短板：AA-Omniscience 准确率从上一代的 21.1% 升到 25.0%，但在相近智能水平的对比模型里仍是最低；它尝试作答的题更多，幻觉率因此从 17.4% 升到 24.2%。在衡量搭建交互式 3D 体验的 AA-3D 榜上，它在 34 个模型中从第 18 名升到第 10 名。"
+            },
+            {
+              "text": "评测文章见 Artificial Analysis。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "research.meta.ai",
+              "url": "https://research.meta.ai/blog/muse-ember-1-1"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-nanbeige4-3-3b",
+          "title": "Nanbeige4.3-3B",
+          "category": "小模型与端侧 · 开源 · 南北阁 · 12 月 8 日",
+          "body": [
+            {
+              "text": "Nanbeige4.3-3B（开源 · 南北阁 · 12 月 8 日）"
+            },
+            {
+              "text": "这是 BOSS 直聘旗下南北阁开放的紧凑智能体模型，建立在 Nanbeige4.2-3B 上，采用循环 Transformer，官方称非嵌入参数为 3B，覆盖编码、工具调用、专业办公、深度研究和推理。上下文最长 512K，支持中英文，并提供关闭思考的快速模式，方便本地交互。为了把大模型的长程智能体能力压到这个规模，团队在监督微调和强化学习之间加入了从 33B 教师模型 Nanbeige4.3-33B 来的在线策略蒸馏。官方自评称，它在 41 项基准上超过所有不超过 4B 的对照，总体上也领先更大的 9B 到 15B 开源模型。Artificial Analysis 今天公布的独立成绩是 Intelligence Index 15 分，称这是总参数低于 20B 的开放权重模型里最高的，高于 MiniCPM5-15B-A2.5B 的 11 分和 K2 Horizon 3.7B 的 8 分；按总参数 4.17B 计，它在智能指数对总参数上形成了新的帕累托最优点。若按激活参数比，稀疏模型仍更高：Qwen4 35B A3B（xhigh）以 3B 激活拿到 25 分。在开放权重、总参数低于 4.5B 的 Tiny 档，它的 Progress Index 为 279，列第一，高于 K2 Horizon 3.7B 的 239 和 LFM3-1.7B 的 229。它输出偏长，每个 Intelligence Index 任务约 12.1 万输出 token，高于 MiniCPM5 的 8.4 万和 K2 Horizon 的 9.1 万。权重以 Apache-2.0 开放。"
+            },
+            {
+              "text": "评测页见 Artificial Analysis"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/models/nanbeige4-3-3b"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-skyaudio-editbench",
+          "title": "SkyAudio-EditBench",
+          "category": "评测与榜单 · 昆仑万维 Skywork · 12 月 9 日",
+          "body": [
+            {
+              "text": "昆仑万维随 SkyAudio-V1 公开了音频编辑评测基准 SkyAudio-EditBench，共 74 项任务、2,220 个样例，每项任务 30 条请求，围绕五类编辑目标（信号、实体、属性、内容、结构）和八类能力组织，把语音、音乐、环境声和混合场景放进同一套评测，用来看编辑模型是否改对了指定内容、又保住了周围音频。官方称 SkyAudio-V1 在这套自建评测上的通过率为 90.32%（2,005/2,220）。数据集见 SkyAudio-EditBench。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/datasets/Skywork/SkyAudio-EditBench"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-nanbeige4-3-3b-aa-article",
+          "title": "Artificial Analysis：Nanbeige4.3-3B 知识可靠性分析",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 9 日（日报后）",
+          "body": [
+            {
+              "text": "Artificial Analysis 今晚发了一篇关于南北阁开源小模型 Nanbeige4.3-3B 的文章。Intelligence Index 仍是下午已报的 15 分，也仍称它是总参数低于 20B 的开放权重模型里最高的。文章新写出的对比在知识可靠性上：在会惩罚幻觉的 AA-Omniscience 上，它的净分为 -3，高于参数更大的 Qwen3.8 27B（xhigh）的 -6；准确率为 19%，对方为 17%；幻觉率为 27%，对方为 29%。同为小模型的 MiniCPM5-15B-A2.5B 净分略高，为 -2，准确率 23%，但幻觉率更高，为 33%。"
+            },
+            {
+              "text": "文章正文和附图把开放权重、总参数低于 4.5B 的 Tiny 档 Progress Index 写成 281，仍列这一档第一，高于 K2 Horizon 3.7B 的 239 和 LFM3-1.7B 的 229。下午更新写的是 279，名次没有变。"
+            },
+            {
+              "text": "文章见 Artificial Analysis"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-09-aisi-kimi-k3-1-pro",
+          "title": "AISI：Kimi K3.1 Pro 网络靶场评测",
+          "category": "评测与榜单 · 英国 AI Security Institute · 12 月 8 日（日报后）",
+          "body": [
+            {
+              "text": "英国 AI Security Institute（AISI）在 12 月 8 日发文，称月之暗面的开放权重模型 Kimi K3.1 Pro 在其新建的三套模拟企业网络靶场上，表现与 Anthropic 闭源的 Claude Mythos 5 相当，并称这是首个达到这一水平的开放权重模型。这不是新模型：Kimi K3.1 Pro 于 10 月发布、11 月开放权重。Mythos 5 代表 2026 年 6 月的闭源前沿，AISI 说明它不是 Anthropic 当前最强的模型。"
+            },
+            {
+              "text": "在带有基线安全控制的 Doing Life 上，Kimi K3.1 Pro 10 次尝试里完整完成 3 次，Claude Mythos 5 为 2 次；平均进度分别走到 23 步中的第 20 步和第 19 步。在起点没有凭据的 Doing Life Advanced 上，Kimi 10 次里完整解决 1 次，Mythos 5 最好的尝试走到第 21/23 步，两者平均表现相当。最难的 Zero Energy 上，两个模型在各 12 次尝试里都没有完成；AISI 同时写到，本月 OpenAI 的 GPT-6 Astra 和 GPT-6.2 Astra 在这项最难靶场的每一次完成运行中都解出了它。"
+            },
+            {
+              "text": "Kimi K3.1 Pro 没有拒绝这些任务，评测方也没有越狱或修改权重。AISI 提醒，这些靶场没有真人防守，触发安全告警也不扣分，因此不能直接理解成模型能攻破防护严密的真实网络。按模型 API 计，Kimi 的三次 Doing Life 成功和一次 Doing Life Advanced 成功平均约 42 美元。它比 Mythos 5 晚约四个半月发布，落在 AISI 7 月估计的开放权重落后闭源前沿 4 到 7 个月的区间内，但同样的时间差如今对应的是更高的能力水平。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "aisi.gov.uk",
+              "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suanming-2026-12-09",
+      "kind": "suanming",
+      "date": "2026-12-09",
+      "title": "算命大师｜2026-12-09",
+      "intro": "主题：定夺。这是关于今日时机的假设，不是预测，也不构成投资、医疗或法律建议。",
+      "items": [
+        {
+          "id": "suanming-2026-12-09-theme",
+          "title": "定夺",
+          "body": [
+            {
+              "text": "今天像冬日里一盏已经点着的灯：亮，却不往外散。适合把一件悬着的事选定一个方向，用一句话讲明；不宜四处拉人再商量，也不宜为了争输赢继续加码。"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-09-yi",
+          "title": "宜",
+          "body": [
+            {
+              "text": "选定一件一直悬着的事，在两个选项里圈定一个，另一个划掉"
+            },
+            {
+              "text": "告诉需要知道的人：用一句话说明你选了哪边，只陈述，不辩论"
+            },
+            {
+              "text": "抄下这句决定，贴在今天会看到的地方，当作小提醒"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-09-ji",
+          "title": "忌",
+          "body": [
+            {
+              "text": "追问同一件事，换好几个人再问一遍，越问越改口"
+            },
+            {
+              "text": "逼对方当场接受你的选择，把讨论变成抬杠"
+            },
+            {
+              "text": "改掉已经定下的行程或地点，把步骤打乱"
+            }
+          ],
+          "sources": []
+        },
+        {
+          "id": "suanming-2026-12-09-plan",
+          "title": "可以这么安排",
+          "body": [
+            {
+              "text": "上午：写下那件悬着的事和两个选项，先不发出去"
+            },
+            {
+              "text": "下午：圈定一个，用一句话通知相关的人"
+            },
+            {
+              "text": "晚上：不再重开讨论，只定明天要做的第一步"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-08",
       "kind": "models",
       "date": "2026-12-08",
