@@ -7,9 +7,48 @@
       "kind": "models",
       "date": "2026-12-22",
       "title": "模型动态｜2026-12-22",
-      "intro": "今天截至北京时间 12:51 的实时更新：Anthropic 在 12 月 21 日发布 Claude Opus 5.6 与 Claude Sonnet 5.6，Artificial Analysis 随后确认 Opus 5.6 登上 Intelligence Index 第 1；OpenAI 公布只向少数合作方开放的实验性前沿模型 GPT-Ada；Subquadratic 发布 SubQ Savant 1.5。今晚约 21:00 的正式日报出来后会再整期替换。",
-      "note": "截至北京时间 2026-12-22 12:51 的实时提醒汇总，今晚约 21:00 的正式日报尚未发出；正式日报出来后可整期替换。 事实以官方公告为准；汇总仅作线索。",
+      "intro": "今天新发布比较集中。凌晨和中午已实时报过 Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6、OpenAI 的 GPT-Ada，以及 SubQ Savant 1.5。晚间全量核查又发现月之暗面发布了主打速度和性价比的 Kimi K3.2 Flash，腾讯混元发布了可编辑的 3D 世界模型 Hy World 3，Liquid AI 发布了面向笔记本和手机的端侧推测解码草稿模型 LFM3-DFlash2。另外补记 OpenAI 在 12 月 21 日发布的网络安全专用模型 GPT-6.2 Cyber，昨天的日报没有收录。",
+      "note": "12 月 22 日的正式日报（北京时间 12 月 22 日 20:40 发出）；日报中回顾的 Claude Opus 5.6 与 Sonnet 5.6、GPT-Ada、SubQ Savant 1.5、Artificial Analysis 对 Claude Opus 5.6 与 Sonnet 5.6 的评测，以及 SemiAnalysis GDPx，用对应实时提醒的原文补全。 事实以官方公告为准；汇总仅作线索。",
       "items": [
+        {
+          "id": "models-2026-12-22-kimi-k3-2-flash",
+          "title": "Kimi K3.2 Flash",
+          "category": "通用与对话 · 目前未开放权重 · 月之暗面 · 12 月 22 日",
+          "body": [
+            {
+              "text": "Kimi K3.2 Flash（目前未开放权重，月之暗面，12 月 22 日）：月之暗面的第一款 Flash 模型，主打速度和成本，支持 100 万 token 上下文，以及原生图像和视频输入。它面向文档处理、信息抽取、浏览器自动化，也可以作为子智能体，配合 K3.1 Pro 并行做事。官方称已针对华为昇腾 950DT 和平头哥真武 M890 等芯片做了适配。今天起在 Kimi Work、Kimi Code、Kimi.ai 和 Kimi App 逐步上线；API 和开放权重计划在未来几周推出，届时 API 价格为每百万输入 0.30 美元、缓存输入 0.006 美元、输出 1.20 美元。官方也写明，在更难的任务上 K3.1 Pro 仍然更强。"
+            },
+            {
+              "text": "Artificial Analysis Intelligence Index 上它得 43 分，与 Kimi K3.1 Pro 和 MiniMax-M4（max）持平，比 DeepSeek V4.1 Flash 1214（max）的 38 分高 5 分。智能体知识工作评测 AA-Briefcase 为 1,747 Elo，接近 GPT-6.3 Astra 的 1,750。代价是每项 Intelligence Index 任务平均输出 277K token，是 K3.1 Pro（81K）的 3.4 倍。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "kimi.ai",
+              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-gpt-6-2-cyber",
+          "title": "GPT-6.2 Cyber",
+          "category": "补记 · 通用与对话 · 闭源 · OpenAI · 12 月 21 日",
+          "body": [
+            {
+              "text": "补记：GPT-6.2 Cyber（闭源，OpenAI，12 月 21 日）：OpenAI 面向网络安全研究的专用模型，官方称它能在没有源码的情况下分析编译后的程序和固件，查找漏洞、修补漏洞，并检验补丁是否可靠。目前向 Daybreak Red 的精选客户开放，包括通过 Amazon Bedrock。OpenAI 同时让 Daybreak Red 客户使用拒答更少的 GPT-6.3 Astra，并邀请更多个人和机构通过 Daybreak Blue 测试拒答更少的 GPT-6 Astra 与 GPT-6.1 Sol。在测试能否利用已知漏洞在 Chrome 渲染进程中执行任意代码的 ExploitBench Plus 上，GPT-6.2 Cyber 的成功率为 82.7%，高于 Gemini Titanium 的 63.5% 和 Mythos 5.2 的 36.5%，输出 token 用量不到 Gemini Titanium 的五分之一。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+            }
+          ]
+        },
         {
           "id": "models-2026-12-22-claude-opus-5-6-sonnet-5-6",
           "title": "Claude Opus 5.6 与 Claude Sonnet 5.6",
@@ -80,6 +119,54 @@
           ]
         },
         {
+          "id": "models-2026-12-22-lfm3-dflash2",
+          "title": "LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2",
+          "category": "小模型与端侧 · 开放权重 · Liquid AI · 12 月 22 日",
+          "body": [
+            {
+              "text": "LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2（开放权重，Liquid AI，12 月 22 日）：Liquid AI 发布的两款推测解码草稿模型，各有 338.8M 参数，专门配合笔记本和手机上的 4-bit 量化版 LFM3-1.7B 与 LFM3-VL-2B。博客标注 December 21, 2026，对应北京时间 12 月 22 日凌晨。它们用会随把握程度改变形状的草稿树，一次给出多条候选，再由目标模型一起核验；采样时用修正的拒绝采样，输出分布与目标模型单独生成时相同。搭配 LFM3-1.7B 时，Apple M5 Max 上达到 1,353 token/s，是不用草稿模型时的 3.4 倍；Samsung Galaxy S26 Ultra 上达到 178 token/s，是 4.5 倍。这是推理加速模型，没有单独的智能跑分。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-hy-world-3",
+          "title": "Hy World 3",
+          "category": "图像、语音与视频 · 闭源 · 腾讯混元 · 12 月 22 日",
+          "body": [
+            {
+              "text": "Hy World 3（闭源，腾讯混元，12 月 22 日）：腾讯混元的多模态 3D 世界模型。输入一段文字或一张图片，可以生成高分辨率、尺度较大、可走进去探索、事后还能编辑的 3D 世界。技术报告于 12 月 21 日提交到 arXiv。它由三个模块组成：生成器负责全景图和新视角，重建器负责三维几何，组合器借助编程智能体拆分场景、替换物体，并接入网格资产，结果可以导出为可编辑的 Blender 场景。在独立第三方机构做的 200 个场景人工评测中，全景生成的整体偏好高于 Marble 1.1-Plus 和 Hy-World 2.1；可探索 3D 世界的五个维度上，它的平均分都是最高的。报告也写明，几何质量是它自己得分最低的一项，总体均分 3.07，几何质量为 2.66，并把它列为后续主要改进方向。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "arxiv.org",
+              "url": "https://arxiv.org/html/2612.34622"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-aa-kimi-k3-2-flash",
+          "title": "Artificial Analysis：Kimi K3.2 Flash 评测",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 22 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 Kimi K3.2 Flash 评测 中写到，它在 FrontierPhysics 上从 K3.1 Pro 的 5% 升到 10%，FrontierCode-AA 2.0 从 25% 升到 30%。每项任务 277K 输出 token，也高于 Claude Opus 5.6（max）的 199K。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
+            }
+          ]
+        },
+        {
           "id": "models-2026-12-22-aa-claude-opus-5-6",
           "title": "Artificial Analysis：Claude Opus 5.6 登上 Intelligence Index 第 1",
           "category": "评测与榜单 · Artificial Analysis · 12 月 21 日",
@@ -111,6 +198,46 @@
             {
               "label": "gdpx.semianalysis.com",
               "url": "https://gdpx.semianalysis.com/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-hy4-1-flash-beta",
+          "title": "腾讯混元 Hy4.1 Flash 限量公测申请",
+          "category": "其他动态 · 腾讯混元 · 12 月 21 日",
+          "body": [
+            {
+              "text": "多家媒体报道，腾讯混元在 12 月 21 日宣布轻量级模型 Hy4.1 Flash 完成研发，并开放限量公测申请，截止时间为 12 月 22 日 12:00。报道援引的说法是，它面向日常办公，成本约为旗舰 Hy4 的 1/12，日常办公任务上的表现略好于 Hy4。获选用户在 WorkBuddy 中选择名为「Hy4 flash dev」的模型体验。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "finance.sina.com.cn",
+              "url": "https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewuyp7679508.shtml"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-22-anthropic-constitution-alignment",
+          "title": "Anthropic 更新 Claude 宪法并发布对齐报告",
+          "category": "其他动态 · Anthropic · 12 月 21 日",
+          "body": [
+            {
+              "text": "Anthropic 在 12 月 21 日更新了 Claude 的宪法，发布了两份对齐训练与评估的技术报告，并总结了「AI 自我改进限速」试点：新的前沿模型有 14 天不能用于内部能力研发，安全工作不受这个限制。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+            },
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/research/aligning-claude"
+            },
+            {
+              "label": "anthropic.com",
+              "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
             }
           ]
         }

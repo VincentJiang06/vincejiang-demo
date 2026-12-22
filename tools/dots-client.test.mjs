@@ -140,7 +140,7 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.ok(home.includes('/editions/music-2026-10-01/'));
   assert.ok(home.includes('href="/editions/"'));
   assert.match(home,/Claude Opus 5\.6/);
-  assert.match(home,/今天截至北京时间 12:51 的实时更新/);
+  assert.match(home,/今天新发布比较集中/);
   assert.match(home,/GPT-Ada/);
   assert.doesNotMatch(home,/蒋中正|蒋介石/);
   assert.match(home,/letter-label">定界</);
