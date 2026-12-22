@@ -24,8 +24,8 @@ test('pending blocks duplicate clicks and stale polling; failed requests restore
 });
 test('board editions keep verified dates and the old archive',()=>{
  const data=content();
- assert.equal(validate(data).editions,15);
- assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-08','suanming-2026-12-08','models-2026-12-07','suanming-2026-12-07','models-2026-12-06','suanming-2026-12-06']);
+ assert.equal(validate(data).editions,41);
+ assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-22','models-2026-12-21','models-2026-12-20','models-2026-12-19','cuhk-2026-12-19','models-2026-12-18']);
  const by=(kind,date)=>data.editions.find(e=>e.kind===kind&&e.date===date);
  const snapshot=data.editions.find(e=>e.id==='models-2026-12-08');
  assert.equal(snapshot.kind,'models');
@@ -139,11 +139,11 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.ok(home.includes('/editions/hn-2026-10-03/'));
   assert.ok(home.includes('/editions/music-2026-10-01/'));
   assert.ok(home.includes('href="/editions/"'));
-  assert.match(home,/SubQ Snap 1\.3/);
-  assert.match(home,/今天比较值得看的是两头/);
-  assert.match(home,/Transcribe 2/);
+  assert.match(home,/Claude Opus 5\.6/);
+  assert.match(home,/今天截至北京时间 12:51 的实时更新/);
+  assert.match(home,/GPT-Ada/);
   assert.doesNotMatch(home,/蒋中正|蒋介石/);
-  assert.match(home,/letter-label">理顺</);
+  assert.match(home,/letter-label">定界</);
   assert.match(home,/letter-points/);
   assert.match(home,/可以这么安排/);
   assert.match(home,/不是预测，也不构成投资、医疗或法律建议/);
@@ -151,8 +151,13 @@ test('static pages render three sections, the wordmark, and the old editions',()
   const index=readFileSync(join(dir,'editions/index.html'),'utf8');
   assert.doesNotMatch(index,/蒋中正|mandy\.svg/);
   assert.match(index,/groks<span class="brand-dot">\.<\/span>/);
+  assert.match(index,/models-2026-12-22/);
+  assert.match(index,/models-2026-12-21/);
+  assert.match(index,/models-2026-12-20/);
   assert.match(index,/models-2026-12-08/);
+  assert.match(index,/suanming-2026-12-15/);
   assert.match(index,/suanming-2026-12-08/);
+  assert.match(index,/cuhk-2026-12-19/);
   assert.match(index,/models-2026-12-07/);
   assert.match(index,/models-2026-12-06/);
   assert.match(index,/models-2026-12-05/);
