@@ -24,8 +24,8 @@ test('pending blocks duplicate clicks and stale polling; failed requests restore
 });
 test('board editions keep verified dates and the old archive',()=>{
  const data=content();
- assert.equal(validate(data).editions,43);
- assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-24','models-2026-12-23','models-2026-12-22','models-2026-12-21','models-2026-12-20','models-2026-12-19']);
+ assert.equal(validate(data).editions,44);
+ assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-25','models-2026-12-24','models-2026-12-23','models-2026-12-22','models-2026-12-21','models-2026-12-20']);
  const by=(kind,date)=>data.editions.find(e=>e.kind===kind&&e.date===date);
  const snapshot=data.editions.find(e=>e.id==='models-2026-12-08');
  assert.equal(snapshot.kind,'models');
@@ -139,9 +139,9 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.ok(home.includes('/editions/hn-2026-10-03/'));
   assert.ok(home.includes('/editions/music-2026-10-01/'));
   assert.ok(home.includes('href="/editions/"'));
-  assert.match(home,/Laser Blue/);
-  assert.match(home,/VIALS-AA v2/);
-  assert.match(home,/Gemini Helium for cyber/);
+  assert.match(home,/Hy4\.1 flash/);
+  assert.match(home,/DeepRSI v1\.1/);
+  assert.match(home,/Claude Opus 5\.6/);
   assert.doesNotMatch(home,/蒋中正|蒋介石/);
   assert.match(home,/letter-label">定界</);
   assert.match(home,/letter-points/);
