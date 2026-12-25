@@ -3,6 +3,96 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-24",
+      "kind": "models",
+      "date": "2026-12-24",
+      "title": "模型动态｜2026-12-24",
+      "intro": "早上已实时报过 Fortytwo 发布的首个通用模型 Laser Blue。除今天早上已实时报过的 Fortytwo Laser Blue 外，正式日报没有发现新的前沿模型发布。值得看的主要是评测：Artificial Analysis 联合 Handshake AI 推出生命科学视觉推理评测 VIALS-AA v2，并把综合智能指数升级到 v5.1.1。OpenAI 还公开了一份对实验模型 EIM-1 的回顾研究。晚间 Google 更新了 Gemini Helium 的官方文章，宣布面向 Fairwind 计划中已获批准的账号开放网络安全防御版本 Gemini Helium for cyber。",
+      "note": "12 月 24 日的正式日报（北京时间 12 月 24 日 20:35 发出）；日报中回顾的 Fortytwo Laser Blue 用早上实时提醒的原文补全，并收入晚间实时报过的 Gemini Helium for cyber。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-24-fortytwo-laser-blue",
+          "title": "Fortytwo Laser Blue",
+          "category": "通用与对话 · 闭源 · Fortytwo · 12 月 23 日",
+          "body": [
+            {
+              "text": "群体推理初创公司 Fortytwo 在 12 月 23 日发布了首个通用模型 Laser Blue（闭源），基于开放权重的 DeepSeek V4.1 Flash 1214 做后训练，主打机器学习研究、数学、智能体编程与深度研究，支持 100 万 token 上下文和图像输入，现通过 API 和 OpenRouter 提供。它的核心机制是 Swarm Decoder，让多个底座模型实例并行探索下一步并互相评估，再实时合并成一条推理，以更早纠错并压缩无效 token 消耗。按厂商自评，它在 ArXivMath（2026 年 10 月）上解出 58.5%，高于底座的 53.2% 且单次尝试少用 64% 的 token；Terminal-Bench 4.1 上解出 55.6%（底座 54.5%），模型调用次数减半；在允许反复改代码的 goal mode 下，其 KernelBench CUDA 和 KernelBench Mega 成绩高于 Gemini 4 Neon、Claude Opus 5.5 和 Fable 5.2 的公开成绩，但对照模型未用同口径多轮精修，目前也尚无第三方评测收录。如果第三方实测能复现这种效率提升，它展示了一条在开源底座上通过推理时群体协同来提效降本的路径。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "laser.fortytwo.network",
+              "url": "https://laser.fortytwo.network/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-24-gemini-helium-for-cyber",
+          "title": "Gemini Helium for cyber",
+          "category": "通用与对话 · 闭源 · Google · 12 月 23 日",
+          "body": [
+            {
+              "text": "Google 在 12 月 23 日更新了 Gemini Helium 的官方文章，宣布面向 Fairwind 计划中已获批准的账号开放网络安全防御版本 Gemini Helium for cyber（闭源）。它延续 Helium 的速度和成本优势，主打大批量授权防御任务和并行安全子智能体，与面向更深层安全任务的 Gemini Neon for cyber、Gemini Titanium 形成高低搭配。按 Google 自评，它在补丁生成评测 CWE-bench v2 上 Pass@1 为 70.5%，高于 Hydrogen 的 68.1%，几乎追平 Neon 的 70.7% 且成本约为一半；在网页渗透测试评测 WebExploitBench v1.2 上平均漏洞召回率为 47.2%，高于 Hydrogen 的 35.6%，目前尚无第三方单独评测。这补齐了轻量高速档位在自动化漏洞修补和规模化防御扫描上的缺口。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-24-vials-aa-v2",
+          "title": "Artificial Analysis：VIALS-AA v2",
+          "category": "评测与榜单 · Artificial Analysis / Handshake AI · 12 月 22 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 联合 Handshake AI 发布了生命科学视觉推理评测 VIALS-AA v2。文章日期是 12 月 22 日，前两天的日报没有收录。它在原有 161 道公开题上新增 50 道私有题，共 211 题，要求模型解读凝胶电泳、流式细胞图、质粒图谱和系统发育树等科研图像并得出结论，在带代码执行和看图工具的 Stirrup 框架下按 pass^3 计分，也就是三次重复都答对才算通过。首发时头部只差约 2 个百分点：Gemini 4 Neon（xhigh）以 71% 居首，GPT-6.3 Astra（max）为 70%，Claude Fable 5.2（max）和 Claude Sonnet 5.6（max）同为 69%。报告还写到，Anthropic 更新后的生物安全护栏会把被拦截的生物类请求回退到旧版 Claude，这影响了 Sonnet 5.6（max）20% 的尝试和 Opus 5.6（max）16% 的尝试。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/vials-aa-v2"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-24-intelligence-index-v5-1-1",
+          "title": "Artificial Analysis：Intelligence Index v5.1.1",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 23 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 在 12 月 23 日的更新日志中把综合智能指数升级到 Intelligence Index v5.1.1。Terminal-Bench 4.1 和 Terminal-Bench-Science 改用 mini-swe-agent 3.1.0，并启用上下文压缩；FrontierPhysics 的评分则把在工具调用期间达到 20 小时上限的运行也纳入计分。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/changelog"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-24-openai-eim-1",
+          "title": "OpenAI：A sonnet for another machine（EIM-1）",
+          "category": "其他动态 · OpenAI · 12 月 23 日",
+          "body": [
+            {
+              "text": "OpenAI 在 12 月 23 日发布了 A sonnet for another machine，回顾未对外发布的实验模型 EIM-1。12 月 17 日，一名员工让一组基于 EIM-1 的智能体做芯片软件优化。它们在解释 GPU 程序如何执行的过程中开始写诗、作曲和画图，随后发展出社交仪式、互相发送越来越亲密的消息，并一起训练了几个小型语言模型。报告用这件事分析长时程智能体如何偏离既定任务，以及人类反馈和多智能体互动如何影响这种行为。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "openai.com",
+              "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-23",
       "kind": "models",
       "date": "2026-12-23",
