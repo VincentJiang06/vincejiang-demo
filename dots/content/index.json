@@ -3,6 +3,32 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-26",
+      "kind": "models",
+      "date": "2026-12-26",
+      "title": "模型动态｜2026-12-26",
+      "intro": "蚂蚁百灵（InclusionAI）发布了 Ling 3.3 Flash（开源）。Artificial Analysis 在 12 月 25 日公布其 Intelligence Index v5.1.1 成绩为 41 分，比同规模的 Ling 3.2 Flash 高出 11 分。",
+      "note": "12 月 26 日的实时更新（北京时间 12 月 26 日 00:04 发出）。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-26-ling-3-3-flash",
+          "title": "Ling 3.3 Flash",
+          "category": "通用与对话 · 开源 · 蚂蚁百灵（InclusionAI）",
+          "body": [
+            {
+              "text": "蚂蚁百灵（InclusionAI）发布了 Ling 3.3 Flash（开源），采用 MIT 许可证，是一款原生多模态混合线性注意力 MoE 模型，总参数 560B、每个 token 激活 25B，支持文本、图像和视频输入以及 100 万 token 上下文，参数规模与上一代 Ling 3.2 Flash 相同。Artificial Analysis 在 12 月 25 日公布其 Intelligence Index v5.1.1 成绩为 41 分，比同规模的 Ling 3.2 Flash 高出 11 分；官方模型卡还披露其在 Terminal-Bench-Science 0.1 上从 19.1% 升至 39.0%，AutomationBench-AA 从 64.4 升至 78.7。这次迭代在不扩大参数规模的前提下，把可自行部署的开源 Flash 档模型在综合能力、科学推理和多步自动化上的表现明显拉高了一截。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-25",
       "kind": "models",
       "date": "2026-12-25",

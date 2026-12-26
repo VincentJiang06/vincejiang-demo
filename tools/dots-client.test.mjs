@@ -24,8 +24,20 @@ test('pending blocks duplicate clicks and stale polling; failed requests restore
 });
 test('board editions keep verified dates and the old archive',()=>{
  const data=content();
- assert.equal(validate(data).editions,44);
- assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-25','models-2026-12-24','models-2026-12-23','models-2026-12-22','models-2026-12-21','models-2026-12-20']);
+ assert.equal(validate(data).editions,45);
+ assert.deepEqual(data.editions.slice(0,6).map(e=>e.id),['models-2026-12-26','models-2026-12-25','models-2026-12-24','models-2026-12-23','models-2026-12-22','models-2026-12-21']);
+ const realtime=data.editions.find(e=>e.id==='models-2026-12-26');
+ assert.equal(realtime.kind,'models');
+ assert.equal(realtime.date,'2026-12-26');
+ assert.equal(realtime.title,'模型动态｜2026-12-26');
+ assert.match(realtime.note,/北京时间 12 月 26 日 00:04/);
+ assert.match(realtime.note,/实时更新/);
+ assert.deepEqual(realtime.items.map(i=>i.id),['models-2026-12-26-ling-3-3-flash']);
+ assert.deepEqual(realtime.items.map(i=>i.title),['Ling 3.3 Flash']);
+ assert.equal(realtime.items[0].category.startsWith('通用与对话'),true);
+ assert.equal(realtime.items[0].body[0].text,'蚂蚁百灵（InclusionAI）发布了 Ling 3.3 Flash（开源），采用 MIT 许可证，是一款原生多模态混合线性注意力 MoE 模型，总参数 560B、每个 token 激活 25B，支持文本、图像和视频输入以及 100 万 token 上下文，参数规模与上一代 Ling 3.2 Flash 相同。Artificial Analysis 在 12 月 25 日公布其 Intelligence Index v5.1.1 成绩为 41 分，比同规模的 Ling 3.2 Flash 高出 11 分；官方模型卡还披露其在 Terminal-Bench-Science 0.1 上从 19.1% 升至 39.0%，AutomationBench-AA 从 64.4 升至 78.7。这次迭代在不扩大参数规模的前提下，把可自行部署的开源 Flash 档模型在综合能力、科学推理和多步自动化上的表现明显拉高了一截。');
+ assert.equal(realtime.items[0].sources[0].url,'https://huggingface.co/inclusionAI/Ling-3.3-flash');
+ assert.doesNotMatch(JSON.stringify(realtime),/FlashCUA|cursor\.com\/canvas|Sophia|sophia|蒋中正|politics/);
  const by=(kind,date)=>data.editions.find(e=>e.kind===kind&&e.date===date);
  const snapshot=data.editions.find(e=>e.id==='models-2026-12-08');
  assert.equal(snapshot.kind,'models');
@@ -139,9 +151,9 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.ok(home.includes('/editions/hn-2026-10-03/'));
   assert.ok(home.includes('/editions/music-2026-10-01/'));
   assert.ok(home.includes('href="/editions/"'));
-  assert.match(home,/Hy4\.1 flash/);
-  assert.match(home,/DeepRSI v1\.1/);
-  assert.match(home,/Claude Opus 5\.6/);
+  assert.match(home,/Ling 3\.3 Flash/);
+  assert.match(home,/Intelligence Index v5\.1\.1/);
+  assert.match(home,/蚂蚁百灵/);
   assert.doesNotMatch(home,/蒋中正|蒋介石/);
   assert.match(home,/letter-label">定界</);
   assert.match(home,/letter-points/);
@@ -151,6 +163,8 @@ test('static pages render three sections, the wordmark, and the old editions',()
   const index=readFileSync(join(dir,'editions/index.html'),'utf8');
   assert.doesNotMatch(index,/蒋中正|mandy\.svg/);
   assert.match(index,/groks<span class="brand-dot">\.<\/span>/);
+  assert.match(index,/models-2026-12-26/);
+  assert.match(index,/models-2026-12-25/);
   assert.match(index,/models-2026-12-22/);
   assert.match(index,/models-2026-12-21/);
   assert.match(index,/models-2026-12-20/);
@@ -165,6 +179,11 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.match(index,/suanming-2026-12-06/);
   assert.match(index,/cuhk-2026-12-06/);
   assert.doesNotMatch(index,/cuhk-2026-12-07|cuhk-2026-12-08/);
+  const modelsRealtime=readFileSync(join(dir,'editions/models-2026-12-26/index.html'),'utf8');
+  assert.match(modelsRealtime,/Ling 3\.3 Flash/);
+  assert.match(modelsRealtime,/https:\/\/huggingface\.co\/inclusionAI\/Ling-3\.3-flash/);
+  assert.match(modelsRealtime,/实时更新/);
+  assert.doesNotMatch(modelsRealtime,/FlashCUA|beacon\.js|cursor\.com\/canvas|<script[^>]+src=/);
   const modelsSnapshot=readFileSync(join(dir,'editions/models-2026-12-08/index.html'),'utf8');
   assert.match(modelsSnapshot,/SubQ Snap 1\.3/);
   assert.match(modelsSnapshot,/GLM-5\.4 Low \/ High 记入 Intelligence Index/);
