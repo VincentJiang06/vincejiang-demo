@@ -2,9 +2,10 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {esc,metadata} from './seo.mjs';
 import {validate} from './dots-validate.mjs';
+import {parseCanvas, plainText, renderModelInfoBody} from './model-info.mjs';
 const ORIGIN='https://dots.vincejiang.com';
 const LABELS={hn:'每日精读',music:'每周歌单',models:'模型动态',cuhk:'CUHK info',suanming:'算命大师'};
-const BOARD=['models','cuhk','suanming'];
+const BOARD=['models','suanming','cuhk'];
 const INDEX=['models','cuhk','suanming','hn','music'];
 const HOME_LEAD='模型动态、港中大资讯与算命大师。往期精读和歌单仍在归档。';
 const LOADING='<p class="loading">正在排版本期…</p>';
@@ -36,7 +37,7 @@ function modelsStatic(edition){
  const head=datedHead('模型动态',edition);
  if(!edition)return {lead:`<section class="desk desk-models" id="board-models">${head}<p class="desk-empty">这一栏会在有审校后的内容时更新。</p></section>`,rest:''};
  const [lead,...rest]=edition.items;
- const leadHtml=`<section class="desk desk-models" id="board-models">${head}<p class="dek">${esc(edition.intro)}</p><article class="lead-piece">${kicker(lead)}<h3><a href="${editionPath(edition)}#${esc(lead.id)}">${esc(lead.title)}</a></h3>${blocks(lead)}${sourceList(lead)}</article></section>`;
+ const leadHtml=`<section class="desk desk-models" id="board-models">${head}<p><a class="quiet-link model-info-link" href="/model-info">打开完整模型动态档案 →</a></p><p class="dek">${esc(edition.intro)}</p><article class="lead-piece">${kicker(lead)}<h3><a href="${editionPath(edition)}#${esc(lead.id)}">${esc(lead.title)}</a></h3>${blocks(lead)}${sourceList(lead)}</article></section>`;
  const restHtml=`<div class="model-rest">${rest.map(item=>`<article class="brief">${kicker(item)}<h3><a href="${editionPath(edition)}#${esc(item.id)}">${esc(item.title)}</a></h3>${blocks(item)}${sourceList(item)}</article>`).join('')}${edition.note?`<p class="boundary">${esc(edition.note)}</p>`:''}</div>`;
  return {lead:leadHtml,rest:restHtml};
 }
@@ -46,12 +47,10 @@ function suanmingStatic(edition, editions){
  const older=editions.filter(e=>e.kind==='suanming'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const multi=edition.items.length>1;
  const repeated=edition.items.some(i=>i.body.some(b=>b.text.includes(edition.intro)));
- const letter=multi
-  ? edition.items.map(item=>`<article class="letter letter-structured"><h3 class="letter-label">${esc(item.title)}</h3>${suanmingBody(item)}</article>`).join('')
-  : edition.items.map(item=>`<article class="letter">${item.body.map(b=>`<p>${esc(b.text)}</p>`).join('')}</article>`).join('');
+ const letter=edition.items.map((item,i)=>`<li class="gazette-item letter-card"><div class="gazette-top"><span class="gazette-no">${String(i+1).padStart(2,'0')}</span><h3>${esc(item.title)}</h3></div>${multi?suanmingBody(item):item.body.map(b=>`<p class="letter-copy">${esc(b.text)}</p>`).join('')}</li>`).join('');
  const prev=older?`<p><a class="quiet-link" href="${editionPath(older)}">${esc(older.date)}</a></p>`:'';
  const dek=multi&&!repeated?`<p class="dek">${esc(edition.intro)}</p>`:'';
- return `<section class="desk desk-suanming" id="board-suanming">${head}${dek}${letter}${prev}</section>`;
+ return `<section class="desk desk-suanming" id="board-suanming">${head}${dek}<ol class="gazette letters">${letter}</ol>${prev}</section>`;
 }
 function cuhkStatic(edition){
  const head=datedHead('CUHK info',edition);
@@ -72,10 +71,10 @@ function homeStatic(editions){
  const issue=dates[dates.length-1]||'';
  const title=issue?`<time datetime="${esc(issue)}">${esc(issue)}</time>`:'groks.';
  const models=modelsStatic(latest(editions,'models'));
- return `<div class="issue"><header class="issue-head"><p class="eyebrow">公开简报 · 香港</p><h1>${title}</h1><p class="dek">${esc(HOME_LEAD)}</p></header><div class="folio"><div class="folio-lead">${models.lead}</div><div class="folio-side">${suanmingStatic(latest(editions,'suanming'),editions)}</div></div>${models.rest}${cuhkStatic(latest(editions,'cuhk'))}${archiveStrip(editions)}</div>`;
+ return `<div class="issue"><header class="issue-head"><p class="eyebrow">公开简报 · 香港</p><h1>${title}</h1><p class="dek">${esc(HOME_LEAD)}</p><p><a class="quiet-link" href="/model-info">完整模型动态档案</a></p></header>${models.lead}${models.rest}${suanmingStatic(latest(editions,'suanming'),editions)}${cuhkStatic(latest(editions,'cuhk'))}${archiveStrip(editions)}</div>`;
 }
 function shell(title,description,url,body,data,wide){
- return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · groks.</title>${metadata({title:title+' · groks.',description,url,data})}<link rel="icon" href="/groks.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reading.css"></head><body><a class="skip" href="#content">跳到内容</a><header class="masthead"><a class="brand" href="/" aria-label="groks. 首页"><img src="/groks.svg" alt="" width="45" height="45"><span>groks<span class="brand-dot">.</span></span></a><nav aria-label="主导航"><a href="/editions/">往期</a><a href="/#privacy">关于与隐私</a></nav></header><main id="content" class="static-reading${wide?' static-wide':''}" tabindex="-1">${body}</main><footer class="colophon"><a class="brand" href="/"><span>groks<span class="brand-dot">.</span></span></a><span>模型动态、港中大资讯与算命大师。往期精读和歌单仍在归档。</span><a href="/editions/">全部期次</a></footer></body></html>`;
+ return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · groks.</title>${metadata({title:title+' · groks.',description,url,data})}<link rel="icon" href="/groks.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reading.css"></head><body><a class="skip" href="#content">跳到内容</a><header class="masthead"><a class="brand" href="/" aria-label="groks. 首页"><img src="/groks.svg" alt="" width="45" height="45"><span>groks<span class="brand-dot">.</span></span></a><nav aria-label="主导航"><a href="/">首页</a><a href="/model-info/">完整档案</a><a href="/editions/">往期</a><a href="/#privacy">关于与隐私</a></nav></header><main id="content" class="static-reading${wide?' static-wide':''}" tabindex="-1">${body}</main><footer class="colophon"><a class="brand" href="/"><span>groks<span class="brand-dot">.</span></span></a><span>模型动态、港中大资讯与算命大师。往期精读和歌单仍在归档。</span><a href="/editions/">全部期次</a></footer></body></html>`;
 }
 export function buildDots(dir){
  const data=JSON.parse(readFileSync(join(dir,'content/index.json'),'utf8'));validate(data);
@@ -96,7 +95,10 @@ export function buildDots(dir){
  home=replaceRequired(home,'<a href="#privacy">关于与隐私</a>','<a href="/editions/">文章目录</a><a href="#privacy">关于与隐私</a>');
  home=replaceRequired(home,NOSCRIPT_FROM,NOSCRIPT_TO);
  writeFileSync(join(dir,'index.html'),home);
+ const canvas=parseCanvas();
+ const modelDesc=plainText(canvas.summary).slice(0,180);
+ write('model-info',shell(canvas.title,modelDesc,ORIGIN+'/model-info/',renderModelInfoBody(canvas),{'@context':'https://schema.org','@type':'CollectionPage',name:canvas.title,description:modelDesc,url:ORIGIN+'/model-info/',inLanguage:'zh-Hans'},true));
  writeFileSync(join(dir,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
- const urls=[ORIGIN+'/',ORIGIN+'/editions/',...editions.map(e=>ORIGIN+editionPath(e))];
+ const urls=[ORIGIN+'/',ORIGIN+'/model-info/',ORIGIN+'/editions/',...editions.map(e=>ORIGIN+editionPath(e))];
  writeFileSync(join(dir,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${esc(u)}</loc></url>`).join('')}</urlset>\n`);
 }

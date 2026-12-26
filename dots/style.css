@@ -42,14 +42,13 @@ main{padding:8px 4px 64px}
 .issue-jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
 .issue-jump a{color:var(--link);font-size:.92rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 
-.folio{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.86fr);gap:56px;align-items:start;margin-top:12px}
 .desk{padding:8px 0 12px;scroll-margin-top:96px}
 .desk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:28px 0 14px;padding-top:12px;border-top:2px solid var(--ink)}
 .desk-models .desk-head{border-top-color:var(--blue)}
 .desk-cuhk .desk-head{border-top-color:var(--campus)}
-.desk-suanming{padding-left:18px;border-left:2px solid var(--suanming)}
-.desk-suanming .desk-head{border-top:0;padding-top:12px}
-.model-rest{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+.desk-suanming .desk-head{border-top-color:var(--suanming)}
+.model-info-link{display:inline-block;margin:0 0 12px}
+.model-rest{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px}
 .model-rest .boundary{grid-column:1 / -1}
 .desk-head h1,.desk-head h2{margin:0;font-size:1.45rem;font-weight:750;letter-spacing:-.03em;line-height:1.15}
 .desk-index{display:block;margin-bottom:4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.18em}
@@ -85,6 +84,9 @@ h3.letter-label{font-size:.92rem}
 .gazette-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
 .gazette-no{color:var(--campus);font-size:.82rem;font-weight:750;font-variant-numeric:tabular-nums}
 .gazette-item .prose{font-size:1rem}
+.letters .gazette-no{color:var(--suanming)}
+.letters .gazette-item h3{color:var(--suanming);font-family:var(--sans);font-size:1.05rem;font-weight:750;letter-spacing:.04em}
+.letter-copy,.letter-card p{margin:.2em 0 .7em;font-family:var(--serif);font-size:1.05rem;line-height:1.9;white-space:pre-line}
 
 .sources{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0}
 .sources a,.listen-link{color:var(--link);font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
@@ -165,16 +167,7 @@ h3.letter-label{font-size:.92rem}
 }
 
 @media(max-width:900px){
- .issue{display:flex;flex-direction:column}
- .folio{display:contents}
- .issue-head{order:0}
- .folio-lead{order:1}
- .model-rest{order:2}
- .folio-side{order:3}
- .desk-cuhk{order:4}
- .archive-strip{order:5}
- .folio,.model-rest,.gazette{grid-template-columns:1fr;gap:8px}
- .desk-suanming{position:static}
+ .model-rest,.gazette{grid-template-columns:1fr;gap:8px}
  .edition-link{grid-template-columns:6.2rem minmax(0,1fr);grid-template-areas:"date title" "kind count"}
  .edition-date{grid-area:date}
  .edition-title{grid-area:title}
