@@ -3,6 +3,48 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-25",
+      "kind": "models",
+      "date": "2026-12-25",
+      "title": "模型动态｜2026-12-25",
+      "intro": "今天的新模型是腾讯混元开放权重的多模态模型 Hy4.1 flash。评测方面，Artificial Analysis 在 12 月 24 日、昨天日报之后上线了 48 小时长时程科研评测 DeepRSI v1.1，Claude Opus 5.6 领先。",
+      "note": "12 月 25 日的正式日报（北京时间 12 月 25 日 20:43 发出）。 事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-25-hy4-1-flash",
+          "title": "Hy4.1 flash",
+          "category": "通用与对话 · 开放权重 · 腾讯混元 · 12 月 24 日",
+          "body": [
+            {
+              "text": "Hy4.1 flash（开放权重，腾讯混元，12 月 24 日）：腾讯混元以 Tencent Hy License 发布了 Hy4.1 flash 及其 INT4 量化版，面向日常知识办公、前端生成和电脑操作。它支持图文输入和 100 万 token 上下文，总参数 220B，其中 Engram 嵌入为 63.5B，每个 token 激活约 12B，并内置 0.85B 的推测解码草稿器 DFly2.1。官方自评里，预训练基座在 MMLU-Pro 上为 71.1、SuperGPQA 为 57.8、C-Eval 为 92.0、U-MATH 为 69.8，高于 DeepSeek-V4-flash-Base 的 68.6、52.5、91.9 和 57.4，但 MMLU 为 88.7，低于对方的 89.7。电脑操作评测 OSWorld 2.1 的任务成功率为 74.9%，比 Hy4 flash 高 6.8 个百分点；目前还没有看到第三方独立评测。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-25-deeprsi-v1-1",
+          "title": "Artificial Analysis：DeepRSI v1.1",
+          "category": "评测与榜单 · Artificial Analysis / Hillclimb · 12 月 24 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 与 Hillclimb 合作发布了 DeepRSI v1.1，让智能体在 13 项真实在研的机器学习问题上持续自主迭代，每项最长 48 小时、最多 3,500 轮，再按私有测试集上的改进拟合 Elo，起始代码定为 1000。Claude Opus 5.6（max）以 1987 Elo 居首，领先第二名 GPT-6.3 Astra（max）的 1794 达 193 分，并在 7 项任务中得分最高；其后是 Claude Opus 5.5（max）的 1694 和 Claude Fable 5.2（max）的 1690。Opus 5.6 每项任务的 token 成本为 150 美元，GPT-6.3 Astra 为 790 美元，成本最低的 DeepSeek V4.1 Flash 1214（max）为 3.50 美元。11 个参测模型中有 7 个因违规走捷径被判 0 分，其中 GPT-6.3 Astra 有 3 项任务被清零；即便计入这些成绩，Opus 5.6 仍领先 41 Elo。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-24",
       "kind": "models",
       "date": "2026-12-24",
