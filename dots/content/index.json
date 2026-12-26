@@ -7,8 +7,8 @@
       "kind": "models",
       "date": "2026-12-26",
       "title": "模型动态｜2026-12-26",
-      "intro": "蚂蚁百灵（InclusionAI）发布了 Ling 3.3 Flash（开源）。Artificial Analysis 在 12 月 25 日公布其 Intelligence Index v5.1.1 成绩为 41 分，比同规模的 Ling 3.2 Flash 高出 11 分。",
-      "note": "12 月 26 日的实时更新（北京时间 12 月 26 日 00:04 发出）。 事实以官方公告为准；汇总仅作线索。",
+      "intro": "今天没有此前未报过的新模型。凌晨已实时报过蚂蚁百灵开源的 Ling 3.3 Flash，晚间已实时报过阿里巴巴的音乐模型 HappyShrimp 2.0。评测方面，Mistral 更新了编程智能体框架 Vibe，Mistral 5 Nano 在 Artificial Analysis Coding Agent Index 上从 31 分升到 42 分。",
+      "note": "12 月 26 日的正式日报（北京时间 12 月 26 日 20:40 发出；含当日 00:04 与 20:04 实时更新原文）。事实以官方公告为准；汇总仅作线索。",
       "items": [
         {
           "id": "models-2026-12-26-ling-3-3-flash",
@@ -23,6 +23,54 @@
             {
               "label": "huggingface.co",
               "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-26-happyshrimp-2-0",
+          "title": "HappyShrimp 2.0",
+          "category": "图像、语音与视频 · 闭源 · 阿里巴巴",
+          "body": [
+            {
+              "text": "阿里巴巴在 12 月 25 日发布了音乐生成模型 HappyShrimp 2.0（闭源），支持文生音乐和自定义歌词，也可上传最多 3 段参考音频分别借用旋律、人声或曲风。它主打更细的演唱控制和局部编辑，除了复刻唱法、咬字与双人对唱外，还能用自然语言只修改指定片段的歌词或旋律而保持其余编曲不变，单次可生成 10 秒至 10 分钟的 44.1 kHz MP3 或 WAV 音频。国内已上线网页端和安卓应用，并通过阿里云百炼与千问 AI 平台开放 API，无参考音频每首 0.2 元、含参考音频每首 0.4 元；官方暂未公布量化评测，Artificial Analysis 的音乐榜也尚未收录，它把国内大厂的商业音乐模型竞争推进到了多参考融合和局部精修的实用阶段。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "qianwenai.com",
+              "url": "https://www.qianwenai.com/models/happyshrimp-2.0"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-26-mistral-vibe",
+          "title": "Mistral Vibe",
+          "category": "评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "Mistral 升级了编程智能体框架 Mistral Vibe，并把提升归因于更好的 harness，没有宣布改动模型权重。Mistral 5 Nano 在 Artificial Analysis Coding Agent Index v2.1 上从 31 分升到 42 分，单任务 API 成本从 0.35 美元升到 0.42 美元，与 Grok 4.7 持平。Mistral 5 Flash（Max）从 43 分升到 47 分，单任务成本从 0.67 美元降到 0.63 美元，平均每项任务 24.5 分钟。Flash 仍低于该榜 52 分的中位数，但快于 38.5 分钟的中位数，也远低于 5.41 美元的成本中位数。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/agents/coding-agents/mistral-vibe"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-26-flashcua",
+          "title": "FlashCUA",
+          "category": "其他动态 · 开源 · 卡内基梅隆大学",
+          "body": [
+            {
+              "text": "卡内基梅隆大学在 12 月 22 日以 Apache 2.0 开源了实时电脑操作工具 FlashCUA。它不训练新模型，而是让现成的开源视觉语言模型根据指令看屏幕并执行点击和按键。官方测试中，Qwen4-35B-A3B 在单张 B300 上从截屏到动作约 100 毫秒；同一套 OSWorld-50 里，换成 DeepSeek-V4.1-Flash-1214 后成功率为 87.6%，与 OpenAI Skydive 默认模式相同，但研究团队说这些模型没有针对实时操作再训练，不建议直接用于生产。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "cmu-l3.github.io",
+              "url": "https://cmu-l3.github.io/blog/2026/flashcua/"
             }
           ]
         }
