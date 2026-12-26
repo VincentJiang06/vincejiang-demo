@@ -14,12 +14,12 @@ function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'?
 function toast(s){const node=$('#toast');node.textContent=s;node.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('visible'),4000);}
 const KIND={
  models:{label:'模型动态',unit:'条',index:'01',sub:'模型与评测简报。保留来源，事实以所链原文为准。'},
- cuhk:{label:'CUHK info',unit:'条',index:'02',sub:'港中大沙田本部，工程学院与计算机科学与工程学系。'},
- suanming:{label:'算命大师',unit:'则',index:'03',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
+ cuhk:{label:'CUHK info',unit:'条',index:'03',sub:'港中大沙田本部，工程学院与计算机科学与工程学系。'},
+ suanming:{label:'算命大师',unit:'则',index:'02',sub:'每日一则面向读者的文字。不是预测，也不构成投资、医疗或法律建议。'},
  hn:{label:'每日精读',unit:'篇',index:'',sub:'十个阅读入口，保留证据、争议与判断。'},
  music:{label:'每周歌单',unit:'首',index:'',sub:'以华语为主，也给陌生的声音留一个位置。'}
 };
-const BOARD=['models','cuhk','suanming'];
+const BOARD=['models','suanming','cuhk'];
 function published(){return catalog.editions.filter(e=>KIND[e.kind]);}
 function latest(kind){return published().filter(e=>e.kind===kind).sort((a,b)=>b.date.localeCompare(a.date))[0];}
 function heading(title,sub){const wrap=el('header','page-head');wrap.append(el('h1','',title));if(sub)wrap.append(el('p','dek',sub));return wrap;}
@@ -107,13 +107,23 @@ function deskHead(kind, edition, page){
  const index=el('span','desk-index',meta.index);index.setAttribute('aria-hidden','true');title.append(index,document.createTextNode(meta.label));head.append(title);
  if(edition)head.append(dateLink(edition));return head;
 }
+function modelInfoLink(){return link('打开完整模型动态档案 →','/model-info','quiet-link model-info-link');}
 function modelsDesk(edition, page){
  const section=el('section','desk desk-models');if(!page)section.id='board-models';section.setAttribute('aria-labelledby','heading-models');section.append(deskHead('models',edition,page));
+ section.append(modelInfoLink());
  if(!edition){section.append(emptyDesk());return section;}
  section.append(el('p','dek',edition.intro));
  edition.items.forEach((item,i)=>section.append(piece(item,i,i===0?'lead':'brief')));
  if(edition.note)section.append(el('p','boundary',edition.note));
  return section;
+}
+function suanmingCard(item,i){
+ const li=el('li','gazette-item letter-card');li.id=item.id;
+ const top=el('div','gazette-top');top.append(el('span','gazette-no',String(i+1).padStart(2,'0')),el('h3','',item.title));li.append(top);
+ const listed=item.body.length>1&&item.body.every(block=>!block.heading);
+ if(listed){const ul=el('ul','letter-points');for(const block of item.body)ul.append(el('li','',block.text));li.append(ul);}
+ else{for(const block of item.body){if(block.heading)li.append(el('h3','',block.heading));li.append(el('p','letter-copy',block.text));}}
+ li.append(reactionGroup(item));return li;
 }
 function suanmingDesk(edition, page){
  const section=el('section','desk desk-suanming');if(!page)section.id='board-suanming';section.setAttribute('aria-labelledby','heading-suanming');section.append(deskHead('suanming',edition,page));
@@ -121,8 +131,14 @@ function suanmingDesk(edition, page){
  const multi=edition.items.length>1;
  const repeated=edition.items.some(item=>item.body.some(block=>block.text.includes(edition.intro)));
  if(multi&&!repeated)section.append(el('p','dek',edition.intro));
- const headingTag=multi?(page?'h2':'h3'):'';
- edition.items.forEach(item=>section.append(letter(item,headingTag)));
+ if(!page){
+  const list=el('ol','gazette letters');
+  edition.items.forEach((item,i)=>list.append(suanmingCard(item,i)));
+  section.append(list);
+ }else{
+  const headingTag=multi?'h2':'';
+  edition.items.forEach(item=>section.append(letter(item,headingTag)));
+ }
  const older=published().filter(e=>e.kind==='suanming'&&e.id!==edition.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
  if(!page&&older){const a=link(older.date,`#edition/${older.id}`,'quiet-link');a.setAttribute('aria-label',`另一则 ${older.date}`);section.append(a);}
  return section;
@@ -149,6 +165,7 @@ function archiveStrip(){
 function homeModels(edition){
  const section=el('section','desk desk-models');section.id='board-models';section.setAttribute('aria-labelledby','heading-models');section.append(deskHead('models',edition,false));
  const rest=el('div','model-rest');
+ section.append(modelInfoLink());
  if(!edition){section.append(emptyDesk());return {lead:section,rest};}
  section.append(el('p','dek',edition.intro),piece(edition.items[0],0,'lead'));
  edition.items.slice(1).forEach((item,i)=>rest.append(piece(item,i+1,'brief')));
@@ -168,8 +185,7 @@ function homeView(){
  }
  head.append(jump);outer.append(head);
  const models=homeModels(latest('models'));
- const folio=el('div','folio');const lead=el('div','folio-lead');lead.append(models.lead);const side=el('div','folio-side');side.append(suanmingDesk(latest('suanming'),false));folio.append(lead,side);
- outer.append(folio,models.rest,cuhkDesk(latest('cuhk'),false),archiveStrip());return outer;
+ outer.append(models.lead,models.rest,suanmingDesk(latest('suanming'),false),cuhkDesk(latest('cuhk'),false),archiveStrip());return outer;
 }
 function readEdition(e){
  const meta=KIND[e.kind];const wrap=el('div',`reading reading-${e.kind}`);
