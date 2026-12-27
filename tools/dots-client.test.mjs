@@ -256,6 +256,15 @@ test('static pages render three sections, the wordmark, and the old editions',()
   assert.match(modelInfo,/Aim Trainer/);
   assert.match(modelInfo,/class="model-callout"/);
   assert.match(modelInfo,/class="toc model-toc"/);
+  assert.match(modelInfo,/class="model-history"/);
+  assert.match(modelInfo,/往日要点/);
+  assert.match(modelInfo,/历史摘要/);
+  assert.match(modelInfo,/本页收录 2026-12-03 至 2026-12-27/);
+  const dekLens=[...modelInfo.matchAll(/<p class="dek">([\s\S]*?)<\/p>/g)].map(match=>match[1].replace(/<[^>]+>/g,'').length);
+  assert.ok(dekLens.length>=2&&dekLens.every(n=>n>0&&n<240),'hero dek should stay short');
+  const proseLens=[...modelInfo.matchAll(/<p class="prose-line">([\s\S]*?)<\/p>/g)].map(match=>match[1].replace(/<[^>]+>/g,'').length);
+  assert.ok(proseLens.length>300&&proseLens.every(n=>n<500),'prose paragraphs should stay under 500 characters');
+  for(let day=3;day<=27;day++)assert.match(modelInfo,new RegExp('2026-12-'+String(day).padStart(2,'0')));
   assert.doesNotMatch(modelInfo,/cursor\.com\/canvas|Sophia|sophia|蒋中正|politics|<script[^>]+src=/);
   const sitemap=readFileSync(join(dir,'sitemap.xml'),'utf8');
   assert.match(sitemap,/https:\/\/dots\.vincejiang\.com\/model-info\//);
