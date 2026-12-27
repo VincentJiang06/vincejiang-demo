@@ -3,6 +3,36 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-27",
+      "kind": "models",
+      "date": "2026-12-27",
+      "title": "模型动态｜2026-12-27",
+      "intro": "今天没有发现新的模型发布，也没有值得关注的新评测或榜单变动。Artificial Analysis 当天只新增了托管商 Modal 对 MiniMax-M4（Max）的性能条目，不是新模型，也不是新的智能指数。今天值得留意的进展是傍晚已实时报过的 OpenAI 数学文稿。",
+      "note": "12 月 27 日的正式日报（北京时间 12 月 27 日 20:40 发出；含当日 19:25 实时更新原文）。事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-27-openai-math-strong-bsd",
+          "title": "OpenAI 公开声称证明 Birch 和 Swinnerton-Dyer 猜想更强形式的文稿",
+          "category": "其他动态 · OpenAI · 12 月 25–27 日",
+          "body": [
+            {
+              "text": "OpenAI 在 GitHub 仓库 openai/math https://github.com/openai/math/blob/main/history.md 新增一批数学文稿，声称其未具名内部模型证明了千禧年大奖难题之一 Birch 和 Swinnerton-Dyer 猜想的更强形式。仓库记录把这批归在 December 25, 2026，实际提交是北京时间今天 14:53。文稿声称：每个有理数域上的椭圆曲线都满足首项系数公式；对每个数域上的阿贝尔簇，L 函数在 1 处的零点阶等于 Mordell–Weil 秩，首项系数也等于该猜想给出的值。12 月 20 日日报报过的 12 月 19 日文稿只声称证明了有理数域上椭圆曲线的秩猜想，OpenAI 当时写明一般情况下首项系数仍未确定。形式化目录里列有 StrongBSD、FCStrongBSD 和 NumberFieldBSD 等 Lean 核对条目。这些证明仍待独立审查；此前 MIT 的 Andrew Sutherland 核对通过的是 12 月 19 日那批秩猜想的 Lean 结果，目前没有看到外部数学家确认这批更强形式。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "github.com",
+              "url": "https://github.com/openai/math/blob/main/history.md"
+            },
+            {
+              "label": "the-decoder.com",
+              "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-26",
       "kind": "models",
       "date": "2026-12-26",
