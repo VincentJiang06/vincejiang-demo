@@ -3,6 +3,316 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-28",
+      "kind": "models",
+      "date": "2026-12-28",
+      "title": "模型动态｜2026-12-28",
+      "intro": "今日没有发现新的模型发布，也没有新的重要评测或榜单变动。OpenAI News、Anthropic News、Hugging Face Blog 和 Artificial Analysis Changelog 当天都没有新的模型或榜单更新。唯一值得记下的官方动态，是 Google DeepMind 在昨晚日报之后更新了生成式 AI 禁止使用政策，并开始为最新 Gemini 模型部署专用的密码分析防护；这件事今早的周报已经写过。",
+      "note": "12 月 28 日的正式日报（北京时间 12 月 28 日 20:40 发出）。事实以官方公告为准；汇总仅作线索。X 传闻与零散线索均未获官方证实，与已核实的要点和其他动态分开列出。",
+      "items": [
+        {
+          "id": "models-2026-12-28-deepmind-gemini-cryptanalysis",
+          "title": "Google DeepMind 为 Gemini 上线专用密码分析防护",
+          "category": "其他动态 · Google DeepMind · 12 月 27 日",
+          "body": [
+            {
+              "text": "Google DeepMind 为 Gemini 上线专用密码分析防护 https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/ （12 月 27 日 22:50，北京时间）：官方宣布将更新《生成式 AI 禁止使用政策》，明确禁止用其模型削弱广泛使用的密码体系，并已开始在最新的 Gemini 模型（目前为 Carbon 与 Neon）上限制破解主流加密方案、削弱困难性假设，或以影响密码学的方式缩小复杂度类差距。防御性安全、后量子迁移、教学和数学证明仍被允许，官方预计只有极少数特定请求会受影响。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "deepmind.google",
+              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-28-x-rumors-featured",
+          "title": "重点传闻与线索",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "覆盖仍有一处缺口：12 月 28 日 00:22 的试跑里，查询 E-2 翻满页数上限后被截断，最早只到 12 月 27 日 14:49，12 月 27 日 12:22 至 14:49 之间这些追踪账号的帖子之后没有补上。今天 08:04 和 19:00 的扫描虽标为 partial，但被截断的 C-3 时段已由相邻扫描覆盖，没有再留下新缺口。以下均未获官方证实。"
+            },
+            {
+              "text": "Grok 4.8（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 28 日 19:01（北京时间），累计 164 位独立作者，其中 11 位是一手证据目击。社区依据马斯克回复里贴出的内部图表，推测它是 1.8T 循环架构模型。更新：12 月 28 日晚间，@Huoimo https://x.com/Huoimo/status/2137504265346101338 等转述称新 Grok 的 Artificial Analysis 跑分或达 60，截图未核对。未获官方证实。"
+            },
+            {
+              "text": "OpenAI haylo-alpha / hanova-alpha（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 28 日 19:01（北京时间），累计 35 位独立作者，其中 10 位是一手证据目击。@deweytn https://x.com/deweytn/status/2137216351580065954 称在多个 GitHub Pull Request 中看到 haylo-alpha，并推测对应下一代 Sol；@sonuv_dev https://x.com/sonuv_dev/status/2137504157900882314 等仍在跟进，部分截图未核对。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon 2（中低 / 间接证据）：最早见于 12 月 27 日 12:23，最近见于 12 月 28 日 19:01（北京时间），累计 127 位独立作者，其中 10 位是一手证据目击。更新：反证增至 4 条。@chen_p10 https://x.com/chen_p10/status/2137369240500109540 指出网传「超越 Opus 5.6」的跑分表标注为预测值，并称图像验证显示该图由生成模型做出；@laizhi2001 https://x.com/laizhi2001/status/2137452768663388172 也认为该图是假图。目前公开可见的线索仍是 12 月 18 日配额列表里的 gemini-4-neon-2-qcd。未获官方证实。"
+            },
+            {
+              "text": "xAI d47-500B（中低 / 间接证据）：最早见于 12 月 27 日 13:48，最近见于 12 月 28 日 16:45（北京时间），累计 17 位独立作者，其中 10 位是一手证据目击。@wikiwayne https://x.com/wikiwayne/status/2137204078346203310 与 @Harshit_io777 https://x.com/Harshit_io777/status/2137470075997438451 解读内部图表中的 d47-500B，称其智能指数为 46.7，截图未核对。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Cobalt / Cobalt-M（中低 / 间接证据）：最早见于 12 月 27 日 12:22，最近见于 12 月 28 日 13:29（北京时间），累计 27 位独立作者，其中 6 位是一手证据目击。@PatForAI https://x.com/PatForAI/status/2137198747738374548 与 @imrsinghh https://x.com/imrsinghh/status/2137420703414747200 推测 Cobalt-M 可能是 Neon 2 的早期访问代号。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Hydrogen Fast（中低 / 间接证据）：最早见于 12 月 27 日 13:20，最近见于 12 月 28 日 07:53（北京时间），累计 5 位独立作者，其中 3 位是一手证据目击。@AdityaJhajhar12 https://x.com/AdityaJhajhar12/status/2137055924934357363 与 @NgoCongDuy https://x.com/NgoCongDuy/status/2137336150704452031 提到这个代号，以及路由切换的猜测。未获官方证实。"
+            },
+            {
+              "text": "xAI 3.6T 循环模型（待核实 / 社区目击）：最早见于 12 月 27 日 12:31，最近见于 12 月 28 日 19:00（北京时间），累计 53 位独立作者，没有一手证据目击。@honeycuttailabs https://x.com/honeycuttailabs/status/2137503958033678402 等继续讨论 xAI 推进 3.6T 级循环模型训练的说法。未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/Huoimo/status/2137504265346101338"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/deweytn/status/2137216351580065954"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/sonuv_dev/status/2137504157900882314"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/chen_p10/status/2137369240500109540"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/laizhi2001/status/2137452768663388172"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/wikiwayne/status/2137204078346203310"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Harshit_io777/status/2137470075997438451"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/PatForAI/status/2137198747738374548"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/imrsinghh/status/2137420703414747200"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AdityaJhajhar12/status/2137055924934357363"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/NgoCongDuy/status/2137336150704452031"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/honeycuttailabs/status/2137503958033678402"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-28-x-rumors-brief",
+          "title": "零散目击速览",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "Gemini 4 Ultra ID（中低 / 间接证据）：代码中出现 Gemini 4 Ultra 等模型 ID 字符串，来自 @sonuv_dev https://x.com/sonuv_dev/status/2137215421585760670 （12-27 23:53 至 12-28 01:47 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Arena 匿名模型 kinglet（中低 / 间接证据）：被目击在 Arena 匿名测试，并被拿来与 GLM 5.3、Haiku 5.5 比较；另有回复质疑它可能对应已发布模型，来自 @OrionValeTech https://x.com/OrionValeTech/status/2137158188923490663 （12-27 20:06 至 12-27 23:02 北京时间），未获官方证实。"
+            },
+            {
+              "text": "百度 DuMate 客户端内部模型代号（中低 / 间接证据）：单来源称逆向客户端后看到多个未公开的挂载模型代号，截图未核对，来自 @seeseefzs https://x.com/seeseefzs/status/2137196804521566578 （12-27 22:40 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Carbon Ultra 测试变体（待核实 / 社区目击）：社区继续讨论 Carbon Ultra 测试变体，来自 @MITHLES56972385 https://x.com/MITHLES56972385/status/2137496218230304797 （12-27 12:52 至 12-28 18:29 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Krypton（待核实 / 社区目击）：社区仍在猜发布顺序，已有 2 条反证称 Krypton 可能不存在或已改名，来自 @neerajjj6785 https://x.com/neerajjj6785/status/2137474444830625811 （12-27 12:25 至 12-28 17:03 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Fable 5.3 / Fable Next（待核实 / 社区目击）：社区汇总提到 Anthropic 下一代 Fable 的代号，截图未核对，来自 @0x5668 https://x.com/0x5668/status/2137065220610883946 与 @kongqgyg https://x.com/kongqgyg/status/2137419074061861267 （12-27 13:57 至 12-28 13:23 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Pro 的 1228 发布猜测（低可信 / 传闻）：更新：反证增至 5 条，包括 @Mingming681 https://x.com/Mingming681/status/2137352199042957504 早间核查三项信号都没有亮起，以及 @sheriyuo https://x.com/sheriyuo/status/2137489040782086621 称网传消息为假。讨论来自 @_MTR_1 https://x.com/_MTR_1/status/2137503808989401447 （12-27 13:57 至 12-28 18:59 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V5（低可信 / 传闻）：更新：@RefactoringCYZ https://x.com/RefactoringCYZ/status/2137485359151997022 指出官方从未宣布 V5。讨论来自 @Tinu19759065190 https://x.com/Tinu19759065190/status/2137501765604090217 （12-27 21:20 至 12-28 18:51 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic 内部 Model 7（低可信 / 传闻）：社区把风险报告里提到的内部 Model 7 与循环架构传闻放在一起讨论，它并不是已官宣的产品，来自 @AddySein2441 https://x.com/AddySein2441/status/2137500091275788520 （12-27 12:38 至 12-28 18:45 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek 内部未发布的训练优化 AI（低可信 / 传闻）：社区流传预训练计划因内部训练优化 AI 而调整的说法，来自 @chengfu588728 https://x.com/chengfu588728/status/2137499552869691723 （12-28 05:29 至 12-28 18:43 北京时间），未获官方证实。"
+            },
+            {
+              "text": "智谱 3T / GLM-5.5（低可信 / 传闻）：社区继续猜测智谱 3 万亿参数模型和发布窗口，来自 @Qsing0 https://x.com/Qsing0/status/2137495549721157855 （12-27 13:57 至 12-28 18:27 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax M5 Flash / M4.1 与 5T–8T 算力储备（低可信 / 传闻）：今天新增。有账号称 MiniMax 拟基于 M4 后训练推出 M5 Flash，并援引汇丰称其具备 5T–8T 算力储备，来自 @Smlay_ero https://x.com/Smlay_ero/status/2137487385923358768 与 @vishalsingh2972 https://x.com/vishalsingh2972/status/2137495026510987737 （12-28 17:54 至 12-28 18:25 北京时间），未获官方证实。"
+            },
+            {
+              "text": "OpenAI GPT-6.3 Luna（低可信 / 传闻）：年末发布预测帖仍把它列为 OpenAI 的潜在新品，来自 @xulijian1994 https://x.com/xulijian1994/status/2137486653522694412 （12-27 12:38 至 12-28 17:51 北京时间），未获官方证实。"
+            },
+            {
+              "text": "NVIDIA 内部前沿模型（低可信 / 传闻）：网传 NVIDIA 在秘密研发前沿模型，反证指出没有公开信源，来自 @serpynfounder https://x.com/serpynfounder/status/2137449688328810721 （12-28 04:24 至 12-28 15:24 北京时间），未获官方证实。"
+            },
+            {
+              "text": "阶跃星辰 Step 5 Pro（低可信 / 传闻）：社区待发布清单仍把它列入，来自 @0x5668 https://x.com/0x5668/status/2137065220610883946 与 @Ziy1Ming https://x.com/Ziy1Ming/status/2137401413932405005 （12-27 13:57 至 12-28 12:13 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Arena 匿名模型代号 winter / solstice（低可信 / 传闻）：今天新增。低粉单来源预告，本周若在 Arena 见到代号 winter 或 solstice、首字延迟很短且 Rust 很强的匿名模型，建议测试，来自 @vichonli https://x.com/vichonli/status/2137341131453055169 （12-28 08:13 北京时间），未获官方证实。"
+            },
+            {
+              "text": "小米 MiMo-V3（低可信 / 传闻）：年末发布预测清单多次点名 MiMo-V3，来自 @PatForAI https://x.com/PatForAI/status/2137088480442552457 与 @TigerTide1024 https://x.com/TigerTide1024/status/2137337495687962963 （12-27 15:29 至 12-28 07:59 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic 内部 Model 8 / Model 9（低可信 / 传闻）：网传 Model 9 接近 AGI，已有 2 条反证指出缺乏证据，来自 @nousaevum https://x.com/nousaevum/status/2137160847541551351 （12-27 20:17 至 12-28 06:53 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Haiku 5.6（低可信 / 传闻）：单来源称传闻中的 Haiku 5.6 将于 2027 年 1 月推出，来自 @DrstaOne https://x.com/DrstaOne/status/2137299477237231958 （12-28 05:27 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.2（低可信 / 传闻）：年末发布预测帖顺带提到 DeepSeek V4.2，来自 @PatForAI https://x.com/PatForAI/status/2137088480442552457 与 @noisemakerjon https://x.com/noisemakerjon/status/2137260647280676979 （12-27 15:29 至 12-28 02:53 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini Silicon（低可信 / 传闻）：单来源称 Google 可能同时准备 Neon 2 与 Gemini Silicon，截图未核对，来自 @icanflyD https://x.com/icanflyD/status/2137192305211978018 （12-27 22:22 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Google Gallium（低可信 / 传闻）：讨论 Google 内部路线时顺带提到 Gallium，来自 @TokenGremlin https://x.com/TokenGremlin/status/2137129803488677984 （12-27 18:13 至 12-27 18:17 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Mythos 5.5（低可信 / 传闻）：社区待发布清单把它列入，来自 @0x5668 https://x.com/0x5668/status/2137065220610883946 （12-27 13:57 至 12-27 17:50 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax 神秘模型 M78（低可信 / 传闻）：单来源打听 MiniMax 内测模型 M78，来自 @Jacksmida https://x.com/Jacksmida/status/2137068740349198805 （12-27 14:11 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax M4 开放权重待放出（低可信 / 传闻）：社区盘点称 12 月 3 日已发布的 MiniMax M4 尚未放出开放权重，来自 @0x5668 https://x.com/0x5668/status/2137065220610883946 （12-27 13:57 北京时间），未获官方证实。"
+            },
+            {
+              "text": "OpenAI 下一代图像模型（低可信 / 传闻）：社区盘点帖顺带提到 OpenAI 下一代图像模型待发，来自 @0x5668 https://x.com/0x5668/status/2137065220610883946 （12-27 13:57 北京时间），未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/sonuv_dev/status/2137215421585760670"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/OrionValeTech/status/2137158188923490663"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/seeseefzs/status/2137196804521566578"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/MITHLES56972385/status/2137496218230304797"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/neerajjj6785/status/2137474444830625811"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/0x5668/status/2137065220610883946"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/kongqgyg/status/2137419074061861267"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Mingming681/status/2137352199042957504"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/sheriyuo/status/2137489040782086621"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/_MTR_1/status/2137503808989401447"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/RefactoringCYZ/status/2137485359151997022"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Tinu19759065190/status/2137501765604090217"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AddySein2441/status/2137500091275788520"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/chengfu588728/status/2137499552869691723"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Qsing0/status/2137495549721157855"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Smlay_ero/status/2137487385923358768"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/vishalsingh2972/status/2137495026510987737"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/xulijian1994/status/2137486653522694412"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/serpynfounder/status/2137449688328810721"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Ziy1Ming/status/2137401413932405005"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/vichonli/status/2137341131453055169"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/PatForAI/status/2137088480442552457"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/TigerTide1024/status/2137337495687962963"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/nousaevum/status/2137160847541551351"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/DrstaOne/status/2137299477237231958"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/noisemakerjon/status/2137260647280676979"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/icanflyD/status/2137192305211978018"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/TokenGremlin/status/2137129803488677984"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Jacksmida/status/2137068740349198805"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-27",
       "kind": "models",
       "date": "2026-12-27",
