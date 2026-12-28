@@ -113,6 +113,7 @@ export function parseCanvas(src = readFileSync(SOURCE, 'utf8')) {
 export function plainText(value) {
   return String(value || '')
     .replace(MD_LINK, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -143,7 +144,7 @@ export function linkify(value) {
     last = match.index + match[0].length;
   }
   html += esc(text.slice(last));
-  return html;
+  return html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
 
 function collapseInline(value) {
@@ -155,6 +156,17 @@ export function splitParagraphs(value) {
     .split(/\n\s*\n/)
     .map(collapseInline)
     .filter(Boolean);
+}
+
+export function markdownListItems(value) {
+  const lines = String(value || '')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean);
+  if (lines.length < 2) return null;
+  if (!lines.every(line => /^[-*]\s+\S/.test(line))) return null;
+  return lines.map(line => line.replace(/^[-*]\s+/, '').trim()).filter(Boolean);
 }
 
 function splitSentences(value) {
@@ -284,7 +296,13 @@ function renderNodes(nodes, depth = 2) {
       const paragraphs = segmentParagraphs(node.text, 'callout');
       return `<aside class="model-callout"><p class="model-callout-lead">${esc(node.lead || '说明')}</p>${renderParagraphHtml(paragraphs)}</aside>`;
     }
-    if (node.type === 'Text') return renderParagraphHtml(segmentParagraphs(node.text, 'text'), 'prose-line');
+    if (node.type === 'Text') {
+      const items = markdownListItems(node.text);
+      if (items) {
+        return renderParagraphHtml(items.flatMap(item => segmentParagraphs(item, 'text')), 'prose-line');
+      }
+      return renderParagraphHtml(segmentParagraphs(node.text, 'text'), 'prose-line');
+    }
     if (node.type === 'LinkCards') {
       return `<ol class="model-sources">${node.links.map((link, i) => `<li><a href="${esc(link.href)}" rel="noopener noreferrer" target="_blank"><span class="gazette-no">${String(i + 1).padStart(2, '0')}</span><strong>${esc(link.title)}</strong><span>${esc(link.site)}</span></a></li>`).join('')}</ol>`;
     }
