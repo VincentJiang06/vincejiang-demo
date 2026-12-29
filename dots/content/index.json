@@ -3,6 +3,244 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-29",
+      "kind": "models",
+      "date": "2026-12-29",
+      "title": "模型动态｜2026-12-29",
+      "intro": "今日没有发现新的模型发布，也没有新的重要评测或榜单变动。Artificial Analysis 补充了 Kimi K3.2 Flash 和 DeepSeek V4.1 Flash 1214 其他推理档位的评测，这两款都是此前报道过的模型。未证实的传闻中，Grok 4.8 今天有了新的说法：马斯克称它目前只在内部进行 Beta 测试。",
+      "note": "12 月 29 日的正式日报（北京时间 12 月 29 日 20:42 发出）。事实以官方公告为准；汇总仅作线索。X 传闻与零散线索均未获官方证实，与已核实的要点和其他动态分开列出。",
+      "items": [
+        {
+          "id": "models-2026-12-29-x-rumors-featured",
+          "title": "重点传闻与线索",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "今天三次扫描都有查询达到翻页上限。其中 19:00 扫描的 C-3 最早只到 14:40，而 14:00 扫描在 14:06 结束，因此 14:06 至 14:40（北京时间）的 C-3 结果存在缺口，尚未补上；其余被截断的主要查询都与前一次扫描有重叠。以下均未获官方证实。"
+            },
+            {
+              "text": "Grok 4.8（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 29 日 19:01（北京时间），累计 273 位独立作者。更新：@elonmusk https://x.com/elonmusk/status/2137710054447194571 今天 08:39 回复说，Grok 4.8 目前只在 SpaceX、Tesla 和受信任的合作伙伴内部进行 Beta 测试，这与今天会公开发布的传闻不符。@JamesDelotis https://x.com/JamesDelotis/status/2137678556628947413 与 @Ironstealth609 https://x.com/Ironstealth609/status/2137692851802660995 还指出，网传 grok-build 仓库中的 grok-4.8 / 500k 截图来自 9 月就已存在的单元测试数据。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon 2（中低 / 间接证据）：最早见于 12 月 27 日 12:23，最近见于 12 月 29 日 16:58（北京时间），累计 160 位独立作者。更新：@thexeyan https://x.com/thexeyan/status/2137835593321123883 在一个假设性问题里提到，社区追踪显示 Gemini Neon-S 从 12 月 28 日起用量由每天 11.5B tokens 降到零。另有 @o7bl7h 指出，网传 Neon 2 得 67 分、超过 Opus 5.6 的跑分图已被社区笔记标注为 AI 伪造的预测图。未获官方证实。"
+            },
+            {
+              "text": "OpenAI haylo-alpha / hanova-alpha（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 29 日 09:57（北京时间），累计 49 位独立作者。更新：@TokenGremlin https://x.com/TokenGremlin/status/2137601468538442101、@Aurora0x3f https://x.com/Aurora0x3f/status/2137685025755931015 与 @No_Extra_Time https://x.com/No_Extra_Time/status/2137729674608628015 继续讨论这两个代号，称对应的 GPT-6.3 Sol 在部分任务上略强于 GPT-6.2 Astra，价格与 GPT-6.2 Sol 相同。这些都只是文字转述，未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Cobalt / Cobalt-M（中低 / 间接证据）：最早见于 12 月 27 日 12:22，最近见于 12 月 29 日 00:29（北京时间），累计 29 位独立作者。更新：@phlet7 https://x.com/phlet7/status/2137586685453934705 等今天凌晨还有零星提及，没有新增一手证据。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Carbon Ultra（待核实 / 社区目击）：最早见于 12 月 27 日 12:52，最近见于 12 月 29 日 19:01（北京时间），累计 13 位独立作者。更新：@StatsWire https://x.com/StatsWire/status/2137866536773939248 发布追踪图，称 Carbon Ultra-A（8.92B tokens）与 Carbon Ultra-B（5.91B tokens）从 12 月 28 日起用量降到零，截图未核对。未获官方证实。"
+            },
+            {
+              "text": "Claude Fable 5.3 / Fable Next（待核实 / 社区目击）：最早见于 12 月 27 日 13:57，最近见于 12 月 29 日 18:36（北京时间），累计 16 位独立作者。更新：@zzaba_a https://x.com/zzaba_a/status/2137860242134204839 等继续转述有关周末路由变化的线索，以及可能在 2027 年 1 月发布的传闻。未获官方证实。"
+            },
+            {
+              "text": "MiniMax MIM / MIM-1228（待核实 / 社区目击）：今天新增，最早见于 12 月 28 日 20:51，最近见于 12 月 29 日 17:02（北京时间），累计 10 位独立作者，没有一手证据目击。@luomufany https://x.com/luomufany/status/2137808150212608506 与 @zhiyan_ai https://x.com/zhiyan_ai/status/2137836653289017563 称，MiniMax M4 的完整版或未删减研究版作为内部模型 MIM 保留，只向受信任的科研机构和企业小范围测试，截图未核对。未获官方证实。"
+            },
+            {
+              "text": "Glyph Cluster（待核实 / 社区目击）：今天新增，目击于 12 月 29 日 15:17（北京时间），只有一个来源。@tpozbl https://x.com/tpozbl/status/2137810270886166652 称在 Freebuff 平台试用了匿名模型 Glyph Cluster，并推测它与 Microsoft MAI Thinking 1 有关。未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/elonmusk/status/2137710054447194571"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/JamesDelotis/status/2137678556628947413"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Ironstealth609/status/2137692851802660995"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/thexeyan/status/2137835593321123883"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/TokenGremlin/status/2137601468538442101"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Aurora0x3f/status/2137685025755931015"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/No_Extra_Time/status/2137729674608628015"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/phlet7/status/2137586685453934705"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/StatsWire/status/2137866536773939248"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/zzaba_a/status/2137860242134204839"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/luomufany/status/2137808150212608506"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/zhiyan_ai/status/2137836653289017563"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/tpozbl/status/2137810270886166652"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-29-x-rumors-brief",
+          "title": "零散目击速览",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "xAI 3.6T 循环模型（待核实 / 社区目击）：更新，累计 64 位独立作者讨论，@DevinSoto https://x.com/DevinSoto/status/2137852390258954400 等猜测 xAI 可能跳过过渡版本，直接推出 3.6T 模型（12-27 12:31 至 12-29 18:05 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Krypton（待核实 / 社区目击）：更新，社区盘点帖继续提到 Google 内部代号 Krypton，来自 @AI_Screening https://x.com/AI_Screening/status/2137590042973667646（12-27 12:25 至 12-29 00:42 北京时间），未获官方证实。"
+            },
+            {
+              "text": "NVIDIA Nemotron 2T / 400B 内部前沿模型（低可信 / 传闻）：更新，@KCapitalx https://x.com/KCapitalx/status/2137866254090154228 与 @marcopapa99 https://x.com/marcopapa99/status/2137858360049557632 转述称 NVIDIA 研究员提到 2027 年 Nemotron 路线图，包括总参数 2T、激活约 100B 的开放权重模型和一款 400B 模型（12-28 04:24 至 12-29 19:00 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Pro / V4.1 Pro-1228（低可信 / 传闻）：更新，今天下午 DeepSeek API 两次故障后，@xiaokaBuddy https://x.com/xiaokaBuddy/status/2137853482082189755 称核查到的模型指纹仍停留在 12 月 14 日，因此不太可能已悄悄上线 V4.1 Pro（12-27 13:57 至 12-29 18:59 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic Model 7（低可信 / 传闻）：更新，@myaithoughtshq https://x.com/myaithoughtshq/status/2137862001338507497 转述 METR 在不使用显式思维链的条件下测试未发布 Model 7 的结果（12-27 12:38 至 12-29 18:43 北京时间），未获官方证实。"
+            },
+            {
+              "text": "OpenAI GPT-6.4 Astra（低可信 / 传闻）：新增，单来源称 OpenAI 正在秘密测试 GPT-6.4 Astra，预计下个月发布，来自 @MinhTam_EBP https://x.com/MinhTam_EBP/status/2137855903819059651（12-29 18:19 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.2（低可信 / 传闻）：更新，社区仍有零星提及，来自 @wyy1481464 https://x.com/wyy1481464/status/2137588633519751329 等（12-27 15:29 至 12-29 17:48 北京时间），未获官方证实。"
+            },
+            {
+              "text": "智谱 3T / GLM-5.5（低可信 / 传闻）：更新，@wngjn8155979838 https://x.com/wngjn8155979838/status/2137841065872728407 等仍称即将推出；@TigerTide1024 https://x.com/TigerTide1024/status/2137732931095572903 与 @caitongshe https://x.com/caitongshe/status/2137782820806476273 转述今天的智谱市场沟通纪要，称推迟到春节后的说法不实，预计 2027 年初发布（12-27 13:57 至 12-29 17:20 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V5 / V5 Pro（低可信 / 传闻）：更新，@6f7sf https://x.com/6f7sf/status/2137840955650875431 提醒目前没有官方公告或 API ID，@xin22209 https://x.com/xin22209/status/2137758628723441874 称所谓「16 万颗昇腾」的传闻是四个月前旧消息换了版本号（12-27 21:20 至 12-29 17:19 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax M5 Flash / M4.1 / 5T–8T（低可信 / 传闻）：更新，社区在官方人员的帖子下猜测是否会推出 M5 Flash，来自 @liciece https://x.com/liciece/status/2137833229856154081（12-28 17:54 至 12-29 16:48 北京时间），未获官方证实。"
+            },
+            {
+              "text": "小米 MiMo-V3 / MiMiMo（低可信 / 传闻）：更新，@xiax0603 https://x.com/xiax0603/status/2137774562305778120 称小米向开发者发出了保密内测邀请，内容包括 100 元额度和 MiMo Spark 认证，并推测与 MiMo V3 有关（12-27 15:29 至 12-29 15:38 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini Silicon（低可信 / 传闻）：更新，@icanflyD https://x.com/icanflyD/status/2137785830156775666 再次把 Gemini Silicon 与 Neon 2 放在一起提及（12-27 22:22 至 12-29 13:40 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Mistral 下一代 30B 稠密模型（低可信 / 传闻）：新增，单来源在回复中提到这一传闻，来自 @alexdong https://x.com/alexdong/status/2137776360567533573（12-29 13:02 北京时间），未获官方证实。"
+            },
+            {
+              "text": "未发布的 Gemini 视频生成模型（低可信 / 传闻）：新增，单来源发布演示，称其为未发布的 Gemini 视频模型，视频未核对，来自 @Entrepenulian https://x.com/Entrepenulian/status/2137696715633516807（12-29 07:46 北京时间），未获官方证实。"
+            },
+            {
+              "text": "阶跃星辰 Step 5 Pro（低可信 / 传闻）：更新，社区仍有零星提及，来自 @teortaxesTex https://x.com/teortaxesTex/status/2137693622174986391（12-27 13:57 至 12-29 07:34 北京时间），未获官方证实。"
+            },
+            {
+              "text": "OpenAI GPT-6.3 Luna（低可信 / 传闻）：更新，@Aurora0x3f https://x.com/Aurora0x3f/status/2137685025755931015 再次提到 GPT-6.3 Luna 的产品定位传闻（12-27 12:38 至 12-29 07:00 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Mythos 5.5（低可信 / 传闻）：更新，社区盘点帖继续提到 Claude Mythos 5.5，来自 @AI_Screening https://x.com/AI_Screening/status/2137590042973667646（12-27 13:57 至 12-29 00:42 北京时间），未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/DevinSoto/status/2137852390258954400"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AI_Screening/status/2137590042973667646"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/KCapitalx/status/2137866254090154228"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/marcopapa99/status/2137858360049557632"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/xiaokaBuddy/status/2137853482082189755"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/myaithoughtshq/status/2137862001338507497"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/MinhTam_EBP/status/2137855903819059651"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/wyy1481464/status/2137588633519751329"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/wngjn8155979838/status/2137841065872728407"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/TigerTide1024/status/2137732931095572903"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/caitongshe/status/2137782820806476273"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/6f7sf/status/2137840955650875431"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/xin22209/status/2137758628723441874"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/liciece/status/2137833229856154081"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/xiax0603/status/2137774562305778120"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/icanflyD/status/2137785830156775666"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/alexdong/status/2137776360567533573"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Entrepenulian/status/2137696715633516807"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/teortaxesTex/status/2137693622174986391"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Aurora0x3f/status/2137685025755931015"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cuhk-2026-12-29",
       "kind": "cuhk",
       "date": "2026-12-29",
