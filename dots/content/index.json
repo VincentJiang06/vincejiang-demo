@@ -3,6 +3,352 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-30",
+      "kind": "models",
+      "date": "2026-12-30",
+      "title": "模型动态｜2026-12-30",
+      "intro": "阿里巴巴通义千问今天发布了两款多媒体模型：图像生成与编辑模型 Qwen-Image-3.5，以及包含实时交互、语音合成和语音识别的 Qwen-Audio-4 系列。后者中的 Qwen-Audio-4-TTS 同时登上了 Artificial Analysis 英文语音合成和声音复刻榜的第一名。另外，Google 披露攻击者在圣诞期间从一个独立测试环境中复制了两款 Gemini 4 模型的代码。",
+      "note": "12 月 30 日的正式日报（北京时间 12 月 30 日 20:45 发出）。事实以官方公告为准；汇总仅作线索。X 传闻与零散线索均未获官方证实，与已核实的要点和其他动态分开列出。",
+      "items": [
+        {
+          "id": "models-2026-12-30-qwen-image-3-5",
+          "title": "Qwen-Image-3.5",
+          "category": "图像、语音与视频 · 闭源 · 阿里巴巴通义千问",
+          "body": [
+            {
+              "text": "Qwen-Image-3.5 https://www.qwencloud.com/models/qwen-image-3.5?region=ap-southeast-1 （闭源，阿里巴巴通义千问，12 月 30 日）：这款模型同时支持图像生成和编辑，已上线 QwenCloud 与阿里云百炼，单次最多融合 10 张参考图，并能直接生成透明背景图片。官方称它连续编辑超过 100 轮仍能保持像素级一致，输出价格为每张 1K 图 0.012 美元、2K 图 0.024 美元。Arena 公布 https://x.com/arena/status/2138185083374764109 的成绩显示，它在图像编辑榜上以 1,481 分并列第 3；在文生图榜上则以 1,338 分排第 8，编辑表现强于纯文本生成。它能直接生成商品图、标志和图标，省去了电商和设计流程中的抠图步骤。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.qwencloud.com",
+              "url": "https://www.qwencloud.com/models/qwen-image-3.5?region=ap-southeast-1"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/arena/status/2138185083374764109"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-30-qwen-audio-4",
+          "title": "Qwen-Audio-4 系列",
+          "category": "图像、语音与视频 · 闭源 · 阿里巴巴通义千问",
+          "body": [
+            {
+              "text": "Qwen-Audio-4 系列 https://www.ithome.com/1/049/656.htm （闭源，阿里巴巴通义千问，12 月 30 日）：据 IT之家报道，该系列包括能边听边说的实时交互模型 Live、语音合成模型 TTS 和语音识别模型 ASR，三款均已在千问 AI 平台开放 API，Live 每分钟低至 0.18 元。Live 在 FDB 全双工评测的六项指标中拿下五项第一；TTS 支持 138 种语言和 24 种方言；ASR 支持 153 种语言，还能结合屏幕内容识别专业术语，在 16 个重点语种上的平均错误率比上一代降低了 42.2%。部分后训练在阿里平头哥自研的真武 810 芯片上完成，说明国产芯片已经参与到名列前茅的语音模型训练中，不过目前 API 仅限阿里云国内站。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.ithome.com",
+              "url": "https://www.ithome.com/1/049/656.htm"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-30-aa-speech-leaderboard",
+          "title": "Artificial Analysis 英文语音盲测",
+          "category": "评测与榜单 · Artificial Analysis",
+          "body": [
+            {
+              "text": "在覆盖 30 家厂商、59 款模型的 Artificial Analysis 英文语音盲测 https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice 中，Qwen-Audio-4-TTS 同时位列语音合成（Provider Voice）和声音复刻（Controlled Voice）两项第一，排在前代 Qwen-Audio-3.1-TTS-Plus 和 MOSS-TTS-2.0-Pro-Preview 之前。在普通话声音复刻榜上，它排第三，落后于 Seed TTS 3.0 和 MOSS-TTS-2.0-Pro-Preview。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-30-google-gemini-4-code",
+          "title": "Google 披露 Gemini 4 模型代码被复制",
+          "category": "其他动态 · Google · 12 月 29 日",
+          "body": [
+            {
+              "text": "Google 在 12 月 29 日披露 https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/ ，12 月 24 日至 25 日，攻击者利用一个涉及员工凭据的漏洞进入独立的云端测试环境，复制了已公开的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的部分代码。Google 表示已阻止该访问，没有发现模型被篡改，也没有迹象表明攻击者接触了未发布的模型、客户信息或训练数据。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "blog.google",
+              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-30-x-rumors-featured",
+          "title": "重点传闻与线索",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "今天三次扫描都有查询达到翻页上限，留下了几段未补上的缺口（以下均为北京时间）：从 12 月 29 日 19:02 起，到 12 月 30 日 05:09 的 B-1、01:16 的 C-1a 和 00:23 的 C-3；C-3 还有 12 月 30 日 08:08 至 10:38、14:04 至 16:20 两段；C-1a 另有 14:04 至 14:57 一段。以下均未获官方证实。"
+            },
+            {
+              "text": "Grok 4.8（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 30 日 18:45（北京时间），累计 347 位独立作者。更新：@to_zix https://x.com/to_zix/status/2138187669980975485 与 @srikanthvaluri https://x.com/srikanthvaluri/status/2138197424283996343 称在 Grok Bot 代码的模型列表中看到 grok-4.8 和 grok-1227，截图未核对。@Ikh011 https://x.com/Ikh011/status/2138092387981578348 则转述称马斯克已否认 12 月 31 日发布。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon 2（中低 / 间接证据）：最早见于 12 月 27 日 12:23，最近见于 12 月 30 日 18:44（北京时间），累计 184 位独立作者。更新：@pankajkumar_dev https://x.com/pankajkumar_dev/status/2138026441879228822 与 @zzaba_a https://x.com/zzaba_a/status/2138198547405124064 称 Google 曾测试约 9 个 Neon 变体并下线了其余版本，推测 Neon-S 可能在下个月发布，没有新增一手证据。未获官方证实。"
+            },
+            {
+              "text": "DeepSeek v4.1-Flash 1214 cyber（中低 / 间接证据）：今天新增，最早见于 12 月 30 日 16:50，最近见于 17:26（北京时间）。@DrstaOne https://x.com/DrstaOne/status/2138196116705546325 称发现了这款网络安全专用模型的配置，上下文为 1.04M，每百万 token 价格为 0.30 美元和 1.00 美元，截图未核对；@Dav338876 https://x.com/Dav338876/status/2138196813576540391 等随后转述。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon Fast（中低 / 间接证据）：今天新增，目击于 12 月 30 日 16:56（北京时间），只有一个来源。@srikanthvaluri https://x.com/srikanthvaluri/status/2138197424283996343 称在同一个 Grok Bot 模型列表中看到了 gemini-4-neon-fast，截图未核对。未获官方证实。"
+            },
+            {
+              "text": "OpenAI haylo-alpha / hanova-alpha（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 30 日 16:08（北京时间），累计 58 位独立作者。更新：@AddySein2441 https://x.com/AddySein2441/status/2137982048140923102 与 @Harshit_io777 https://x.com/Harshit_io777/status/2138185409092063558 继续汇总传闻中的跑分，以及每百万 token 输入 2 美元、输出 10 美元的定价，没有新增一手证据。未获官方证实。"
+            },
+            {
+              "text": "智谱 3T / GLM-5.5（低可信 / 传闻）：最早见于 12 月 27 日 13:57，最近见于 12 月 30 日 18:55（北京时间），累计 67 位独立作者。更新：@lingo24 https://x.com/lingo24/status/2138171710742606243 称 GLM-5.5 将在 12 月 31 日发布，@sheriyuo https://x.com/sheriyuo/status/2138204351390941423 转述称它将直接与 Grok 4.8 和 Nemotron 4 竞争。未获官方证实。"
+            },
+            {
+              "text": "NVIDIA 前沿模型 / Nemotron 4（低可信 / 传闻）：最早见于 12 月 28 日 04:24，最近见于 12 月 30 日 17:55（北京时间），累计 44 位独立作者。更新：@Motion_Viz https://x.com/Motion_Viz/status/2138162011867595007 与 @0xOPgg_ https://x.com/0xOPgg_/status/2138216300140994869 称网传「Nemotron 4 全面击败 Claude Fable 5.2」是假消息，同时指出 NVIDIA 在 12 月 28 日的 GitHub PR 中提到了私有的 BF16 检查点。未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Pro（低可信 / 传闻）：最早见于 12 月 27 日 13:57，最近见于 12 月 30 日 15:43（北京时间），累计 277 位独立作者。更新：@NFT_Chen https://x.com/NFT_Chen/status/2138016376325644524 与 @teortaxesTex https://x.com/teortaxesTex/status/2138055822169022475 等继续讨论发布时间，另有账号指出，过去那些提前给出具体日期和跑分的 DeepSeek 爆料大多是编造的。未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/to_zix/status/2138187669980975485"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/srikanthvaluri/status/2138197424283996343"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Ikh011/status/2138092387981578348"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/pankajkumar_dev/status/2138026441879228822"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/zzaba_a/status/2138198547405124064"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/DrstaOne/status/2138196116705546325"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Dav338876/status/2138196813576540391"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AddySein2441/status/2137982048140923102"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Harshit_io777/status/2138185409092063558"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/lingo24/status/2138171710742606243"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/sheriyuo/status/2138204351390941423"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Motion_Viz/status/2138162011867595007"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/0xOPgg_/status/2138216300140994869"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/NFT_Chen/status/2138016376325644524"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/teortaxesTex/status/2138055822169022475"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-30-x-rumors-brief",
+          "title": "零散目击速览",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "Gemini 4 Cobalt / Cobalt-M（中低 / 间接证据）：更新，社区仍有零星讨论，没有新增一手证据，来自 @BreezeOg1 https://x.com/BreezeOg1/status/2137969627778941141（12-27 12:22 至 12-30 01:50 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Carbon Ultra（待核实 / 社区目击）：更新，转述社区数据称 Carbon Ultra A/B 在 12 月 28 日消耗 148.3 亿 token 后用量降到零，来自 @Harshit_io777 https://x.com/Harshit_io777/status/2138123496811364735（12-27 12:52 至 12-30 12:02 北京时间），未获官方证实。"
+            },
+            {
+              "text": "xAI 3.6T 循环模型（待核实 / 社区目击）：更新，转述称马斯克表示可能需要 3.6T 参数的模型来对抗 Neon 2，来自 @SyedMAlsagoff https://x.com/SyedMAlsagoff/status/2138051379725840735（12-27 12:31 至 12-30 07:15 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Glyph Cluster / 疑似 Microsoft MAI Thinking 1（待核实 / 社区目击）：更新，贴出一份模型排名对比，其中 Glyph Cluster 为 48.8 分，来自 @julianaltmann_ https://x.com/julianaltmann_/status/2138044531610116411（12-29 15:17 至 12-30 06:48 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Fable 5.3（待核实 / 社区目击）：更新，转述称 Claude Code 出现异常的模型路由，引发对 Fable 5.3 正在开发的猜测，来自 @oopssunnyy https://x.com/oopssunnyy/status/2137998825587724362（12-27 13:57 至 12-30 03:46 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Krypton（待核实 / 社区目击）：更新，社区仍有零星讨论，没有新增一手证据，来自 @AI_Insta07 https://x.com/AI_Insta07/status/2137965055945711719（12-27 12:25 至 12-30 01:32 北京时间），未获官方证实。"
+            },
+            {
+              "text": "腾讯混元新视频模型内测（低可信 / 传闻）：新增，分享腾讯混元新视频模型的内测申请链接，截图未核对，来自 @ama_huangama https://x.com/ama_huangama/status/2138216439245148216（12-30 18:11 北京时间），未获官方证实。"
+            },
+            {
+              "text": "阶跃星辰 Step 5 Pro（低可信 / 传闻）：更新，回复称也听说了 Step 5 Pro 的消息，来自 @notjazii https://x.com/notjazii/status/2138205400096981003（12-27 13:57 至 12-30 17:27 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic 内部 Model 8 / Model 9（低可信 / 传闻）：更新，称网传数据中两款未发布模型超过了 Fable 5.2，截图未核对，来自 @Ox_NVO https://x.com/Ox_NVO/status/2138204104279113993（12-27 20:17 至 12-30 17:22 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek Harness 0.4.0-rc.2 / 新 Flash 猜测（低可信 / 传闻）：新增，有人因 Harness 在 7 天内更新 7 次而猜测新 Flash 即将发布，这更可能只是工具版本更新，来自 @notjazii https://x.com/notjazii/status/2137973173240930515 与 @doe_naps https://x.com/doe_naps/status/2137975933877600404；@zhngly165618 https://x.com/zhngly165618/status/2138184232669253876 指出未来新模型的推理代码将在 DeepInfer 开源（12-29 23:24 至 12-30 16:03 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax M4 开放权重（低可信 / 传闻）：更新，称 MiniMax M4 登陆 InferenceX 是在为开放权重做准备，来自 @ymtuanlive https://x.com/ymtuanlive/status/2138147565443150269（12-27 13:57 至 12-30 13:37 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V5（低可信 / 传闻）：更新，社区仍在猜测，来自 @mohamed_ben_h https://x.com/mohamed_ben_h/status/2137991253086126166；@sheriyuo https://x.com/sheriyuo/status/2138204351390941423 于 17:23 反驳称不存在 DeepSeek V5（12-27 21:20 至 12-30 13:15 北京时间），未获官方证实。"
+            },
+            {
+              "text": "GPT-6.3 Luna（低可信 / 传闻）：更新，继续出现在传闻汇总中，来自 @AddySein2441 https://x.com/AddySein2441/status/2137982048140923102；@lycpush https://x.com/lycpush/status/2138048605919281485 等还在讨论部分请求是否被分配到了能力较弱的模型（12-27 12:38 至 12-30 12:02 北京时间），未获官方证实。"
+            },
+            {
+              "text": "SSI 小型端侧推理模型（低可信 / 传闻）：新增，一份二手汇总称 Safe Superintelligence 计划推出小型端侧推理模型，来自 @Harshit_io777 https://x.com/Harshit_io777/status/2138123496811364735（12-30 12:02 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Ode（低可信 / 传闻）：新增，单个低粉账号发图称 Anthropic 推出了名为 Claude Ode 的匿名模型，截图未核对，来自 @QXiaoshan33 https://x.com/QXiaoshan33/status/2138086377124466909（12-30 09:34 北京时间），未获官方证实。"
+            },
+            {
+              "text": "小米 MiMo-V3（低可信 / 传闻）：更新，社区仍有零星讨论，来自 @YiChui03 https://x.com/YiChui03/status/2138016998248624595（12-27 15:29 至 12-30 04:59 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic 内部 Model 7（低可信 / 传闻）：更新，称 Model 7 的 Lean 证明文件与 Alpöge 的证明高度相似，来自 @scaling01 https://x.com/scaling01/status/2138001825794240568（12-27 12:38 至 12-30 03:58 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.2（低可信 / 传闻）：更新，社区讨论仍在继续，来自 @mstrYoda_ https://x.com/mstrYoda_/status/2137984909079695863（12-27 15:29 至 12-30 03:16 北京时间），未获官方证实。"
+            },
+            {
+              "text": "MiniMax M5 Flash / M4.1（低可信 / 传闻）：更新，社区仍有零星讨论，来自 @ychahdoura https://x.com/ychahdoura/status/2137975934196371898（12-28 17:54 至 12-30 02:15 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek 内部训练优化 AI（低可信 / 传闻）：更新，社区仍有零星提及，来自 @lc0399d https://x.com/lc0399d/status/2137961381731172681（12-28 05:29 至 12-30 01:18 北京时间），未获官方证实。"
+            },
+            {
+              "text": "gemini-5p1-rev27-carbon 模型泄露（低可信 / 传闻，已被社区证伪）：网传该模型的数据被泄露，来自 @leo114119 https://x.com/leo114119/status/2138078440066847203；X 社区笔记和其他用户核查后认定消息不实，@StatsWire https://x.com/StatsWire/status/2138219665788665918 也认为它是借 Google 代码被盗做的假消息（12-30 06:20 至 12-30 13:16 北京时间），未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/BreezeOg1/status/2137969627778941141"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Harshit_io777/status/2138123496811364735"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/SyedMAlsagoff/status/2138051379725840735"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/julianaltmann_/status/2138044531610116411"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/oopssunnyy/status/2137998825587724362"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AI_Insta07/status/2137965055945711719"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ama_huangama/status/2138216439245148216"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/notjazii/status/2138205400096981003"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Ox_NVO/status/2138204104279113993"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/notjazii/status/2137973173240930515"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/doe_naps/status/2137975933877600404"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/zhngly165618/status/2138184232669253876"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ymtuanlive/status/2138147565443150269"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/mohamed_ben_h/status/2137991253086126166"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/sheriyuo/status/2138204351390941423"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AddySein2441/status/2137982048140923102"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/lycpush/status/2138048605919281485"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/QXiaoshan33/status/2138086377124466909"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/YiChui03/status/2138016998248624595"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/scaling01/status/2138001825794240568"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/mstrYoda_/status/2137984909079695863"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ychahdoura/status/2137975934196371898"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/lc0399d/status/2137961381731172681"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/leo114119/status/2138078440066847203"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/StatsWire/status/2138219665788665918"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-29",
       "kind": "models",
       "date": "2026-12-29",
