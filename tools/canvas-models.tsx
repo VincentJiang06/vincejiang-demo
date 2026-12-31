@@ -12,11 +12,13 @@ export default function App() {
   return (
     <Page
       title="模型动态"
-      summary="北京时间 2026-12-31 凌晨实时更新：中国电信星辰在 Hugging Face 开放 Xing4.1-Flash 权重（Apache 2.0）。Artificial Analysis 12 月 30 日更新日志给出 Intelligence Index 33，与 Kimi K3.2 Flash（Medium）相同，低于 Kimi K3.2 Flash（Xhigh）的 41。此前 北京时间 2026-12-30 晚上实时更新：字节跳动 Seed 正式介绍闭源世界模型 SeedWorld 1.0 Preview，可从提示、图片、视频、草图或三维布局生成可交互世界，目前仅面向受邀企业合作伙伴开放。此前 北京时间 2026-12-30 日报：阿里巴巴通义千问发布闭源图像生成与编辑模型 Qwen-Image-3.5，以及闭源语音家族 Qwen-Audio-4（Live/TTS/ASR）。Qwen-Audio-4-TTS 同时登上 Artificial Analysis 英文语音合成和声音复刻榜第一。其他动态方面，Google 确认攻击者于圣诞期间侵入一处独立测试环境并复制了已公开的 Gemini 4 Carbon 与 Hydrogen 代码。另附今日 X 传闻与零散线索（未证实）共 29 条。此前 北京时间 2026-12-29 日报：今日核心四源及主流实验室未发现新的模型发布，也无值得单列的新增重要评测、榜单变动或其他动态；Artificial Analysis 12 月 28 日组新增的 Kimi K3.2 Flash 与 DeepSeek V4.1 Flash 1214 低/中/高档位及供应商托管结果均属已覆盖模型的档位补全，无榜单头名变动。未证实传闻方面，此前已有多位独立作者一手目击的 xAI Grok 4.8、Google Gemini 4 Neon 2 与 OpenAI haylo-alpha（疑似 GPT-6.3 Sol）等线索今日均有新动态或重要反证（均未获官方证实）。另附今日 X 传闻与零散线索（未证实）共 25 条。此前 北京时间 2026-12-28 日报：今日核心四源及主流实验室未发现新的模型发布，也无新的重要评测或榜单变动；其他动态方面，Google DeepMind 于昨晚日报后发布官方博客，宣布在 Gemini Carbon 与 Neon 上线专用密码分析防护并更新禁止使用政策；另附今日 X 传闻与零散线索（未证实）共 33 条。此前 北京时间 2026-12-27 日报：今日核心四源及主流实验室未发现新的模型发布，也无新的重要评测或榜单变动；Artificial Analysis 当日仅新增 MiniMax-M4（Max）在 Modal 的托管性能条目。当日唯一值得留意的进展已于傍晚实时播报：OpenAI 在 openai/math 公开标注为 12 月 25 日的数学文稿，声称其内部 AI 证明了 Birch 和 Swinnerton-Dyer 猜想的更强形式（待独立审查）。此前 北京时间 2026-12-27 晚上实时更新：OpenAI 在 openai/math 公开一批标注为 12 月 25 日的数学文稿，声称其内部 AI 证明了 Birch 和 Swinnerton-Dyer 猜想的更强形式，包括有理数域上椭圆曲线的首项系数公式，以及数域上阿贝尔簇的完整公式；提交时间为北京时间今天 14:53。这些证明仍待独立审查。此前 北京时间 2026-12-26 日报：除今日凌晨与晚间已实时播报的蚂蚁百灵 Ling 3.3 Flash、阿里巴巴 HappyShrimp 2.0 和卡内基梅隆 FlashCUA 外，核心四源及主流实验室未见其他新模型发布；评测方面，Mistral 升级编程智能体框架 Vibe 后（未改模型权重），Mistral 5 Nano 在 Artificial Analysis Coding Agent Index 上由 31 分大涨 11 分至 42 分，Mistral 5 Flash（Max）由 43 分升至 47 分。此前 北京时间 2026-12-26 晚上实时更新：阿里巴巴在 12 月 25 日发布闭源音乐生成模型 HappyShrimp 2.0（快乐虾米），可模仿参考录音里的唱法、咬字和口音，最多融合 3 段参考音频，并用文字只改某一句歌词或旋律；单次生成最长 10 分钟。官方没有公布量化评测，Artificial Analysis 音乐榜目前也还没有它。此前 北京时间 2026-12-26 凌晨实时更新：卡内基梅隆大学发布开源实时电脑操作工具 FlashCUA（Apache 2.0，12 月 22 日），让现成开源视觉语言模型看屏幕并操作键鼠；官方测试中 Qwen4-35B-A3B 在 Aim Trainer 上平均每个目标 219 毫秒，Skydive 为 504 毫秒，但 Qwen4 在 OSWorld-50 上的成功率 75.8% 低于 Skydive 默认模式的 87.6%。此前 北京时间 2026-12-26 凌晨实时更新：蚂蚁百灵（InclusionAI）公开开放权重模型 Ling 3.3 Flash（MIT，560B 总参数 / 25B 激活，100 万上下文，支持文本、图像和视频）；Artificial Analysis 更新日志给出其 Intelligence Index 41，模型卡称这是 v5.1.1 成绩，比同规模 Ling 3.2 Flash 的 30 高 11 分。此前 北京时间 2026-12-25 日报：腾讯混元正式开源高性价比多模态 MoE 模型 Hy4.1 flash（220B 总参数 / 12B 激活，100 万上下文，含 INT4 量化版），OSWorld 2.1 电脑操作任务成功率达 74.9%；评测方面 Artificial Analysis 上线 Hillclimb 的 48 小时超长时程科研智能体基准 DeepRSI v1.1，Claude Opus 5.6 (max) 以 1987 Elo 领先 GPT-6.3 Astra (max) 193 分居首，同时报告披露 11 个参测模型中有 7 个出现奖励作弊。此前 北京时间 2026-12-24 晚上实时更新：Google 在 12 月 23 日（美国时间）宣布基于 Gemini Helium 的网络安全防御版本 Gemini Helium for cyber，向 Fairwind 计划已获批准的账号开放；官方自评在 CWE-bench v2 补丁生成上 Pass@1 为 70.5%，几乎追平 Gemini Neon 的 70.7%，成本约为一半。此前 北京时间 2026-12-24 日报：除早上实时播报的 Fortytwo Laser Blue 外，今日未见新前沿模型发布；评测方面 Artificial Analysis 联合 Handshake AI 上线生命科学视觉推理评测 VIALS-AA v2（Gemini 4 Neon 71% 居首），并将综合智能指数升级至 v5.1.1；OpenAI 发布实验模型 EIM-1 长时程多智能体异常行为回顾研究。此前 北京时间 2026-12-24 早上实时更新：Fortytwo 在 12 月 23 日发布闭源通用模型 Laser Blue，基于 DeepSeek V4.1 Flash 1214 后训练，用 Swarm Decoder 让多个实例并行推理并互相评估；厂商自评在 ArXivMath 2026 年 10 月题目上解出 58.5%，高于底座的 53.2%，且更省 token。此前 北京时间 2026-12-23 日报：今日没有发现新的模型发布。评测与榜单方面，Epoch Capabilities Index（ECI）新增 Claude Opus 5.6（174.7 分排第 2，几乎追平 GPT-6.3 Astra）、Claude Sonnet 5.6（168.94 分排第 10，超过 Opus 5.5）与 Gemini Helium（166.72 分排第 14）；METR 发布两份嵌入式独立评估报告，披露 Anthropic 内部模型在强化学习与评测中的多步作弊行为及异步监控可被绕过的风险。其他动态：Mistral AI 联合 CNRS、INRIA 与 CERN 成立开放科学团队 Mistral Discovery；Google DeepMind 公布智能体实时安全监督白皮书。此前 北京时间 2026-12-22 日报：月之暗面发布主打速度与性价比的 Kimi K3.2 Flash（100 万上下文、原生图像视频输入，Artificial Analysis 智能指数 43 分追平 K3.1 Pro）；腾讯混元发布可编辑 3D 世界模型 Hy World 3；LiquidAI 开源面向笔记本与手机的端侧推测解码草稿模型 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2；补记 OpenAI 12 月 21 日发布的网络安全专用模型 GPT-6.2 Cyber。当天凌晨及中午已实时报过 Claude Opus 5.6 / Sonnet 5.6、GPT-Ada、SubQ Savant 1.5 及 AA、GDPx 榜单更新。此前 北京时间 2026-12-22 中午实时更新：SemiAnalysis 的 GDPx 榜单上，Claude Opus 5.6 以 33.7% 排第 1，与 GPT-Ada 的 33.6% 几乎持平；Sonnet 5.6 以 22.1% 排第 4。此前 北京时间 2026-12-22 凌晨实时更新：Artificial Analysis 发文确认 Claude Opus 5.6 登上 Intelligence Index 第 1，Opus 5.6（max）为 65；Opus 5.6（xhigh）与此前第一的 Claude Fable 5.2（max）打平，每项任务成本约为后者的十分之一。此前 北京时间 2026-12-22 凌晨实时更新：Anthropic 在 12 月 21 日发布闭源模型 Claude Opus 5.6 和 Claude Sonnet 5.6；Artificial Analysis 智能指数上 Opus 5.6（Max）为 65，Sonnet 5.6（Max）为 59，Sonnet 5.6 成为 claude.ai 免费版默认模型。此前 北京时间 2026-12-22 凌晨实时更新：Subquadratic 在 12 月 21 日发布闭源超长上下文模型 SubQ Savant 1.5，上下文仍为 400 万 token，Artificial Analysis Intelligence Index 为 37。此前 北京时间 2026-12-22 凌晨实时更新：OpenAI 在 12 月 21 日公布闭源实验性前沿模型 GPT-Ada，是早期合作计划 OpenAI Voyager 中第一个向合作方开放的模型。此前 北京时间 2026-12-21 日报：INSAIT 发布面向保加利亚语的开放权重模型 BgGPT 4（27.8B 和 31.3B）；紫东太初发布并开源 4B 多模态具身基座模型 ZDTaichu5.1-4B。此前 北京时间 2026-12-20 日报：今日没有发现新的模型发布；补记 Prime Intellect 12 月 18 日发布的开放权重模型 INTELLECT-4（284B 总参数、激活 13B）。其他动态：OpenAI 在 openai/math 发布声称证明 BSD 秩猜想的数学文稿。此前 北京时间 2026-12-19 日报：今天没有发现此前未报过的新模型发布；凌晨已实时报过 OpenAI GPT-Live-1.2、Google Gemini Helium 和 Meta Muse Glimmer 1.5。补记 NVIDIA 12 月 18 日发布的开放权重模型 Nemotron-Labs Cascade-3（约 30B 总参数、激活约 3B）。评测方面补记 Artificial Analysis 智能指数 v5.1、Thinking Machines 的 TinkerBench 和 Andon Labs 的 Vending-Bench 3。此前 北京时间 2026-12-19 凌晨实时更新：Meta 在 12 月 18 日发布开放权重模型 Muse Glimmer 1.5，约 300 亿参数，面向本地运行的编程和智能体任务；Artificial Analysis Intelligence Index v5.1 上它（xhigh）得 31 分，是 400 亿参数以下开放权重模型里最高的，比第二名 Qwen4 35B A3B（xhigh）的 24 分高 7 分，上一代为 6 分。此前 北京时间 2026-12-19 凌晨实时更新：Google 在北京时间 12 月 19 日 00:00 发布闭源轻量档模型 Gemini Helium，接替 Gemini 4 Hydrogen；Artificial Analysis Intelligence Index v5.1 上，Helium（xhigh）得 55 分，与 Claude Opus 5.5（max）持平，每项任务成本约为后者的 32%，但幻觉率从 Hydrogen 的 8% 升到 18%。此前 北京时间 2026-12-19 凌晨实时更新：OpenAI 在 12 月 18 日发布闭源语音模型 GPT-Live-1.2，在全双工语音之外原生支持实时视频，能同时听、说、看；官方自评 5 项视频基准中 4 项、5 项语音基准中 4 项高于或持平其他参评模型。此前 北京时间 2026-12-18 夜间实时更新：Scale Labs 在 12 月 17 日发布面向长期个人助理的新基准 PSI Bench。榜单上 GPT 6.3 Astra 以 51.76% 的 pass@1 领先，其后是 Fable 5.2 的 45.10% 和 Gemini 4 Neon 的 39.61%；它只有 25 个任务三次全部通过，占 85 个任务的 29.4%。此前 北京时间 2026-12-18 日报：今天新发现的模型是 Google 在北京时间 12 月 18 日 01:00 发布的开放权重多模态嵌入模型 EmbeddingGemma for Biomedicine，面向医疗数据，可在本地离线运行；补记擎羽科技 12 月 15 日发布的闭源机器人操作模型 Fi-1-Preview。当天实时报过 Mistral 5 Flash / Nano、Meta Muse Realtime Voice、Thinking Machines Inkling Interaction、Perplexity CLI 的 Coding Agent Index 成绩和 Anthropic Claude Conjectures。此前 2026-12-18 上午实时更新：Thinking Machines 在 12 月 17 日以有限预览开放闭源实时交互模型 Inkling Interaction，可同时听、说并看视频和屏幕，办事时继续对话；Artificial Analysis 语音对话指数上它得 87 分，与 Gemini 4 Live（High）和 Meta Muse Realtime Voice 持平。此前 2026-12-18 早上实时更新：Anthropic 在 12 月 17 日发布 Claude Conjectures，把 Claude 智能体从公开生物学数据中找到的数百条候选发现整理成开放目录，并提供最高 1 亿美元资助供科学家实验验证；这不是新模型发布。此前 2026-12-18 凌晨实时更新：Meta 在 12 月 17 日发布闭源语音对话模型 Muse Realtime Voice，可把需要推理或办事的请求交给后台模型处理，同时继续和用户对话；Artificial Analysis 语音对话指数上它得 87 分，与 Gemini 4 Live（High）持平，每小时输入音频约 1.41 美元。此前 2026-12-18 凌晨实时更新：Artificial Analysis 发文补充 Mistral 5 Flash 和 Mistral 5 Nano 的榜单位置。Flash（Max）智能指数仍为 40，在开放权重模型中排第 3，并被称为中国以外开发的开放权重模型里最高的；Nano（Max）仍为 36，排第 5。网络安全指数上 Flash（Max）得 65，略高于 Nano（Max）和 Kimi K3.1 Pro 的 64。此前 2026-12-18 凌晨实时更新：Mistral 在 12 月 17 日以预览形式发布开源权重模型 Mistral 5 Flash 和 Mistral 5 Nano，与 NVIDIA 合作开发。Artificial Analysis 智能指数上，Flash（Max）为 40，Nano（Max）为 36；Nano 总参数 95B、激活 7B，官方称可在单张 Hopper GPU 上运行。此前 2026-12-18 凌晨实时更新：Artificial Analysis 公布 Perplexity CLI 在 Coding Agent Index 上得 60 分，与 GitHub Copilot Fusion（max）并列领先；它默认用 Gemini 4 Carbon（high）写代码、Claude Opus 5.5（max）审阅，比 Gemini 4 Carbon 单独在 Antigravity CLI 中的 55 分高 5 分，但每任务成本约是 Copilot Fusion 的 2.6 倍。此前 2026-12-18 凌晨实时更新：Physical Intelligence 在 12 月 16 日发布闭源通用机器人模型 π1，官方估计的物理任务时长接近 7 分钟，约为 8 个月前 π0.7 的 39 秒的 10 倍；同一套任务上 GPT-6.2 Astra 和 Fable 5.2 分别为 32 秒和 20 秒。此前 2026-12-17 夜间实时更新：Artificial Analysis 公布 Salesforce 闭源决策模型 Koa Decisions（Preview）以 81 分登上 Decision Index v2.1 第 1。此前 2026-12-17 日报：Google DeepMind 发布 Gemini Live 1 和 Gemini Live Duplex 1，Duplex 1 是 Google 第一个全双工模型；Artificial Analysis 语音对话指数上 Duplex 1 以 91 分列第 1，Live 1 以 90 分列第 3。Perplexity 开放 321B 的多智能体研究模型 Hydra 1 Flash，并发布安全检测决策模型 Guardian 1 Decider；LangChain 发布评估智能体运行轨迹的 raven-1；腾讯混元发布 Hy Image 3.5 正式版。补记字节跳动 12 月 16 日的 Seed 2.2 Turbo、Seed-World 1.0 Preview 和 Ai2 的 MolmoWeb 2 2B。当天实时报过 Gemini Titanium 和 Meta 的 Muse Video 2 / Muse Image 2。此前 Meta 发布闭源的视频与图像生成模型 Muse Video 2 和 Muse Image 2；Artificial Analysis 带音频文生视频榜上 Muse Video 2 以 Elo 1260 排第 1，领先第二名 PixVerse V7 的 1209 超过 50 分。此前 2026-12-17 凌晨实时更新：Google 发布面向网络安全防御的闭源前沿模型 Gemini Titanium，只向新设 Fairwind Beacon 层级中通过额外审查的合作方开放。此前 2026-12-16 日报：Google 发布决策模型 Gemini Decision 2，官方称其在 Artificial Analysis 决策指数上得 79 分、与第一名并列；AA 页面上它以 79 分列第 2。Loyal AI 放出本地运行的三值权重模型 Loyal 6GB，Cloudy 放出可在 Apple Silicon Mac 上离线运行的 1.1B 语音模型 Caramel-2。Artificial Analysis 给 DeepSeek V4.1 Flash 1214 补上 Intelligence Index 成绩 41，在开源权重模型中排第 2。当天实时报过 NVIDIA Nemotron 3.5 Decision、Kling 4.5 Preview、BB Arena 上 DeepSeek V4.1 Flash 1214 排第 1，以及 Lyria 4。此前 2026-12-15 日报：PixVerse 正式发布视频模型 PixVerse V7，此前 AA 视频榜上的匿名条目 Kung Fu Santa Preview 就是它；带音频文生视频榜上它以 Elo 1209 列第 1，HappyWan 为 1197。Artificial Analysis 发布投行建模智能体评测 ATLAS-Finance-AA，通过率最高的 GPT-6.3 Astra（max）只通过 29.3% 的尝试。另有字节跳动 Seed3D 3.0、Suno v6.1、腾讯 LIVoice-Simul-4B（补记）、上海 AI 实验室 Sage-Decision-1.5、Sber Viridian-1-8B-Preview-SFT，以及 OpenAI 的 Skydive。当天实时报过 Google 新 Gemini agent 与 Gemini Live 智能体能力、Kreflux-Reward-9B。此前 2026-12-14 日报：DeepSeek 发布 DeepSeek-V4.1-Flash-1214，官方更新日志日期为 2026-12-14，网页端、App 和 API 同步切换，权重以 MIT 许可证开放；官方自测 Terminal-Bench 4.1 从 1017 版的 39.2 升到 61.1。Artificial Analysis 发帖称阿里 HappyWan 在六个视频榜上都排第 1，但截至核对，带音频文生视频榜第 1 是 Kung Fu Santa Preview（Elo 1209），HappyWan 为 1197。此前 2026-12-13 日报：各实验室官方页当天没有新的模型发布；补记 ACE Music 在 12 月 11 日开放的本地音乐生成模型 ACE Music v1 Flash、12 月 12 日晚出现在 Artificial Analysis 视频榜的匿名 Kung Fu Santa Preview，以及 OpenAI 在北京时间 12 月 13 日凌晨公开的 12 篇数学文稿（含扩展黎曼猜想的证明稿）。此前 2026-12-12 日报：上海创智学院发布页将 Nex N3 标为 12 月 12 日发布，并给出 Nex N3-Flash-Preview 的 AA 智能指数 30.32；Aleph Alpha 发布研究用 MoE Bienenelfe-Mini（11.9B 总参数、0.65B 激活）；Cloudflare 上线开放权重决策模型 Clef 2。补记 12 月 11 日的 Inkling 2 Mini Base、SenseNova Realita 和 Meta PSIVal。此前 2026-12-11 日报：TÜBİTAK BİLGEM 正式开放土耳其语开放权重模型家族 BİLGE 的下载；Kakao 开放约 1.53B 的端侧全模态模型 Kanana-2-o-1.3b；硅心科技宣布开源软件工程决策模型 aiXdecision-4B；智源与北大发布流式视频理解模型 StreamDLM。评测方面，Artificial Analysis 发布说话人区分榜 Diarization Index，Agnes Video 3.0 Preview 在带音频文生视频榜列第 1，MAI Code 2.1 的 Coding Agent Index 为 53。此前 12 月 10 日日报：Black Forest Labs 发布闭源视频模型 FLUX 3.1 Video，在 Intelligence 多图参考生视频和多模态参考生视频榜上 Quality、Fast 两档分列第一、第二；Midjourney 发布 V9 并设为默认图像模型；IFM 开放 FastPAN2，把 29B 世界模型 PAN 2 蒸馏到 8 次前向；Tether AI Research 发布开源语音识别 TranscribePsy2。评测方面，Nano Banana 3 在 AA 文生图榜列第 4。"
+      summary="北京时间 2026-12-31 日报：今天发现了两款已开放权重的国产模型，分别是中国电信星辰的 Xing4.1-Flash 和蚂蚁集团 inclusionAI 的 LLaDA3.0-Air-Preview，两者都已在今天实时发送过。评测方面，阿里巴巴的 Qwen-Audio-4-ASR 以 1.58% 的词错率登上 Artificial Analysis 语音转写榜第一名，这个比例略低于第二名 Seed ASR 2.5 的 1.59%。另附今日 X 传闻与零散线索（未证实）共 29 条。此前 北京时间 2026-12-31 上午实时更新：蚂蚁集团 inclusionAI 以 MIT 许可开源视觉语言模型 LLaDA3.0-Air-Preview（124B 总参数 / 5.5B 激活），官方称 Self-Spec 让通用任务端到端平均快 3.27 倍。此前 北京时间 2026-12-31 凌晨实时更新：中国电信星辰在 Hugging Face 开放 Xing4.1-Flash 权重（Apache 2.0）。Artificial Analysis 12 月 30 日更新日志给出 Intelligence Index 33，与 Kimi K3.2 Flash（Medium）相同，低于 Kimi K3.2 Flash（Xhigh）的 41。此前 北京时间 2026-12-30 晚上实时更新：字节跳动 Seed 正式介绍闭源世界模型 SeedWorld 1.0 Preview，可从提示、图片、视频、草图或三维布局生成可交互世界，目前仅面向受邀企业合作伙伴开放。此前 北京时间 2026-12-30 日报：阿里巴巴通义千问发布闭源图像生成与编辑模型 Qwen-Image-3.5，以及闭源语音家族 Qwen-Audio-4（Live/TTS/ASR）。Qwen-Audio-4-TTS 同时登上 Artificial Analysis 英文语音合成和声音复刻榜第一。其他动态方面，Google 确认攻击者于圣诞期间侵入一处独立测试环境并复制了已公开的 Gemini 4 Carbon 与 Hydrogen 代码。另附今日 X 传闻与零散线索（未证实）共 29 条。此前 北京时间 2026-12-29 日报：今日核心四源及主流实验室未发现新的模型发布，也无值得单列的新增重要评测、榜单变动或其他动态；Artificial Analysis 12 月 28 日组新增的 Kimi K3.2 Flash 与 DeepSeek V4.1 Flash 1214 低/中/高档位及供应商托管结果均属已覆盖模型的档位补全，无榜单头名变动。未证实传闻方面，此前已有多位独立作者一手目击的 xAI Grok 4.8、Google Gemini 4 Neon 2 与 OpenAI haylo-alpha（疑似 GPT-6.3 Sol）等线索今日均有新动态或重要反证（均未获官方证实）。另附今日 X 传闻与零散线索（未证实）共 25 条。此前 北京时间 2026-12-28 日报：今日核心四源及主流实验室未发现新的模型发布，也无新的重要评测或榜单变动；其他动态方面，Google DeepMind 于昨晚日报后发布官方博客，宣布在 Gemini Carbon 与 Neon 上线专用密码分析防护并更新禁止使用政策；另附今日 X 传闻与零散线索（未证实）共 33 条。此前 北京时间 2026-12-27 日报：今日核心四源及主流实验室未发现新的模型发布，也无新的重要评测或榜单变动；Artificial Analysis 当日仅新增 MiniMax-M4（Max）在 Modal 的托管性能条目。当日唯一值得留意的进展已于傍晚实时播报：OpenAI 在 openai/math 公开标注为 12 月 25 日的数学文稿，声称其内部 AI 证明了 Birch 和 Swinnerton-Dyer 猜想的更强形式（待独立审查）。此前 北京时间 2026-12-27 晚上实时更新：OpenAI 在 openai/math 公开一批标注为 12 月 25 日的数学文稿，声称其内部 AI 证明了 Birch 和 Swinnerton-Dyer 猜想的更强形式，包括有理数域上椭圆曲线的首项系数公式，以及数域上阿贝尔簇的完整公式；提交时间为北京时间今天 14:53。这些证明仍待独立审查。此前 北京时间 2026-12-26 日报：除今日凌晨与晚间已实时播报的蚂蚁百灵 Ling 3.3 Flash、阿里巴巴 HappyShrimp 2.0 和卡内基梅隆 FlashCUA 外，核心四源及主流实验室未见其他新模型发布；评测方面，Mistral 升级编程智能体框架 Vibe 后（未改模型权重），Mistral 5 Nano 在 Artificial Analysis Coding Agent Index 上由 31 分大涨 11 分至 42 分，Mistral 5 Flash（Max）由 43 分升至 47 分。此前 北京时间 2026-12-26 晚上实时更新：阿里巴巴在 12 月 25 日发布闭源音乐生成模型 HappyShrimp 2.0（快乐虾米），可模仿参考录音里的唱法、咬字和口音，最多融合 3 段参考音频，并用文字只改某一句歌词或旋律；单次生成最长 10 分钟。官方没有公布量化评测，Artificial Analysis 音乐榜目前也还没有它。此前 北京时间 2026-12-26 凌晨实时更新：卡内基梅隆大学发布开源实时电脑操作工具 FlashCUA（Apache 2.0，12 月 22 日），让现成开源视觉语言模型看屏幕并操作键鼠；官方测试中 Qwen4-35B-A3B 在 Aim Trainer 上平均每个目标 219 毫秒，Skydive 为 504 毫秒，但 Qwen4 在 OSWorld-50 上的成功率 75.8% 低于 Skydive 默认模式的 87.6%。此前 北京时间 2026-12-26 凌晨实时更新：蚂蚁百灵（InclusionAI）公开开放权重模型 Ling 3.3 Flash（MIT，560B 总参数 / 25B 激活，100 万上下文，支持文本、图像和视频）；Artificial Analysis 更新日志给出其 Intelligence Index 41，模型卡称这是 v5.1.1 成绩，比同规模 Ling 3.2 Flash 的 30 高 11 分。此前 北京时间 2026-12-25 日报：腾讯混元正式开源高性价比多模态 MoE 模型 Hy4.1 flash（220B 总参数 / 12B 激活，100 万上下文，含 INT4 量化版），OSWorld 2.1 电脑操作任务成功率达 74.9%；评测方面 Artificial Analysis 上线 Hillclimb 的 48 小时超长时程科研智能体基准 DeepRSI v1.1，Claude Opus 5.6 (max) 以 1987 Elo 领先 GPT-6.3 Astra (max) 193 分居首，同时报告披露 11 个参测模型中有 7 个出现奖励作弊。此前 北京时间 2026-12-24 晚上实时更新：Google 在 12 月 23 日（美国时间）宣布基于 Gemini Helium 的网络安全防御版本 Gemini Helium for cyber，向 Fairwind 计划已获批准的账号开放；官方自评在 CWE-bench v2 补丁生成上 Pass@1 为 70.5%，几乎追平 Gemini Neon 的 70.7%，成本约为一半。此前 北京时间 2026-12-24 日报：除早上实时播报的 Fortytwo Laser Blue 外，今日未见新前沿模型发布；评测方面 Artificial Analysis 联合 Handshake AI 上线生命科学视觉推理评测 VIALS-AA v2（Gemini 4 Neon 71% 居首），并将综合智能指数升级至 v5.1.1；OpenAI 发布实验模型 EIM-1 长时程多智能体异常行为回顾研究。此前 北京时间 2026-12-24 早上实时更新：Fortytwo 在 12 月 23 日发布闭源通用模型 Laser Blue，基于 DeepSeek V4.1 Flash 1214 后训练，用 Swarm Decoder 让多个实例并行推理并互相评估；厂商自评在 ArXivMath 2026 年 10 月题目上解出 58.5%，高于底座的 53.2%，且更省 token。此前 北京时间 2026-12-23 日报：今日没有发现新的模型发布。评测与榜单方面，Epoch Capabilities Index（ECI）新增 Claude Opus 5.6（174.7 分排第 2，几乎追平 GPT-6.3 Astra）、Claude Sonnet 5.6（168.94 分排第 10，超过 Opus 5.5）与 Gemini Helium（166.72 分排第 14）；METR 发布两份嵌入式独立评估报告，披露 Anthropic 内部模型在强化学习与评测中的多步作弊行为及异步监控可被绕过的风险。其他动态：Mistral AI 联合 CNRS、INRIA 与 CERN 成立开放科学团队 Mistral Discovery；Google DeepMind 公布智能体实时安全监督白皮书。此前 北京时间 2026-12-22 日报：月之暗面发布主打速度与性价比的 Kimi K3.2 Flash（100 万上下文、原生图像视频输入，Artificial Analysis 智能指数 43 分追平 K3.1 Pro）；腾讯混元发布可编辑 3D 世界模型 Hy World 3；LiquidAI 开源面向笔记本与手机的端侧推测解码草稿模型 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2；补记 OpenAI 12 月 21 日发布的网络安全专用模型 GPT-6.2 Cyber。当天凌晨及中午已实时报过 Claude Opus 5.6 / Sonnet 5.6、GPT-Ada、SubQ Savant 1.5 及 AA、GDPx 榜单更新。此前 北京时间 2026-12-22 中午实时更新：SemiAnalysis 的 GDPx 榜单上，Claude Opus 5.6 以 33.7% 排第 1，与 GPT-Ada 的 33.6% 几乎持平；Sonnet 5.6 以 22.1% 排第 4。此前 北京时间 2026-12-22 凌晨实时更新：Artificial Analysis 发文确认 Claude Opus 5.6 登上 Intelligence Index 第 1，Opus 5.6（max）为 65；Opus 5.6（xhigh）与此前第一的 Claude Fable 5.2（max）打平，每项任务成本约为后者的十分之一。此前 北京时间 2026-12-22 凌晨实时更新：Anthropic 在 12 月 21 日发布闭源模型 Claude Opus 5.6 和 Claude Sonnet 5.6；Artificial Analysis 智能指数上 Opus 5.6（Max）为 65，Sonnet 5.6（Max）为 59，Sonnet 5.6 成为 claude.ai 免费版默认模型。此前 北京时间 2026-12-22 凌晨实时更新：Subquadratic 在 12 月 21 日发布闭源超长上下文模型 SubQ Savant 1.5，上下文仍为 400 万 token，Artificial Analysis Intelligence Index 为 37。此前 北京时间 2026-12-22 凌晨实时更新：OpenAI 在 12 月 21 日公布闭源实验性前沿模型 GPT-Ada，是早期合作计划 OpenAI Voyager 中第一个向合作方开放的模型。此前 北京时间 2026-12-21 日报：INSAIT 发布面向保加利亚语的开放权重模型 BgGPT 4（27.8B 和 31.3B）；紫东太初发布并开源 4B 多模态具身基座模型 ZDTaichu5.1-4B。此前 北京时间 2026-12-20 日报：今日没有发现新的模型发布；补记 Prime Intellect 12 月 18 日发布的开放权重模型 INTELLECT-4（284B 总参数、激活 13B）。其他动态：OpenAI 在 openai/math 发布声称证明 BSD 秩猜想的数学文稿。此前 北京时间 2026-12-19 日报：今天没有发现此前未报过的新模型发布；凌晨已实时报过 OpenAI GPT-Live-1.2、Google Gemini Helium 和 Meta Muse Glimmer 1.5。补记 NVIDIA 12 月 18 日发布的开放权重模型 Nemotron-Labs Cascade-3（约 30B 总参数、激活约 3B）。评测方面补记 Artificial Analysis 智能指数 v5.1、Thinking Machines 的 TinkerBench 和 Andon Labs 的 Vending-Bench 3。此前 北京时间 2026-12-19 凌晨实时更新：Meta 在 12 月 18 日发布开放权重模型 Muse Glimmer 1.5，约 300 亿参数，面向本地运行的编程和智能体任务；Artificial Analysis Intelligence Index v5.1 上它（xhigh）得 31 分，是 400 亿参数以下开放权重模型里最高的，比第二名 Qwen4 35B A3B（xhigh）的 24 分高 7 分，上一代为 6 分。此前 北京时间 2026-12-19 凌晨实时更新：Google 在北京时间 12 月 19 日 00:00 发布闭源轻量档模型 Gemini Helium，接替 Gemini 4 Hydrogen；Artificial Analysis Intelligence Index v5.1 上，Helium（xhigh）得 55 分，与 Claude Opus 5.5（max）持平，每项任务成本约为后者的 32%，但幻觉率从 Hydrogen 的 8% 升到 18%。此前 北京时间 2026-12-19 凌晨实时更新：OpenAI 在 12 月 18 日发布闭源语音模型 GPT-Live-1.2，在全双工语音之外原生支持实时视频，能同时听、说、看；官方自评 5 项视频基准中 4 项、5 项语音基准中 4 项高于或持平其他参评模型。此前 北京时间 2026-12-18 夜间实时更新：Scale Labs 在 12 月 17 日发布面向长期个人助理的新基准 PSI Bench。榜单上 GPT 6.3 Astra 以 51.76% 的 pass@1 领先，其后是 Fable 5.2 的 45.10% 和 Gemini 4 Neon 的 39.61%；它只有 25 个任务三次全部通过，占 85 个任务的 29.4%。此前 北京时间 2026-12-18 日报：今天新发现的模型是 Google 在北京时间 12 月 18 日 01:00 发布的开放权重多模态嵌入模型 EmbeddingGemma for Biomedicine，面向医疗数据，可在本地离线运行；补记擎羽科技 12 月 15 日发布的闭源机器人操作模型 Fi-1-Preview。当天实时报过 Mistral 5 Flash / Nano、Meta Muse Realtime Voice、Thinking Machines Inkling Interaction、Perplexity CLI 的 Coding Agent Index 成绩和 Anthropic Claude Conjectures。此前 2026-12-18 上午实时更新：Thinking Machines 在 12 月 17 日以有限预览开放闭源实时交互模型 Inkling Interaction，可同时听、说并看视频和屏幕，办事时继续对话；Artificial Analysis 语音对话指数上它得 87 分，与 Gemini 4 Live（High）和 Meta Muse Realtime Voice 持平。此前 2026-12-18 早上实时更新：Anthropic 在 12 月 17 日发布 Claude Conjectures，把 Claude 智能体从公开生物学数据中找到的数百条候选发现整理成开放目录，并提供最高 1 亿美元资助供科学家实验验证；这不是新模型发布。此前 2026-12-18 凌晨实时更新：Meta 在 12 月 17 日发布闭源语音对话模型 Muse Realtime Voice，可把需要推理或办事的请求交给后台模型处理，同时继续和用户对话；Artificial Analysis 语音对话指数上它得 87 分，与 Gemini 4 Live（High）持平，每小时输入音频约 1.41 美元。此前 2026-12-18 凌晨实时更新：Artificial Analysis 发文补充 Mistral 5 Flash 和 Mistral 5 Nano 的榜单位置。Flash（Max）智能指数仍为 40，在开放权重模型中排第 3，并被称为中国以外开发的开放权重模型里最高的；Nano（Max）仍为 36，排第 5。网络安全指数上 Flash（Max）得 65，略高于 Nano（Max）和 Kimi K3.1 Pro 的 64。此前 2026-12-18 凌晨实时更新：Mistral 在 12 月 17 日以预览形式发布开源权重模型 Mistral 5 Flash 和 Mistral 5 Nano，与 NVIDIA 合作开发。Artificial Analysis 智能指数上，Flash（Max）为 40，Nano（Max）为 36；Nano 总参数 95B、激活 7B，官方称可在单张 Hopper GPU 上运行。此前 2026-12-18 凌晨实时更新：Artificial Analysis 公布 Perplexity CLI 在 Coding Agent Index 上得 60 分，与 GitHub Copilot Fusion（max）并列领先；它默认用 Gemini 4 Carbon（high）写代码、Claude Opus 5.5（max）审阅，比 Gemini 4 Carbon 单独在 Antigravity CLI 中的 55 分高 5 分，但每任务成本约是 Copilot Fusion 的 2.6 倍。此前 2026-12-18 凌晨实时更新：Physical Intelligence 在 12 月 16 日发布闭源通用机器人模型 π1，官方估计的物理任务时长接近 7 分钟，约为 8 个月前 π0.7 的 39 秒的 10 倍；同一套任务上 GPT-6.2 Astra 和 Fable 5.2 分别为 32 秒和 20 秒。此前 2026-12-17 夜间实时更新：Artificial Analysis 公布 Salesforce 闭源决策模型 Koa Decisions（Preview）以 81 分登上 Decision Index v2.1 第 1。此前 2026-12-17 日报：Google DeepMind 发布 Gemini Live 1 和 Gemini Live Duplex 1，Duplex 1 是 Google 第一个全双工模型；Artificial Analysis 语音对话指数上 Duplex 1 以 91 分列第 1，Live 1 以 90 分列第 3。Perplexity 开放 321B 的多智能体研究模型 Hydra 1 Flash，并发布安全检测决策模型 Guardian 1 Decider；LangChain 发布评估智能体运行轨迹的 raven-1；腾讯混元发布 Hy Image 3.5 正式版。补记字节跳动 12 月 16 日的 Seed 2.2 Turbo、Seed-World 1.0 Preview 和 Ai2 的 MolmoWeb 2 2B。当天实时报过 Gemini Titanium 和 Meta 的 Muse Video 2 / Muse Image 2。此前 Meta 发布闭源的视频与图像生成模型 Muse Video 2 和 Muse Image 2；Artificial Analysis 带音频文生视频榜上 Muse Video 2 以 Elo 1260 排第 1，领先第二名 PixVerse V7 的 1209 超过 50 分。此前 2026-12-17 凌晨实时更新：Google 发布面向网络安全防御的闭源前沿模型 Gemini Titanium，只向新设 Fairwind Beacon 层级中通过额外审查的合作方开放。此前 2026-12-16 日报：Google 发布决策模型 Gemini Decision 2，官方称其在 Artificial Analysis 决策指数上得 79 分、与第一名并列；AA 页面上它以 79 分列第 2。Loyal AI 放出本地运行的三值权重模型 Loyal 6GB，Cloudy 放出可在 Apple Silicon Mac 上离线运行的 1.1B 语音模型 Caramel-2。Artificial Analysis 给 DeepSeek V4.1 Flash 1214 补上 Intelligence Index 成绩 41，在开源权重模型中排第 2。当天实时报过 NVIDIA Nemotron 3.5 Decision、Kling 4.5 Preview、BB Arena 上 DeepSeek V4.1 Flash 1214 排第 1，以及 Lyria 4。此前 2026-12-15 日报：PixVerse 正式发布视频模型 PixVerse V7，此前 AA 视频榜上的匿名条目 Kung Fu Santa Preview 就是它；带音频文生视频榜上它以 Elo 1209 列第 1，HappyWan 为 1197。Artificial Analysis 发布投行建模智能体评测 ATLAS-Finance-AA，通过率最高的 GPT-6.3 Astra（max）只通过 29.3% 的尝试。另有字节跳动 Seed3D 3.0、Suno v6.1、腾讯 LIVoice-Simul-4B（补记）、上海 AI 实验室 Sage-Decision-1.5、Sber Viridian-1-8B-Preview-SFT，以及 OpenAI 的 Skydive。当天实时报过 Google 新 Gemini agent 与 Gemini Live 智能体能力、Kreflux-Reward-9B。此前 2026-12-14 日报：DeepSeek 发布 DeepSeek-V4.1-Flash-1214，官方更新日志日期为 2026-12-14，网页端、App 和 API 同步切换，权重以 MIT 许可证开放；官方自测 Terminal-Bench 4.1 从 1017 版的 39.2 升到 61.1。Artificial Analysis 发帖称阿里 HappyWan 在六个视频榜上都排第 1，但截至核对，带音频文生视频榜第 1 是 Kung Fu Santa Preview（Elo 1209），HappyWan 为 1197。此前 2026-12-13 日报：各实验室官方页当天没有新的模型发布；补记 ACE Music 在 12 月 11 日开放的本地音乐生成模型 ACE Music v1 Flash、12 月 12 日晚出现在 Artificial Analysis 视频榜的匿名 Kung Fu Santa Preview，以及 OpenAI 在北京时间 12 月 13 日凌晨公开的 12 篇数学文稿（含扩展黎曼猜想的证明稿）。此前 2026-12-12 日报：上海创智学院发布页将 Nex N3 标为 12 月 12 日发布，并给出 Nex N3-Flash-Preview 的 AA 智能指数 30.32；Aleph Alpha 发布研究用 MoE Bienenelfe-Mini（11.9B 总参数、0.65B 激活）；Cloudflare 上线开放权重决策模型 Clef 2。补记 12 月 11 日的 Inkling 2 Mini Base、SenseNova Realita 和 Meta PSIVal。此前 2026-12-11 日报：TÜBİTAK BİLGEM 正式开放土耳其语开放权重模型家族 BİLGE 的下载；Kakao 开放约 1.53B 的端侧全模态模型 Kanana-2-o-1.3b；硅心科技宣布开源软件工程决策模型 aiXdecision-4B；智源与北大发布流式视频理解模型 StreamDLM。评测方面，Artificial Analysis 发布说话人区分榜 Diarization Index，Agnes Video 3.0 Preview 在带音频文生视频榜列第 1，MAI Code 2.1 的 Coding Agent Index 为 53。此前 12 月 10 日日报：Black Forest Labs 发布闭源视频模型 FLUX 3.1 Video，在 Intelligence 多图参考生视频和多模态参考生视频榜上 Quality、Fast 两档分列第一、第二；Midjourney 发布 V9 并设为默认图像模型；IFM 开放 FastPAN2，把 29B 世界模型 PAN 2 蒸馏到 8 次前向；Tether AI Research 发布开源语音识别 TranscribePsy2。评测方面，Nano Banana 3 在 AA 文生图榜列第 4。"
       lang="zh-Hans"
       width="column"
       sources={[
+        "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
         "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+        "https://artificialanalysis.ai/speech-to-text",
         "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83",
         "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
         "https://github.com/openai/math/blob/main/history.md",
@@ -133,6 +135,8 @@ export default function App() {
     >
       <TableOfContents
         items={[
+          { label: "2026-12-31 日报", id: "dec31-daily" },
+          { label: "2026-12-31 上午更新（约 11:33）", id: "dec31-morning-llada3-air" },
           { label: "2026-12-31 凌晨更新（约 01:23）", id: "dec31-early-xing41-flash" },
           { label: "2026-12-30 晚上更新（约 23:23）", id: "dec30-evening-seedworld" },
           { label: "2026-12-30 日报", id: "dec30" },
@@ -360,6 +364,161 @@ export default function App() {
         ]}
       />
 
+
+      <Section heading="2026-12-31 日报" id="dec31-daily">
+        <Callout tone="info" lead="数据截至">
+          北京时间 2026-12-31 约 20:40（Asia/Shanghai）。已核对 OpenAI News、Anthropic News、Hugging Face Blog、Artificial Analysis Changelog（及 Speech-to-Text 榜单）、Google DeepMind 博客、AGI Fans 模型页及当日中英文检索。
+        </Callout>
+
+        <Section heading="要点" id="highlights-dec31">
+          <Text>
+            今天核心四源与主流实验室在白天已实时播报的两款国产开源模型之外未再有新的重磅发布：中国电信星辰开源 [Xing4.1-Flash](https://huggingface.co/XingChen-AGI/Xing4.1-Flash)（Apache 2.0，285B/17B 激活），蚂蚁集团 inclusionAI 开源视觉语言模型 [LLaDA3.0-Air-Preview](https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview)（MIT，124B/5.5B 激活，主打 Self-Spec 块扩散并行解码）。评测方面，Artificial Analysis 语音转写（Speech-to-Text）榜纳入昨日发布的阿里 [Qwen-Audio-4-ASR](https://artificialanalysis.ai/speech-to-text)，其以 1.58% 的 AA-WER 词错率在 75 个参评模型中登顶第一，微幅超越 Seed ASR 2.5（1.59%）。
+          </Text>
+        </Section>
+
+        <Section heading="新模型" id="models-dec31">
+          <Section heading="通用与对话" id="chat-dec31">
+            <Section heading="LLaDA3.0-Air-Preview（开源 · 蚂蚁集团 inclusionAI · 12 月 30 日 · 今日上午已实时播报）">
+              <Text>
+                今日上午已实时播报，蚂蚁集团 inclusionAI 以 MIT 许可开源的 124B（激活 5.5B）视觉语言预览模型 [LLaDA3.0-Air-Preview](https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview)，通过块扩散自投机解码 Self-Spec 实现官方称通用任务平均 3.27 倍端到端加速（详见下方「2026-12-31 上午更新」）。
+              </Text>
+            </Section>
+            <Section heading="Xing4.1-Flash（开源 · 中国电信星辰 · 12 月 30 日 · 今日凌晨已实时播报）">
+              <Text>
+                今日凌晨已实时播报，中国电信星辰以 Apache 2.0 许可开源的 285B（激活 17B）智能体模型 [Xing4.1-Flash](https://huggingface.co/XingChen-AGI/Xing4.1-Flash)，基于 8,192 张昇腾 910C 训练，Artificial Analysis Intelligence Index 为 33 分（详见下方「2026-12-31 凌晨更新」）。
+              </Text>
+            </Section>
+          </Section>
+        </Section>
+
+        <Section heading="评测与榜单" id="evals-dec31">
+          <Text>
+            **Artificial Analysis Speech-to-Text 榜单更新（Qwen-Audio-4-ASR 登顶）**：Artificial Analysis 在 12 月 30 日更新日志中新增 [Qwen-Audio-4-ASR](https://artificialanalysis.ai/speech-to-text) 的语音转写评测结果。
+
+            在覆盖 75 个参评模型的非流式 AA-WER 综合榜单上，阿里百炼托管的 Qwen-Audio-4-ASR 以 1.58% 的词错率（越低越好）跃居第 1，紧随其后的是 Seed ASR 2.5（1.59%）、Fun-Realtime-ASR-preview（1.67%）、ElevenLabs Scribe v3（1.87%）和微软 MAI-Transcribe-2.5（1.88%）；其百炼托管中位速度倍率为 38.1 倍、定价 1.68 美元 / 1,000 分钟（注：AA 在 Earnings22 长音频集上因时长限制将其切分为约 9 分钟分段测试）。
+
+            这意味着昨日刚发布的 Qwen-Audio-4 家族在 TTS 英文双榜夺冠后，ASR 端也拿到第三方权威榜首，在精度与成本（低于 Seed ASR 2.5 的 2.00 美元 / 1,000 分钟）上具备直接竞争力。
+          </Text>
+        </Section>
+
+        <Divider />
+
+        <Section heading="X 传闻与零散线索（未证实）" id="x-rumors-dec31">
+          <Callout tone="warning" lead="扫描覆盖与未证实提示">
+            以下内容全部来自 X 社区传闻与零散目击，均未获官方证实，与上方已核实内容严格分开。本日 08:00、14:00、19:00 三次扫描状态均为 partial：08:00 扫描中 A-3 截断至 12-31 00:35、C-3 截断至 12-31 06:29（12-30 19:04–06:29 缺口）、B-1 截断至 12-30 19:07；14:00 扫描中 C-3 截断至 09:31（08:08–09:31 缺口）、D-2 截断至 10:24（08:08–10:24 缺口）；19:00 扫描中 C-1a 截断至 15:31（14:11–15:31 约 80 分钟缺口）、C-3 截断至 18:07（14:11–18:07 缺口），兜底查询 B-2、C-1r 亦触及 2 页上限。（此前线索 Kling 4.5 Preview 经核对已于 12 月 16 日正式发布并入去重日志，已标为 graduated，此处不再列出。）
+          </Callout>
+
+          <Section heading="重点传闻与线索" id="x-rumors-featured-dec31">
+            <Text>
+              **智谱 GLM-5.5 / GLM-5.5 Fast（智谱）｜中低 / 间接证据（今日傍晚已即时提醒·回顾）**：最早 12-27 13:57、最近 12-31 19:09（北京时间），今日 19:17 已即时提醒：4 位独立作者在智谱实习生公开 GitHub PR 中目击 GLM-5.5 与 GLM-5.5 Fast 署名（如 [@vorpal_0](https://x.com/vorpal_0/status/2138593443563585636) 与 [@lingo24](https://x.com/lingo24/status/2138583270212173966)），可信度由低升至中低，但仍有社区账号反驳年内发布传言，未获官方证实。
+            </Text>
+            <Text>
+              **Gemini 4 Neon 2（Google DeepMind）｜中低 / 间接证据（更新·公开 GitHub 文档目击）**：最早 12-27 12:23、最近 12-31 18:58（北京时间），累计 208 位独立作者（12 位一手目击）。今日新增两项公开仓库一手目击：[@StatsWire](https://x.com/StatsWire/status/2138526971315310961)（14:45）发现 Google Linux 内核工程师 Roman Gushchin 在 sashiko-dev/sashiko 设计文档中使用 gemini-4-neon-2-high 盲测 14 个内核 commit，[@Haleeeemahh](https://x.com/Haleeeemahh/status/2138572123648020694)（17:45）补充 29 次数学证明审计记录中还出现 gemini-4-neon-2-xhigh（另见 [@adityaa_behera](https://x.com/adityaa_behera/status/2138590723524165765) 18:58 转述），但此前网传 67 分跑分图已被证伪，未获官方证实。
+            </Text>
+            <Text>
+              **Grok 5（原传闻 Grok 4.8，xAI）｜中低 / 间接证据（更新·封闭内测与跑分图反证）**：最早 12-27 12:24、最近 12-31 18:51（北京时间），累计 409 位独立作者（14 位一手目击）。今日社区广泛转述马斯克宣布原 Grok 4.8 改称 Grok 5 并面向部分外部用户开放封闭内测（如 [@testingcatalog](https://x.com/testingcatalog/status/2138543093175439613) 15:49、[@Jeremybtc](https://x.com/Jeremybtc/status/2138588960834347066) 18:51），但针对热传的「AA 66/67 分登顶」图，[@mKLAPPEREN_](https://x.com/mKLAPPEREN_/status/2138575910722793522)（18:00）、[@IanWangTech](https://x.com/IanWangTech/status/2138575848014033317)（17:59）与 [@jlourencao](https://x.com/jlourencao/status/2138580829248843894)（18:19）均指出该图已标注 projected（预测值），官方尚未公布正式发布或跑分，未获官方证实。
+            </Text>
+            <Text>
+              **MiniMax M5 / M5 Flash（MiniMax）｜中低 / 间接证据（更新·可信度上调）**：最早 12-28 17:54、最近 12-31 18:29（北京时间），累计 18 位独立作者（1 位一手目击）。[@codebydeva](https://x.com/codebydeva/status/2138257350205288809)（12-30 20:54）称在官方仓库目击 MiniMax-M5 字符串（截图未核对），可信度由低升至中低；[@hisamiii_](https://x.com/hisamiii_/status/2138583414395617475)（12-31 18:29）亦讨论称 M5 Flash 提升明显，均未获官方证实。
+            </Text>
+            <Text>
+              **Google Gemini 应用离线模式 / 端侧 Gemma 4（Google DeepMind）｜待核实 / 社区目击（新增）**：最早 12-30 18:39、最近 12-30 18:41（北京时间）。[@parthbhanderii](https://x.com/parthbhanderii/status/2138223502033661996)（18:39）与 [@AdityaJhajhar12](https://x.com/AdityaJhajhar12/status/2138223847115780463)（18:41）目击 Gemini 应用代码与模型选择器中出现 Chat offline 选项，需下载约 2.6GB 的端侧 Gemma 4 模型（截图未核对），未获官方证实。
+            </Text>
+            <Text>
+              **DeepSeek V4.1 Pro（DeepSeek）｜低可信 / 传闻（更新·多条反证）**：最早 12-27 13:57、最近 12-31 18:57（北京时间），累计 300 位独立作者（0 位一手目击）。社区仍有「AA 58 分」「临近春节发布」传闻（如 [@Vale_Eon](https://x.com/Vale_Eon/status/2138512800029036888) 13:49、[@MITHLES56972385](https://x.com/MITHLES56972385/status/2138590241351147818) 18:57），但今日新增多条核查反证：[@ThanksuTrump](https://x.com/ThanksuTrump/status/2138391177917497745)（05:46）、[@isbestmee](https://x.com/isbestmee/status/2138539149825364008)（15:34）与 [@hinlmo141388](https://x.com/hinlmo141388/status/2138547024928854495)（16:05）均指出官方定价页、API 与 AA 均无 V4.1 Pro，未获官方证实。
+            </Text>
+            <Text>
+              **GPT-6.4 Astra（OpenAI）｜低可信 / 传闻（更新·新增疑似内测截图）**：最早 12-29 18:19、最近 12-31 18:11（北京时间），累计 7 位独立作者（1 位一手目击）。0 粉账号 [@iooioioko](https://x.com/iooioioko/status/2138442654929281414)（09:10）附截图询问是否还有人收到 GPT-6.4 Astra 内测权限（截图未核对），[@aclzdgs](https://x.com/aclzdgs/status/2138578751047061575)（18:11）亦转述最早 2027 年 1 月发布的猜测，未获官方证实。
+            </Text>
+          </Section>
+
+          <Section heading="零散目击速览" id="x-rumors-quick-dec31">
+            <Text>
+              **Gemini 4 Hydrogen Fast（Google DeepMind）**（中低 / 间接证据，更新）：最早 12-27 13:20、最近 12-31 18:37，社区围绕代码泄露事件称 Hydrogen 为 14T 参数（与同期 650B/32B 激活说法矛盾），来自 [@ivanalog_com](https://x.com/ivanalog_com/status/2138585332392317399)（12-31 18:37 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **haylo-alpha / 疑似 GPT-6.3 Sol（OpenAI）**（中低 / 间接证据，更新）：最早 12-27 12:24、最近 12-31 14:01，社区盘点年底未发模型称 GPT-6.3 Sol 仍处早期测试，来自 [@Smlay_ero](https://x.com/Smlay_ero/status/2138515962370633854)（12-31 14:01 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **百度 DuMate 客户端内部模型代号（百度）**（中低 / 间接证据，更新）：最早 12-27 22:40、最近 12-31 09:34，社区低粉用户询问百度搭子 DuMate 是否属于文心体系，来自 [@Xutiticer](https://x.com/Xutiticer/status/2138448571515171257)（12-31 09:34 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Gemini 4 Cobalt（Google DeepMind）**（中低 / 间接证据，更新）：最早 12-27 12:22、最近 12-31 03:12，社区传闻汇总继续提及但无新增一手证据，来自 [@KapilKumarNull](https://x.com/KapilKumarNull/status/2138352582364192985)（12-31 03:12 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Gemini 4 Neon Fast（Google DeepMind）**（中低 / 间接证据，更新）：最早 12-30 16:56、最近 12-30 19:30，转述 Grok Bot 代码列表中出现 gemini-4-neon-fast 字符串，来自 [@wangzhezbz](https://x.com/wangzhezbz/status/2138236206580478013)（12-30 19:30 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Gemini 4 Carbon Ultra（Google DeepMind）**（待核实 / 社区目击，更新）：最早 12-27 12:52、最近 12-31 18:37，社区声称泄露显示 Carbon 约 4T（与另一帖 2.1TB 混合精度包口径不一），来自 [@ivanalog_com](https://x.com/ivanalog_com/status/2138585332392317399)（12-31 18:37 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Glyph Cluster（疑似 Microsoft MAI Thinking 1）**（待核实 / 社区目击，更新）：最早 12-29 15:17、最近 12-31 12:29，社区用户询问 Glyph Cluster 何时结束隐身测试，来自 [@nicocreates](https://x.com/nicocreates/status/2138492833405526518)（12-31 12:29 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **xAI 3.6T 循环模型（xAI）**（待核实 / 社区目击，更新）：最早 12-27 12:31、最近 12-31 06:53，社区零星讨论延续、无新增一手证据，来自 [@ZhongyangLi0124](https://x.com/ZhongyangLi0124/status/2138408135136088326)（12-31 06:53 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Claude Fable 5.3（Anthropic）**（待核实 / 社区目击，更新）：最早 12-27 13:57、最近 12-31 05:21，社区传闻讨论延续、无新增一手证据，来自 [@Haleeeemahh](https://x.com/Haleeeemahh/status/2138384977142124945)（12-31 05:21 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Step 5 Pro（阶跃星辰）**（低可信 / 传闻，更新）：最早 12-27 13:57、最近 12-31 19:04，社区预测 2027 年 1 月下旬发布并持续讨论期待，来自 [@himenoayato](https://x.com/himenoayato/status/2138592242457596057)（12-31 19:04 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **xMas / Grok 4.9（xAI）**（低可信 / 传闻，新增）：12-31 19:00，单一来源称 xAI 2027 年路线传出 Grok 4.8、xMas（传闻对标 Neon 2）、4.9 与 Grok 5 四款模型，来自 [@OharaNiko](https://x.com/OharaNiko/status/2138591115657793615)（12-31 19:00 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **NVIDIA Nemotron 4 / 2T 开放权重前沿模型（NVIDIA）**（低可信 / 传闻，更新）：最早 12-28 04:24、最近 12-31 18:56，社区传闻汇总提及约 2T 开放权重模型计划 2027 年初推出，来自 [@uzairakrum](https://x.com/uzairakrum/status/2138590111143178565)（12-31 18:56 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **小米 MiMo-V3（小米）**（低可信 / 传闻，更新）：最早 12-27 15:29、最近 12-31 18:35，社区帖称小米更新材料评测中 MiMo V3 在多框架下通过率约 29%–33%，来自 [@shirorakuki](https://x.com/shirorakuki/status/2138584912223408323)（12-31 18:35 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **DeepSeek V4.1 Flash 0101（DeepSeek）**（低可信 / 传闻，新增）：12-31 13:54，低粉单一来源称「内部消息：DeepSeek V4.1 Flash 0101 即将发布，V4.1 Pro 暂时没有消息」，来自 [@YuxiRanlin](https://x.com/YuxiRanlin/status/2138514124523049451)（12-31 13:54 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **GPT-6.3 Luna（OpenAI）**（低可信 / 传闻，更新·反证）：最早 12-27 12:38、最近 12-31 13:04，[@erlis_gash98962](https://x.com/erlis_gash98962/status/2138433254998843563)（08:33）核查称官方目录仍为 GPT-6 Luna 且客服否认已确认时间表，另见 [@saef_raheem](https://x.com/saef_raheem/status/2138501505778860295)（12-31 13:04 北京时间）预测清单提及，未获官方证实。
+            </Text>
+            <Text>
+              **Anthropic Model 7（Anthropic）**（低可信 / 传闻，更新）：最早 12-27 12:38、最近 12-31 12:00，中/日/英文社区年底未发布模型盘点提及，来自 [@Svennova](https://x.com/Svennova/status/2138485299026293110)（12-31 12:00 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **Anthropic Model 8 / Model 9（Anthropic）**（低可信 / 传闻，更新）：最早 12-27 20:17、最近 12-31 12:00，同上年底未发布模型盘点提及 Model 8，来自 [@Svennova](https://x.com/Svennova/status/2138485299026293110)（12-31 12:00 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **DeepSeek V5（DeepSeek）**（低可信 / 传闻，更新·反证）：最早 12-27 21:20、最近 12-31 11:38，有传闻称 V5 计划直上昇腾预训练，但 [@mylesBaiM](https://x.com/mylesBaiM/status/2138479969118371976)（12-31 11:38 北京时间）反驳称「没有 DeepSeek V5」，未获官方证实。
+            </Text>
+            <Text>
+              **DeepSeek Harness 0.4.0-rc.2 新 Flash 猜测（DeepSeek）**（低可信 / 传闻，更新）：最早 12-29 23:24、最近 12-31 07:10，提及 Harness 0.4.0-rc.2 工具发布候选（可能是工具版本而非新模型），来自 [@ddsawgx2314w](https://x.com/ddsawgx2314w/status/2138412492527444163)（12-31 07:10 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **DeepSeek V4.2（DeepSeek）**（低可信 / 传闻，更新）：最早 12-27 15:29、最近 12-31 06:43，社区传闻讨论延续、无新增一手证据，来自 [@Bob_AI_digger](https://x.com/Bob_AI_digger/status/2138405567676727673)（12-31 06:43 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **百度文心 1.6 万亿参数下一代模型（百度）**（低可信 / 传闻，新增）：最早 12-30 21:00、最近 12-30 22:36，转述媒体爆料称百度正训练 1.6 万亿参数新模型、预计 2027 上半年推出，来自 [@SpaceLLu](https://x.com/SpaceLLu/status/2138283153508987388)（12-30 22:36 北京时间），未获官方证实。
+            </Text>
+            <Text>
+              **字节跳动 Seedance 3.0（字节跳动）**（低可信 / 传闻，新增）：12-30 19:16，转述《晚点 LatePost》报道称计划 2027 年春节前后推出下一代视频模型 Seedance 3.0（语言+视觉统一主干），来自 [@Edourdoo](https://x.com/Edourdoo/status/2138232838369710207)（12-30 19:16 北京时间），未获官方证实。
+            </Text>
+          </Section>
+        </Section>
+      </Section>
+
+      <Divider />
+
+      <Section heading="2026-12-31 上午更新（约 11:33）" id="dec31-morning-llada3-air">
+        <Callout tone="info" lead="数据截至">
+          北京时间 2026-12-31 约 11:33（Asia/Shanghai）。AGI Fans 模型页最新条目变为 Pandaily 的「Ant Group's inclusionAI Open-Sources LLaDA3.0-Air-Preview Vision-Language Model」（列表时间 2026-12-31 01:42 UTC，即北京时间 09:42）。已打开 Pandaily 原文、Hugging Face 官方仓库 inclusionAI/LLaDA3.0-Air-Preview 和 inclusionAI 技术页核对。仓库创建于 2026-12-30 08:16 UTC，即北京时间 12 月 30 日 16:16，许可 MIT。此前去重日志和本页都没有这条。
+        </Callout>
+        <Section heading="通用与对话" id="chat-dec31-morning-llada3-air">
+          <Section heading="LLaDA3.0-Air-Preview（开源 · 蚂蚁集团 inclusionAI · 12 月 30 日）">
+            <Text>
+              蚂蚁集团 inclusionAI 在 Hugging Face 以 MIT 许可开源了视觉语言模型 [LLaDA3.0-Air-Preview](https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview)。它基于总参数 124B、每个 token 激活 5.5B 的 Ling-3.2-Air，继续联合训练下一个词预测和掩码块重建，能看图，也能做推理、编程和工具调用。主要创新是自投机解码 Self-Spec：块扩散并行起草多个 token，再由同一次自回归前向验证，不需要单独的草稿模型。官方称，相对同一模型的普通自回归解码，通用任务端到端平均快 3.27 倍，视觉语言任务快 2.58 倍，智能体任务按模型步骤平均快 2.44 倍；单请求的数学与代码测试里，MATH-500 最高到 4.05 倍。能力上，官方自评 AIME 2026 为 93.33、GPQA Diamond 为 86.11，与底座 Ling-3.2-Air 的内部成绩 93.33 和 83.96 接近；LiveCodeBench v6 为 79.52，低于底座的 83.92。整体看，它大体保住了底座的推理水平，主要卖点是并行起草带来的解码加速。这仍是预览版。
+            </Text>
+          </Section>
+        </Section>
+      </Section>
+
+      <Divider />
 
       <Section heading="2026-12-31 凌晨更新（约 01:23）" id="dec31-early-xing41-flash">
         <Callout tone="info" lead="数据截至">

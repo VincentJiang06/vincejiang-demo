@@ -7,42 +7,334 @@
       "kind": "models",
       "date": "2026-12-31",
       "title": "模型动态｜2026-12-31",
-      "intro": "中国电信星辰在 Hugging Face 开放了 Xing4.1-Flash 的权重，Artificial Analysis 给出其 Intelligence Index 为 33。字节跳动 Seed 团队正式推出世界模型 SeedWorld，目前仅面向受邀企业合作伙伴开放。",
-      "note": "已核实的实时快照（北京时间 12 月 30 日 23:24 与 12 月 31 日 01:24 实时播报；正式日报预计今晚约 21:00 发布后整期替换）。事实以官方公告为准；汇总仅作线索。",
+      "intro": "今天发现了两款已开放权重的国产模型，分别是中国电信星辰的 Xing4.1-Flash 和蚂蚁集团 inclusionAI 的 LLaDA3.0-Air-Preview，两者都已在今天实时发送过。评测方面，阿里巴巴的 Qwen-Audio-4-ASR 以 1.58% 的词错率登上 Artificial Analysis 语音转写榜第一名，这个比例略低于第二名 Seed ASR 2.5 的 1.59%。",
+      "note": "12 月 31 日的正式日报（北京时间 12 月 31 日 20:40 发出）。事实以官方公告为准；汇总仅作线索。X 传闻与零散线索均未获官方证实，与已核实的要点和其他动态分开列出。",
       "items": [
+        {
+          "id": "models-2026-12-31-llada3-0-air-preview",
+          "title": "LLaDA3.0-Air-Preview",
+          "category": "通用与对话 · 开放权重 · 蚂蚁集团 inclusionAI · 12 月 30 日",
+          "body": [
+            {
+              "text": "LLaDA3.0-Air-Preview https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview（开放权重，蚂蚁集团 inclusionAI，12 月 30 日）：今天上午已实时发送，这是一款以 MIT 许可发布的视觉语言预览模型，总参数 124B、激活参数 5.5B，官方称其自投机解码 Self-Spec 让通用任务的端到端速度平均提升了 3.27 倍。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+            }
+          ]
+        },
         {
           "id": "models-2026-12-31-xing4-1-flash",
           "title": "Xing4.1-Flash",
           "category": "通用与对话 · 开放权重 · 中国电信星辰 · 12 月 30 日",
           "body": [
             {
-              "text": "Xing4.1-Flash https://huggingface.co/XingChen-AGI/Xing4.1-Flash （开放权重，中国电信星辰，12 月 30 日）：中国电信星辰在 Hugging Face 开放了 Xing4.1-Flash 的权重（Apache 2.0 许可）。官方模型卡称它是 Xing 4 系列面向智能体和编程场景的迭代升级，主打智能体编程与长程复杂任务，不同于 12 月 4 日已报过的 Xing4.1-Preview。它采用总参数 285B、每 token 激活 17B 的稀疏 MoE 架构，原生支持 100 万 token 上下文，结合了 MLA、DeepSeek Sparse Attention，以及每 4 层共享一组索引的 IndexShare 机制，使用 8,192 张昇腾 910C 芯片和 MindSpore 框架完成训练，并针对昇腾 910C 的算力特点做了软硬件协同设计。在 Artificial Analysis https://artificialanalysis.ai/changelog 12 月 30 日的新增评测中，它的 Intelligence Index 为 33，与 Kimi K3.2 Flash（Medium）持平，低于 Kimi K3.2 Flash（Xhigh）的 41；官方模型卡引用的 AA 单项成绩中，Terminal-Bench 4.1 为 50、Terminal-Bench-Science 0.1 为 32。"
+              "text": "Xing4.1-Flash https://huggingface.co/XingChen-AGI/Xing4.1-Flash（开放权重，中国电信星辰，12 月 30 日）：今天凌晨已实时发送，这是一款以 Apache 2.0 许可发布的智能体模型，总参数 285B、激活参数 17B，在 8,192 张昇腾 910C 上训练，Artificial Analysis Intelligence Index 为 33。"
             }
           ],
           "sources": [
             {
               "label": "huggingface.co",
               "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
-            },
-            {
-              "label": "artificialanalysis.ai",
-              "url": "https://artificialanalysis.ai/changelog"
             }
           ]
         },
         {
-          "id": "models-2026-12-31-seedworld",
-          "title": "SeedWorld",
-          "category": "图像、语音与视频 · 闭源 · 字节跳动 Seed · 12 月 29 日",
+          "id": "models-2026-12-31-aa-speech-leaderboard",
+          "title": "Artificial Analysis 非流式语音转写榜",
+          "category": "评测与榜单 · Artificial Analysis",
           "body": [
             {
-              "text": "SeedWorld https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83 （闭源，字节跳动 Seed，12 月 29 日）：字节跳动 Seed 团队正式推出世界模型 SeedWorld。它可以从一句提示词、一张图片、视频、草图或三维布局生成可交互的世界，并同步生成环境音、对白和音乐；用户可以用键盘、鼠标、自然语言或直接拖出运动轨迹，独立控制空间布局、物体运动、相机视角和事件逻辑，官方称之为可编程世界模型（Programmable World Model），区别于主要靠提示词驱动的传统世界模型。官方称 SeedWorld 1.0 Preview 在物理预测、视听物理、相机控制、交互导航和长时模拟五项公开基准上均超过了此前公开的最佳结果（数据截至 12 月 15 日，博客未给出具体数值）。团队还用它辅助视觉-语言-动作（VLA）策略做强化学习训练，随着训练算力增加，真机任务成功率稳步提升。SeedWorld 1.0 Preview 目前仅面向受邀企业合作伙伴开放，未开放权重（12 月 16 日火山方舟曾将其列为邀测，当时未公布上述能力与评测说明）。"
+              "text": "在 Artificial Analysis 非流式语音转写榜 https://artificialanalysis.ai/speech-to-text 上，阿里云托管的 Qwen-Audio-4-ASR 以 1.58% 的词错率在 75 个模型中排名第一（越低越好）。其后依次是 Seed ASR 2.5（1.59%）、Fun-Realtime-ASR-preview（1.67%）、ElevenLabs Scribe v3（1.87%）和微软 MAI-Transcribe-2.5（1.88%）。它的转写速度中位数为实时速度的 38.1 倍，每 1,000 分钟收费 1.68 美元，低于 Seed ASR 2.5 的 2.00 美元；在 Earnings22 长音频测试中，由于时长限制，音频被切成约 9 分钟一段。继昨天 Qwen-Audio-4-TTS 在英文语音合成榜夺冠后，这个系列在语音识别上也拿到了第三方榜单的第一名。"
             }
           ],
           "sources": [
             {
-              "label": "seed.bytedance.com",
-              "url": "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83"
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/speech-to-text"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-31-x-rumors-featured",
+          "title": "重点传闻与线索",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "今天三次扫描都有查询达到翻页上限，留下了几段未补上的缺口（以下均为北京时间）：12 月 30 日 19:04 至 12 月 31 日 00:35 的 A-3，12 月 30 日 19:04 至 19:07 的 B-1，以及 C-3 在 12 月 30 日 19:04 至 12 月 31 日 06:29、12 月 31 日 08:08 至 09:31、14:11 至 18:07 的三段；12 月 31 日还有 D-2 的 08:08 至 10:24 和 C-1a 的 14:11 至 15:31。另外，19:00 扫描中作为补充检索的 B-2 和 C-1r 也达到了翻页上限。Kling 4.5 Preview 已在 12 月 16 日作为正式发布的模型报道过，这里不再列出。以下均未获官方证实。"
+            },
+            {
+              "text": "智谱 GLM-5.5 / GLM-5.5 Fast（中低 / 间接证据）：最早见于 12 月 27 日 13:57，最近见于 12 月 31 日 19:09（北京时间）。今天傍晚已即时提醒：@vorpal_0 https://x.com/vorpal_0/status/2138593443563585636 和 @lingo24 https://x.com/lingo24/status/2138583270212173966 等称，一位智谱实习生在公开的 GitHub PR 中提到了这两个模型。另有社区用户认为它不会在年内发布。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon 2（中低 / 间接证据）：最早见于 12 月 27 日 12:23，最近见于 12 月 31 日 18:58（北京时间），累计 208 位独立作者。更新：@StatsWire https://x.com/StatsWire/status/2138526971315310961 称，Google Linux 内核工程师 Roman Gushchin 在 sashiko-dev/sashiko 的设计文档中写到，他用 gemini-4-neon-2-high 对 14 个内核提交做了盲测。@Haleeeemahh https://x.com/Haleeeemahh/status/2138572123648020694 补充称，29 次数学证明审查记录中还出现了 gemini-4-neon-2-xhigh；此前网传的 67 分跑分图已被社区指出是伪造的。未获官方证实。"
+            },
+            {
+              "text": "Grok 5（原传闻 Grok 4.8，中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 12 月 31 日 18:51（北京时间），累计 409 位独立作者。更新：@testingcatalog https://x.com/testingcatalog/status/2138543093175439613 和 @Jeremybtc https://x.com/Jeremybtc/status/2138588960834347066 等称，原 Grok 4.8 改名为 Grok 5，网传马斯克表示它已向部分外部用户开放封闭内测。@mKLAPPEREN_ https://x.com/mKLAPPEREN_/status/2138575910722793522 、@IanWangTech https://x.com/IanWangTech/status/2138575848014033317 和 @jlourencao https://x.com/jlourencao/status/2138580829248843894 则指出，流传的 Artificial Analysis 66/67 分榜首图只是预测值。官方尚未公布正式发布消息或跑分，未获官方证实。"
+            },
+            {
+              "text": "MiniMax M5 / M5 Flash（中低 / 间接证据）：最早见于 12 月 28 日 17:54，最近见于 12 月 31 日 18:29（北京时间），累计 18 位独立作者。更新：@codebydeva https://x.com/codebydeva/status/2138257350205288809 于 12 月 30 日 20:54 称在 MiniMax 官方仓库中看到了 MiniMax-M5，截图未核对。@hisamiii_ https://x.com/hisamiii_/status/2138583414395617475 也称 M5 Flash 提升明显。未获官方证实。"
+            },
+            {
+              "text": "Gemini 应用离线模式 / 端侧 Gemma 4（待核实 / 社区目击）：新增，见于 12 月 30 日 18:39 至 18:41（北京时间）。@parthbhanderii https://x.com/parthbhanderii/status/2138223502033661996 和 @AdityaJhajhar12 https://x.com/AdityaJhajhar12/status/2138223847115780463 称，Gemini 应用的代码和模型选择器中出现了 Chat offline 选项，使用前需下载约 2.6GB 的端侧 Gemma 4 模型。截图未核对，未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Pro（低可信 / 传闻）：最早见于 12 月 27 日 13:57，最近见于 12 月 31 日 18:57（北京时间），累计 300 位独立作者。更新：@Vale_Eon https://x.com/Vale_Eon/status/2138512800029036888 和 @MITHLES56972385 https://x.com/MITHLES56972385/status/2138590241351147818 等仍在讨论它在 Artificial Analysis 得 58 分、临近春节发布的传闻。@ThanksuTrump https://x.com/ThanksuTrump/status/2138391177917497745 、@isbestmee https://x.com/isbestmee/status/2138539149825364008 和 @hinlmo141388 https://x.com/hinlmo141388/status/2138547024928854495 核查后称，官方定价页、API 和 Artificial Analysis 上都没有这个模型。未获官方证实。"
+            },
+            {
+              "text": "GPT-6.4 Astra（低可信 / 传闻）：最早见于 12 月 29 日 18:19，最近见于 12 月 31 日 18:11（北京时间），累计 7 位独立作者。更新：零粉丝账号 @iooioioko https://x.com/iooioioko/status/2138442654929281414 附截图询问还有谁获得了 GPT-6.4 Astra 的内测权限，截图未核对。@aclzdgs https://x.com/aclzdgs/status/2138578751047061575 转述了最早在 2027 年 1 月发布的猜测。未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/vorpal_0/status/2138593443563585636"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/lingo24/status/2138583270212173966"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/StatsWire/status/2138526971315310961"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Haleeeemahh/status/2138572123648020694"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/testingcatalog/status/2138543093175439613"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Jeremybtc/status/2138588960834347066"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/mKLAPPEREN_/status/2138575910722793522"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/IanWangTech/status/2138575848014033317"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/jlourencao/status/2138580829248843894"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/codebydeva/status/2138257350205288809"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/hisamiii_/status/2138583414395617475"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/parthbhanderii/status/2138223502033661996"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/AdityaJhajhar12/status/2138223847115780463"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Vale_Eon/status/2138512800029036888"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/MITHLES56972385/status/2138590241351147818"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ThanksuTrump/status/2138391177917497745"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/isbestmee/status/2138539149825364008"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/hinlmo141388/status/2138547024928854495"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/iooioioko/status/2138442654929281414"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/aclzdgs/status/2138578751047061575"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-31-x-rumors-brief",
+          "title": "零散目击速览",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "Gemini 4 Hydrogen Fast（中低 / 间接证据）：更新，有人结合代码被盗事件称 Hydrogen 有 14T 参数，而另一帖称其为 650B、激活 32B，来自 @ivanalog_com https://x.com/ivanalog_com/status/2138585332392317399（12-27 13:20 至 12-31 18:37 北京时间），未获官方证实。"
+            },
+            {
+              "text": "haylo-alpha / 疑似 GPT-6.3 Sol（中低 / 间接证据）：更新，一份年底未发布模型汇总称 GPT-6.3 Sol 仍处于早期测试，来自 @Smlay_ero https://x.com/Smlay_ero/status/2138515962370633854（12-27 12:24 至 12-31 14:01 北京时间），未获官方证实。"
+            },
+            {
+              "text": "百度 DuMate 客户端内部模型代号（中低 / 间接证据）：更新，一位低粉用户询问百度搭子 DuMate 是否属于文心体系，来自 @Xutiticer https://x.com/Xutiticer/status/2138448571515171257（12-27 22:40 至 12-31 09:34 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Cobalt（中低 / 间接证据）：更新，社区传闻汇总中仍有提及，没有新增一手证据，来自 @KapilKumarNull https://x.com/KapilKumarNull/status/2138352582364192985（12-27 12:22 至 12-31 03:12 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon Fast（中低 / 间接证据）：更新，转述称 Grok Bot 的模型代码列表中出现了 gemini-4-neon-fast，来自 @wangzhezbz https://x.com/wangzhezbz/status/2138236206580478013（12-30 16:56 至 12-30 19:30 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Carbon Ultra（待核实 / 社区目击）：更新，称泄露信息显示 Carbon 约有 4T 参数，另有帖子称其一份混合精度模型文件约 2.1TB，来自 @ivanalog_com https://x.com/ivanalog_com/status/2138585332392317399（12-27 12:52 至 12-31 18:37 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Glyph Cluster / 疑似 Microsoft MAI Thinking 1（待核实 / 社区目击）：更新，有用户询问 Glyph Cluster 何时结束匿名测试，来自 @nicocreates https://x.com/nicocreates/status/2138492833405526518（12-29 15:17 至 12-31 12:29 北京时间），未获官方证实。"
+            },
+            {
+              "text": "xAI 3.6T 循环模型（待核实 / 社区目击）：更新，社区仍有零星讨论，没有新增一手证据，来自 @ZhongyangLi0124 https://x.com/ZhongyangLi0124/status/2138408135136088326（12-27 12:31 至 12-31 06:53 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Fable 5.3（待核实 / 社区目击）：更新，社区讨论仍在继续，没有新增一手证据，来自 @Haleeeemahh https://x.com/Haleeeemahh/status/2138384977142124945（12-27 13:57 至 12-31 05:21 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Step 5 Pro（低可信 / 传闻）：更新，有人预测 2027 年 1 月下旬发布，来自 @himenoayato https://x.com/himenoayato/status/2138592242457596057（12-27 13:57 至 12-31 19:04 北京时间），未获官方证实。"
+            },
+            {
+              "text": "xMas / Grok 4.9（低可信 / 传闻）：新增，单一来源称 xAI 的 2027 年计划包括 Grok 4.8、xMas（据称对标 Neon 2）、Grok 4.9 和 Grok 5，来自 @OharaNiko https://x.com/OharaNiko/status/2138591115657793615（12-31 19:00 北京时间），未获官方证实。"
+            },
+            {
+              "text": "NVIDIA Nemotron 4 / 2T 开放权重模型（低可信 / 传闻）：更新，一份传闻汇总称约 2T 参数的开放权重模型计划在 2027 年初推出，来自 @uzairakrum https://x.com/uzairakrum/status/2138590111143178565（12-28 04:24 至 12-31 18:56 北京时间），未获官方证实。"
+            },
+            {
+              "text": "小米 MiMo-V3（低可信 / 传闻）：更新，有帖子援引小米的材料称，MiMo V3 在不同智能体框架下的评测通过率约为 29% 至 33%，来自 @shirorakuki https://x.com/shirorakuki/status/2138584912223408323（12-27 15:29 至 12-31 18:35 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Flash 0101（低可信 / 传闻）：新增，单一低粉账号自称有内部消息，称 DeepSeek V4.1 Flash 0101 即将发布，而 V4.1 Pro 暂无消息，来自 @YuxiRanlin https://x.com/YuxiRanlin/status/2138514124523049451（12-31 13:54 北京时间），未获官方证实。"
+            },
+            {
+              "text": "GPT-6.3 Luna（低可信 / 传闻）：更新，@erlis_gash98962 https://x.com/erlis_gash98962/status/2138433254998843563 核查称官方目录中仍只有 GPT-6 Luna，且客服表示尚未确定发布时间；@saef_raheem https://x.com/saef_raheem/status/2138501505778860295 的预测清单中也提到了它（12-27 12:38 至 12-31 13:04 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic Model 7（低可信 / 传闻）：更新，中文、日文和英文社区的年底未发布模型汇总中有提及，来自 @Svennova https://x.com/Svennova/status/2138485299026293110（12-27 12:38 至 12-31 12:00 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Anthropic Model 8 / Model 9（低可信 / 传闻）：更新，同一份年底汇总提到了 Model 8，来自 @Svennova https://x.com/Svennova/status/2138485299026293110（12-27 20:17 至 12-31 12:00 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V5（低可信 / 传闻）：更新，有传闻称 V5 计划直接使用昇腾芯片预训练，但 @mylesBaiM https://x.com/mylesBaiM/status/2138479969118371976 反驳称不存在 DeepSeek V5（12-27 21:20 至 12-31 11:38 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek Harness 0.4.0-rc.2 新 Flash 猜测（低可信 / 传闻）：更新，有人提到 Harness 0.4.0-rc.2 候选版本，这可能只是工具更新而非新模型，来自 @ddsawgx2314w https://x.com/ddsawgx2314w/status/2138412492527444163（12-29 23:24 至 12-31 07:10 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.2（低可信 / 传闻）：更新，社区讨论仍在继续，没有新增一手证据，来自 @Bob_AI_digger https://x.com/Bob_AI_digger/status/2138405567676727673（12-27 15:29 至 12-31 06:43 北京时间），未获官方证实。"
+            },
+            {
+              "text": "百度文心 1.6 万亿参数下一代模型（低可信 / 传闻）：新增，转述媒体爆料称百度正在训练 1.6 万亿参数的新模型，预计 2027 年上半年推出，来自 @SpaceLLu https://x.com/SpaceLLu/status/2138283153508987388（12-30 21:00 至 12-30 22:36 北京时间），未获官方证实。"
+            },
+            {
+              "text": "字节跳动 Seedance 3.0（低可信 / 传闻）：新增，转述《晚点 LatePost》报道称，下一代视频模型 Seedance 3.0 计划在 2027 年春节前后推出，语言和视觉共用一个主干网络，来自 @Edourdoo https://x.com/Edourdoo/status/2138232838369710207（12-30 19:16 北京时间），未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/ivanalog_com/status/2138585332392317399"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Smlay_ero/status/2138515962370633854"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Xutiticer/status/2138448571515171257"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/KapilKumarNull/status/2138352582364192985"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/wangzhezbz/status/2138236206580478013"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ivanalog_com/status/2138585332392317399"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/nicocreates/status/2138492833405526518"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ZhongyangLi0124/status/2138408135136088326"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Haleeeemahh/status/2138384977142124945"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/himenoayato/status/2138592242457596057"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/OharaNiko/status/2138591115657793615"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/uzairakrum/status/2138590111143178565"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/shirorakuki/status/2138584912223408323"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/YuxiRanlin/status/2138514124523049451"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/erlis_gash98962/status/2138433254998843563"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/saef_raheem/status/2138501505778860295"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Svennova/status/2138485299026293110"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Svennova/status/2138485299026293110"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/mylesBaiM/status/2138479969118371976"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ddsawgx2314w/status/2138412492527444163"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Bob_AI_digger/status/2138405567676727673"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/SpaceLLu/status/2138283153508987388"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Edourdoo/status/2138232838369710207"
             }
           ]
         }
