@@ -3,6 +3,102 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2026-12-31",
+      "kind": "models",
+      "date": "2026-12-31",
+      "title": "模型动态｜2026-12-31",
+      "intro": "中国电信星辰在 Hugging Face 开放了 Xing4.1-Flash 的权重，Artificial Analysis 给出其 Intelligence Index 为 33。字节跳动 Seed 团队正式推出世界模型 SeedWorld，目前仅面向受邀企业合作伙伴开放。",
+      "note": "已核实的实时快照（北京时间 12 月 30 日 23:24 与 12 月 31 日 01:24 实时播报；正式日报预计今晚约 21:00 发布后整期替换）。事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2026-12-31-xing4-1-flash",
+          "title": "Xing4.1-Flash",
+          "category": "通用与对话 · 开放权重 · 中国电信星辰 · 12 月 30 日",
+          "body": [
+            {
+              "text": "Xing4.1-Flash https://huggingface.co/XingChen-AGI/Xing4.1-Flash （开放权重，中国电信星辰，12 月 30 日）：中国电信星辰在 Hugging Face 开放了 Xing4.1-Flash 的权重（Apache 2.0 许可）。官方模型卡称它是 Xing 4 系列面向智能体和编程场景的迭代升级，主打智能体编程与长程复杂任务，不同于 12 月 4 日已报过的 Xing4.1-Preview。它采用总参数 285B、每 token 激活 17B 的稀疏 MoE 架构，原生支持 100 万 token 上下文，结合了 MLA、DeepSeek Sparse Attention，以及每 4 层共享一组索引的 IndexShare 机制，使用 8,192 张昇腾 910C 芯片和 MindSpore 框架完成训练，并针对昇腾 910C 的算力特点做了软硬件协同设计。在 Artificial Analysis https://artificialanalysis.ai/changelog 12 月 30 日的新增评测中，它的 Intelligence Index 为 33，与 Kimi K3.2 Flash（Medium）持平，低于 Kimi K3.2 Flash（Xhigh）的 41；官方模型卡引用的 AA 单项成绩中，Terminal-Bench 4.1 为 50、Terminal-Bench-Science 0.1 为 32。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "huggingface.co",
+              "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+            },
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/changelog"
+            }
+          ]
+        },
+        {
+          "id": "models-2026-12-31-seedworld",
+          "title": "SeedWorld",
+          "category": "图像、语音与视频 · 闭源 · 字节跳动 Seed · 12 月 29 日",
+          "body": [
+            {
+              "text": "SeedWorld https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83 （闭源，字节跳动 Seed，12 月 29 日）：字节跳动 Seed 团队正式推出世界模型 SeedWorld。它可以从一句提示词、一张图片、视频、草图或三维布局生成可交互的世界，并同步生成环境音、对白和音乐；用户可以用键盘、鼠标、自然语言或直接拖出运动轨迹，独立控制空间布局、物体运动、相机视角和事件逻辑，官方称之为可编程世界模型（Programmable World Model），区别于主要靠提示词驱动的传统世界模型。官方称 SeedWorld 1.0 Preview 在物理预测、视听物理、相机控制、交互导航和长时模拟五项公开基准上均超过了此前公开的最佳结果（数据截至 12 月 15 日，博客未给出具体数值）。团队还用它辅助视觉-语言-动作（VLA）策略做强化学习训练，随着训练算力增加，真机任务成功率稳步提升。SeedWorld 1.0 Preview 目前仅面向受邀企业合作伙伴开放，未开放权重（12 月 16 日火山方舟曾将其列为邀测，当时未公布上述能力与评测说明）。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "seed.bytedance.com",
+              "url": "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuhk-2026-12-31",
+      "kind": "cuhk",
+      "date": "2026-12-31",
+      "title": "港中大工程与 CSE｜近况一览（2026-12-31）",
+      "intro": "港中大（沙田本部）学术资讯，重点工程学院与 CSE。不含港中大（深圳）单独条目。",
+      "note": "本期日期是汇总日期 2026-12-31，不是每条新闻的发布日。各条原发布日期保留在分类和正文中。",
+      "items": [
+        {
+          "id": "cuhk-2026-12-31-lu-yichun-flow-battery",
+          "title": "Lu Yi-chun 教授团队的液流电池项目入选全国百项女性科技创新成果",
+          "category": "工程学院；2026 年 12 月 30 日",
+          "body": [
+            {
+              "text": "机械与自动化工程学系 Professor Lu Yi-chun 领导的“Intrinsically Safe Aqueous Sulfur-Based Flow Battery Technology”（本征安全水系硫基液流电池技术）项目，入选 2026 National 100 Women’s Sci-Tech Innovation Achievements，是港澳地区唯一获此荣誉的项目。（2026-12-30）"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.erg.cuhk.edu.hk",
+              "url": "https://www.erg.cuhk.edu.hk/erg/node/3134"
+            },
+            {
+              "label": "www.cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/cuhk-professor-lu-yi-chuns-team-selected-for-2026-national-100-womens-sci-tech-innovation-achievements-the-only-entry-from-hong-kong-and-macao-to-receive-this-honour/"
+            }
+          ]
+        },
+        {
+          "id": "cuhk-2026-12-31-ieee-fellows-2027",
+          "title": "五位工程学院教授当选 2027 年 IEEE Fellow",
+          "category": "工程学院；2026 年 12 月 30 日",
+          "body": [
+            {
+              "text": "港中大工程学院有五位教授当选 2027 年度 IEEE Fellow，我在 12 月 12 日已经报过 CSE 的 Patrick Pak-Ching Lee 教授和 Bei Yu 教授当选同年 IEEE Fellow。（2026-12-30）"
+            }
+          ],
+          "sources": [
+            {
+              "label": "www.erg.cuhk.edu.hk",
+              "url": "https://www.erg.cuhk.edu.hk/erg/node/3135"
+            },
+            {
+              "label": "www.cpr.cuhk.edu.hk",
+              "url": "https://www.cpr.cuhk.edu.hk/en/press/5-cuhk-engineering-professors-elected-ieee-fellows-for-2027/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-30",
       "kind": "models",
       "date": "2026-12-30",
