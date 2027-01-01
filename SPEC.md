@@ -287,7 +287,7 @@ curl -s localhost:8080/health          # → ok
 - 公开名称是 groks.。字标是紧排重体 `groks` 加蓝色句点，页眉、页脚和静态期次同一处理：`.brand{font-size:29px;font-weight:800;letter-spacing:-1.7px}`，`.brand-dot{color:#2858e8}`。不换成通用锁形标志。
 - 标记是 `dots/groks.svg`：约 45px，放在字标旁，并用作 favicon。图形是黑底短行加一枚 `#2858e8` 句点，SVG 带 `<title>groks. 标记</title>`。不使用远程头像，不注入本站 analytics beacon，不新增第三方字体或统计。
 - 构建 `tools/dots-build.mjs` 从同一已验证内容生成 `/editions/` 与 `/editions/<id>/`，并从 `tools/canvas-models.tsx` 生成完整档案页 `/model-info/`：完整正文、香港日期、来源链接和 CollectionPage 数据均来自正式期次，不发布 examples。`/model-info` 与 `/model-info/` 都回到这一页。档案页顶部导语只展示收录范围和最近一日摘要，并按句读拆成短段落；更早的 `此前 …` 摘要放进可折叠的「往日要点」，每条单独成段。正文 `<Text>` 与「数据截至」Callout 按空行或句读拆成多个 `<p>`，保留全部事实、数字、日期和链接。首页 HTML 含可抓取的三栏目录，JS 启动后换成互动版；页脚保留文章目录链接。静态期次提供返回互动版的入口，不加载反馈或分析脚本。Dots 独立生成 robots.txt 与 sitemap.xml；CDN 附加的 robots 规则仍需线上检查。
-- 内容真源 `dots/content/index.json`，`dots.content/1`，香港日期。首页三栏为模型动态、CUHK info、算命大师，版式各自不同，不合成一条信息流。每日 HN 十篇与每周歌单保留在 `/editions/` 和归档，不删除。正文以纯文本段落渲染；公开字段白名单由 `tools/dots-validate.mjs` 校验。内容只能包含审校后的公开材料。
+- 内容真源 `dots/content/index.json`，`dots.content/1`，香港日期。首页三栏为模型动态、CUHK info、算命大师，版式各自不同，不合成一条信息流。每日 HN 十篇与每周歌单保留在 `/editions/` 和归档，不删除。正文按行内 Markdown 渲染（粗体、斜体、代码、链接），并把裸 HTTPS 地址收成可读链接；模型动态另用字重、标记和可信度标签区分已核实条目与未证实传闻。公开字段白名单由 `tools/dots-validate.mjs` 校验。内容只能包含审校后的公开材料。
 - 发布时间由调用方现有任务管理：每日香港 10:00、周日香港 19:00 左右。本仓库没有新增内容调度，也不能自行读取 ChatGPT 聊天。
 - `node tools/dots-publish.mjs /path/to/edition.json` 导入已审校单期；修订保留期次和条目 ID。`node tools/dots-validate.mjs` 校验；仅提交 `dots/content/index.json`，推 `main` 即运行现有 CI。
 - 反馈服务 `tools/dots-service/` 构建同一 GHCR package 的 `feedback-<sha>` 镜像。`platform` 新增 `svc-dots-feedback` 和 `dots-feedback` 持久卷；仅 `Host(dots.vincejiang.com) && PathPrefix(/api/)`，优先级 1100，无宿主机公开端口。不改 status/cus 等服务。
@@ -326,7 +326,7 @@ curl -s localhost:8080/health          # → ok
 
 香港与北京同为 UTC+8。模型动态正文里的「北京时间」按简报自身的时间窗口书写，不另造时差。
 
-版式用系统字体栈：界面是苹方 / 冬青黑 / Noto Sans CJK / 微软雅黑，正文是宋体 / Noto Serif CJK，不加载远程字体。纸色 `#f3efe6`，字色 `#1c1915`，句点蓝 `#2858e8`。正文仍用 textContent 与既有 HTTPS 校验。
+版式用系统字体栈：界面是苹方 / 冬青黑 / Noto Sans CJK / 微软雅黑，正文是宋体 / Noto Serif CJK，不加载远程字体。纸色 `#f3efe6`，字色 `#1c1915`，句点蓝 `#2858e8`。正文由本地 renderer 生成受限 HTML，链接仍只接受 HTTPS。
 
 ## 15. Study 课程笔记
 

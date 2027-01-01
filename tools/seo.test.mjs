@@ -6,7 +6,22 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {esc,jsonLd,publicPagePath} from './seo.mjs';
 import {enrichStaticPages} from './static-seo.mjs';
+import {plainInline,urlLabel} from '../dots/media.mjs';
 const ROOT=new URL('..',import.meta.url).pathname;
+function visibleText(html){
+ return html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+}
+function renderedPlain(text){
+ return plainInline(text).replace(/https:\/\/[^\s<>"'（）()\[\]，。；、]+/g,raw=>{
+  const url=raw.replace(/[.,;:!?]+$/,'');
+  return urlLabel(url)+raw.slice(url.length);
+ });
+}
+function assertProse(html,text,id){
+ if(!text)return;
+ const visible=visibleText(html);
+ assert.ok(visible.includes(text)||visible.includes(renderedPlain(text)),id||text.slice(0,48));
+}
 
 test('explicit extensionless routes preserve unrelated file and directory URLs',()=>{
  assert.equal(publicPagePath('/gena2122-project/index.html'),'/gena2122-project');
@@ -110,9 +125,9 @@ test('built public pages have consistent host sitemaps, published Dots prose, an
   const data=JSON.parse(readFileSync(join(ROOT,'dots/content/index.json'),'utf8'));
   for(const e of data.editions){
    const html=readFileSync(join(out,'dots/editions',e.id,'index.html'),'utf8');
-   assert.ok(html.includes(esc(e.note||'')));
+   assertProse(html,e.note||'',e.id);
    for(const i of e.items){
-    for(const b of i.body)assert.ok(html.includes(esc(b.text)),i.id);
+    for(const b of i.body)assertProse(html,b.text,i.id);
     for(const s of i.sources)assert.ok(html.includes('href="'+esc(s.url)+'"'),s.url);
    }
    assert.doesNotMatch(html,/beacon\.js|<script[^>]+src=/);

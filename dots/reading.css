@@ -26,18 +26,27 @@
 .model-history li{margin:0 0 1.05em}
 .model-history p{margin:0 0 .7em;font-family:var(--serif);line-height:1.85}
 .model-history a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.model-toc{max-height:22rem;overflow:auto}
+.model-toc{max-height:22rem;overflow:auto;padding:4px 8px 8px 6px}
+.model-toc ol{padding-left:2.2rem}
 .model-toc-label{margin:0 0 8px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.14em}
 .model-section{margin:2.2rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line);scroll-margin-top:96px}
 .model-section h2,.model-section h3{margin:0 0 12px;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.35}
 .model-section h2{font-size:clamp(1.45rem,2.5vw,1.9rem)}
 .model-section h3{font-size:1.15rem}
 .model-section .model-section{margin-top:1.2rem;padding-top:0;border-top:0}
-.prose-line{max-width:42rem;margin:0 0 1.05em;font-family:var(--serif);font-size:1.05rem;line-height:1.9;overflow-wrap:anywhere}
+.prose-line{max-width:42rem;margin:0 0 1.05em;font-family:var(--serif);font-size:1.06rem;line-height:1.92;overflow-wrap:anywhere}
 .prose-line a,.model-callout a,.model-info .dek a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.prose-line strong,.model-callout strong,.model-info .dek strong{font-weight:750}
+.prose-line em,.model-callout em,.model-info .dek em{font-style:italic}
+.prose-line code,.model-callout code,.model-info .dek code{padding:.08em .38em;border-radius:3px;background:#ece4d6;font-family:var(--mono);font-size:.86em}
+.prose-line mark,.model-callout mark,.model-info .dek mark{padding:.05em .28em;border-radius:3px;background:var(--mark);font-weight:700}
 .model-callout{margin:0 0 1.1rem;padding:14px 16px;background:#fff6df;border:1px solid #ead7a4}
+.model-callout-rumor{background:#faf4ea;border-color:#e0c7a4}
 .model-callout-lead{margin:0 0 6px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.14em}
 .model-callout p{margin:0 0 .75em;font-family:var(--serif);line-height:1.85}
+.model-section.model-rumor{padding:14px 14px 6px;border:1px solid #eadcc8;border-left:4px solid #c4924a;background:#faf6ee}
+.model-section.model-rumor h2,.model-section.model-rumor h3{color:#6d4a22;font-weight:700}
+.model-section.model-rumor .prose-line>strong:first-child,.model-section.model-rumor .item-lead{font-family:var(--sans);font-weight:750}
 .model-callout p:last-child{margin:0}
 .model-rule{margin:2rem 0;border:0;border-top:1px solid var(--line)}
 .model-sources{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:12px 0 0;padding:0}

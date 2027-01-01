@@ -1,9 +1,10 @@
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {esc} from './seo.mjs';
+import {plainInline, renderInline} from '../dots/media.mjs';
 
 const SOURCE = fileURLToPath(new URL('./canvas-models.tsx', import.meta.url));
-const HTTPS = /https:\/\/[^\s<>"'）)\]]+/g;
+const HTTPS = /https:\/\/[^\s<>"'（）()\[\]，。；、]+/g;
 const MD_LINK = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
 const SUMMARY_SPLIT = /(?=此前(?:\s+北京时间|\s+2026-|\s+12\s*月|\s+Meta\s))/;
 const SHIFT_START = /^(评测|水平方面|成绩|榜单|官方|厂商|价格|开放|权重|局限|争议|目前没有|尚未|没有公布|待独立|风险|这表明|这意味着|同时|此外|另外|补记|当天|安全方面|分项|报告同时|Artificial Analysis|已打开|已核对|已亲手|这不是|这是|去重日志|同一套|新版本|国内已|目前没有看到)/;
@@ -111,11 +112,7 @@ export function parseCanvas(src = readFileSync(SOURCE, 'utf8')) {
 }
 
 export function plainText(value) {
-  return String(value || '')
-    .replace(MD_LINK, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return plainInline(value);
 }
 
 export function extractUrls(value) {
@@ -127,24 +124,7 @@ export function extractUrls(value) {
 }
 
 export function linkify(value) {
-  const text = String(value || '');
-  let html = '';
-  let last = 0;
-  const token = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)|(https:\/\/[^\s<>"'）)\]]+)/g;
-  let match;
-  while ((match = token.exec(text))) {
-    html += esc(text.slice(last, match.index));
-    if (match[1]) {
-      html += `<a href="${esc(match[2])}" rel="noopener noreferrer" target="_blank">${esc(match[1])}</a>`;
-    } else {
-      const url = match[3].replace(/[.,;:]+$/, '');
-      const trail = match[3].slice(url.length);
-      html += `<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(url)}</a>${esc(trail)}`;
-    }
-    last = match.index + match[0].length;
-  }
-  html += esc(text.slice(last));
-  return html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return renderInline(value, {highlight: true});
 }
 
 function collapseInline(value) {
@@ -294,7 +274,7 @@ function renderNodes(nodes, depth = 2) {
     if (node.type === 'Divider') return '<hr class="model-rule">';
     if (node.type === 'Callout') {
       const paragraphs = segmentParagraphs(node.text, 'callout');
-      return `<aside class="model-callout"><p class="model-callout-lead">${esc(node.lead || '说明')}</p>${renderParagraphHtml(paragraphs)}</aside>`;
+      return `<aside class="model-callout${/未证实|传闻/.test(node.lead || '') ? ' model-callout-rumor' : ''}"><p class="model-callout-lead">${esc(node.lead || '说明')}</p>${renderParagraphHtml(paragraphs)}</aside>`;
     }
     if (node.type === 'Text') {
       const items = markdownListItems(node.text);
@@ -309,7 +289,7 @@ function renderNodes(nodes, depth = 2) {
     if (node.type === 'Section') {
       const tag = depth <= 2 ? 'h2' : 'h3';
       const id = node.id ? ` id="${esc(node.id)}"` : '';
-      return `<section class="model-section"${id}><${tag}>${esc(node.heading)}</${tag}>${renderNodes(node.children, depth + 1)}</section>`;
+      return `<section class="model-section${/未证实/.test(node.heading || '') ? ' model-rumor' : ''}"${id}><${tag}>${esc(node.heading)}</${tag}>${renderNodes(node.children, depth + 1)}</section>`;
     }
     return '';
   }).join('');
