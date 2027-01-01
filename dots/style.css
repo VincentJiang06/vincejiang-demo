@@ -9,10 +9,13 @@
  --suanming:#8a5a28;
  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","WenQuanYi Micro Hei","Droid Sans Fallback",sans-serif;
  --serif:"Iowan Old Style",Palatino,"Palatino Linotype","Songti SC","Songti TC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","Liberation Serif","Times New Roman","WenQuanYi Micro Hei","Droid Sans Fallback",serif;
+ --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","Noto Sans Mono CJK SC","WenQuanYi Micro Hei Mono",monospace;
+ --mark:#f3e2b8;
+ --rumor:#8a5a28;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
@@ -38,7 +41,7 @@ main{padding:8px 4px 64px}
 .issue-head,.page-head{padding:36px 0 8px}
 .eyebrow{margin:0 0 10px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em}
 .issue-date,.issue-head h1,.page-head h1,.reading>h1,.column-page>h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(2.5rem,6vw,4.1rem);letter-spacing:-.035em;line-height:1.05}
-.dek{max-width:40rem;margin:16px 0 0;color:#3a342c;font-family:var(--serif);font-size:1.12rem;line-height:1.75;white-space:pre-line}
+.dek{max-width:42rem;margin:16px 0 0;color:#2f2a24;font-family:var(--serif);font-size:1.14rem;line-height:1.85;white-space:pre-line}
 .issue-jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
 .issue-jump a{color:var(--link);font-size:.92rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 
@@ -56,17 +59,39 @@ main{padding:8px 4px 64px}
 .desk-cuhk .desk-index{color:var(--campus)}
 .desk-suanming .desk-index{color:var(--suanming)}
 .desk-date{color:var(--link);font-size:.95rem;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.boundary{margin:18px 0 0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.boundary{margin:18px 0 0;color:#4f4942;font-size:.94rem;line-height:1.75}
 
 .lead-piece{padding:6px 0 8px}
 .lead-piece h3,.piece h2{margin:6px 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,2.4vw,2.05rem);letter-spacing:-.02em;line-height:1.3}
 .brief{padding:18px 0;border-top:1px solid var(--line)}
 .brief h3,.gazette-item h3{margin:2px 0 8px;font-size:1.18rem;font-weight:700;letter-spacing:-.02em;line-height:1.4}
-.kicker{margin:0 0 6px;color:var(--muted);font-size:.78rem;font-weight:650;letter-spacing:.04em;line-height:1.5}
-.prose,.letter{font-family:var(--serif);font-size:1.05rem;line-height:1.95;overflow-wrap:anywhere}
-.prose p,.letter p{margin:0 0 .9em;white-space:pre-line}
+.kicker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;color:var(--muted);font-size:.76rem;font-weight:650;letter-spacing:.03em;line-height:1.4}
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#f7f3ea;color:#4d463e;font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.02em;line-height:1.45}
+.pill-open{border-color:#b7d4c4;background:#e7f3ec;color:#1a6842}
+.pill-closed{border-color:#d7c7b0;background:#f4ece1;color:#7a4e22}
+.pill-eval{border-color:#c5d0f3;background:#e8eefc;color:#163ea8}
+.pill-rumor,.kicker-rumor .pill{border-color:#e0c7a4;background:#f8efe3;color:#8a5a28}
+.pill-license{margin:0 .12em;padding:1px 7px;vertical-align:.05em}
+.cred-keep{white-space:nowrap}
+.cred{display:inline-flex;align-items:center;margin:0 .15em;padding:1px 7px;border-radius:999px;font-family:var(--sans);font-size:.78em;font-weight:750;letter-spacing:.02em;line-height:1.45;white-space:nowrap}
+.cred-mid{background:#efe4c8;color:#7a5416}
+.cred-check{background:#e7e0f3;color:#5a3d86}
+.cred-low{background:#f0ddd6;color:#8a3d2a}
+.prose,.letter{font-family:var(--serif);font-size:1.06rem;line-height:1.92;overflow-wrap:anywhere}
+.prose p,.letter p{margin:0 0 .95em;white-space:pre-line}
 .prose h3{margin:1.2em 0 .3em;font-family:var(--sans);font-size:1rem;letter-spacing:0}
-.lead-piece .prose{font-size:1.12rem}
+.lead-piece .prose{font-size:1.13rem}
+.prose strong,.dek strong,.letter strong,.boundary strong,.model-name,.item-lead{font-weight:750;color:#16130f}
+.item-lead{font-family:var(--sans);letter-spacing:-.01em}
+.prose em,.dek em,.disclaimer,.term{font-style:italic}
+.disclaimer{color:#6d6256;font-family:var(--sans);font-size:.92em;font-style:italic}
+.term{font-family:var(--sans);font-style:italic;letter-spacing:.01em}
+.prose code,.dek code,.boundary code,.letter code{padding:.08em .38em;border-radius:3px;background:#ece4d6;color:#2a241c;font-family:var(--mono);font-size:.86em;font-weight:600}
+.prose mark,.dek mark,.metric{padding:.05em .28em;border-radius:3px;background:var(--mark);color:#3d2d0c;font-variant-numeric:tabular-nums;font-weight:700}
+.prose a,.dek a,.boundary a,.inline-source{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.inline-source{font-family:var(--sans);font-size:.92em;font-weight:650}
+.lead-piece.rumor,.brief.rumor,.piece.rumor{margin-top:4px;padding:14px 14px 12px;border:1px solid #eadcc8;border-left:4px solid #c4924a;background:#faf6ee}
+.brief.rumor{border-top:1px solid #eadcc8}
 
 .letter{margin:8px 0 4px;font-size:1.16rem;line-height:2}
 .letter-label{margin:1.15em 0 .35em;color:var(--suanming);font-family:var(--sans);font-weight:750;letter-spacing:.04em;line-height:1.4}
@@ -185,7 +210,9 @@ h3.letter-label{font-size:.92rem}
  .edition-count{justify-self:end}
  .issue-date,.page-head h1,.reading>h1{font-size:2.4rem}
  .lead-piece h3,.piece h2{font-size:1.55rem}
- .prose,.letter{font-size:1.05rem}
+ .prose,.letter{font-size:1.04rem;line-height:1.88}
+ .lead-piece.rumor,.brief.rumor,.piece.rumor{padding:12px 10px 10px}
+ .cred,.pill{white-space:normal}
  .colophon a:last-child{margin-left:0}
  .record-front{grid-template-columns:96px minmax(0,1fr)}
 }
