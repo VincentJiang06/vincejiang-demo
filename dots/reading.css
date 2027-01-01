@@ -38,14 +38,14 @@
 .prose-line a,.model-callout a,.model-info .dek a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .prose-line strong,.model-callout strong,.model-info .dek strong{font-weight:750}
 .prose-line em,.model-callout em,.model-info .dek em{font-style:italic}
-.prose-line code,.model-callout code,.model-info .dek code{padding:.08em .38em;border-radius:3px;background:#ece4d6;font-family:var(--mono);font-size:.86em}
-.prose-line mark,.model-callout mark,.model-info .dek mark{padding:.05em .28em;border-radius:3px;background:var(--mark);font-weight:700}
-.model-callout{margin:0 0 1.1rem;padding:14px 16px;background:#fff6df;border:1px solid #ead7a4}
-.model-callout-rumor{background:#faf4ea;border-color:#e0c7a4}
+.prose-line code,.model-callout code,.model-info .dek code{padding:.08em .38em;border-radius:3px;background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:.86em}
+.prose-line mark,.model-callout mark,.model-info .dek mark{padding:.05em .28em;border-radius:3px;background:var(--mark);color:var(--mark-ink);font-weight:700}
+.model-callout{margin:0 0 1.1rem;padding:14px 16px;background:var(--callout-bg);border:1px solid var(--callout-line)}
+.model-callout-rumor{background:var(--rumor-bg);border-color:var(--rumor-line)}
 .model-callout-lead{margin:0 0 6px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.14em}
 .model-callout p{margin:0 0 .75em;font-family:var(--serif);line-height:1.85}
-.model-section.model-rumor{padding:14px 14px 6px;border:1px solid #eadcc8;border-left:4px solid #c4924a;background:#faf6ee}
-.model-section.model-rumor h2,.model-section.model-rumor h3{color:#6d4a22;font-weight:700}
+.model-section.model-rumor{padding:14px 14px 6px;border:1px solid var(--rumor-line);border-left:4px solid var(--rumor-bar);background:var(--rumor-bg)}
+.model-section.model-rumor h2,.model-section.model-rumor h3{color:var(--rumor);font-weight:700}
 .model-section.model-rumor .prose-line>strong:first-child,.model-section.model-rumor .item-lead{font-family:var(--sans);font-weight:750}
 .model-callout p:last-child{margin:0}
 .model-rule{margin:2rem 0;border:0;border-top:1px solid var(--line)}
