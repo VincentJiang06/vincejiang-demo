@@ -233,7 +233,7 @@ function archiveCoverage(doc) {
   const dates = [];
   const walk = nodes => {
     for (const node of nodes || []) {
-      const match = String(node.heading || '').match(/2026-12-\d{2}/g);
+      const match = String(node.heading || '').match(/\d{4}-\d{2}-\d{2}/g);
       if (match) dates.push(...match);
       if (node.children) walk(node.children);
     }

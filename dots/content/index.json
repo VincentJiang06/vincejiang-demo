@@ -3,6 +3,96 @@
   "timezone": "Asia/Hong_Kong",
   "editions": [
     {
+      "id": "models-2027-01-01",
+      "kind": "models",
+      "date": "2027-01-01",
+      "title": "模型动态｜2027-01-01",
+      "intro": "SpaceX Super Intelligence 以 beta 形式推出闭源前沿模型 Grok 5，Artificial Analysis 上 High 与 Max 档 Intelligence Index 均为 60。River AI 开放了预训练基座 River-1-Base 的权重。Grok 5 还在 GDPx 以 29.9% 排第 3，并在 FrontierRSI v1.2 以 83.44 分排第 1。",
+      "note": "已核实的实时快照（北京时间 1 月 1 日 04:53、05:03、08:53 与 11:03 实时播报；正式日报预计今晚约 21:00 发布后整期替换）。事实以官方公告为准；汇总仅作线索。",
+      "items": [
+        {
+          "id": "models-2027-01-01-grok-5-gdpx-frontierrsi",
+          "title": "Grok 5 的 GDPx 与 FrontierRSI 榜单成绩",
+          "category": "评测与榜单 · SemiAnalysis / Abundant AI · 12 月 31 日",
+          "body": [
+            {
+              "text": "除今天凌晨报过的 Artificial Analysis 评测外，闭源 Grok 5 https://spacexsi.com/news/grok-5 （12 月 31 日）在另外两项独立榜单上也更新了成绩。在 SemiAnalysis 的 GDPx https://gdpx.semianalysis.com/ 上，Grok 5 以 29.9% 排第 3，仅次于 Claude Opus 5.6（33.7%）和 GPT-Ada（33.6%），略高于 GPT-6.3 Astra（29.3%），明显高于 Gemini 4 Neon（10.1%）；每项任务平均成本 51.28 美元，低于 Astra 的 118 美元，略高于 Opus 5.6 的 48.36 美元。在 Abundant AI 的 FrontierRSI https://frontier-rsi.org/ v1.2 上，Grok 5 在 24 道 AI 研究与工程任务上以 83.44 分排第 1，高于 GPT-6.3 Astra（80.41）、Claude Opus 5.6（63.45）和 Gemini 4 Neon（53.76）。按 Latent Space 的汇总 https://latent.space/p/ainews-grok-5/，这一领先主要来自 9 道 GPU 内核优化题（Grok 5 平均约 107.6，Astra 约 71.5），而在预训练、后训练和推理服务三类上 Astra 的平均分更高。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "gdpx.semianalysis.com",
+              "url": "https://gdpx.semianalysis.com/"
+            },
+            {
+              "label": "frontier-rsi.org",
+              "url": "https://frontier-rsi.org/"
+            },
+            {
+              "label": "latent.space",
+              "url": "https://latent.space/p/ainews-grok-5/"
+            },
+            {
+              "label": "spacexsi.com",
+              "url": "https://spacexsi.com/news/grok-5"
+            }
+          ]
+        },
+        {
+          "id": "models-2027-01-01-river-1-base",
+          "title": "River-1-Base",
+          "category": "通用与对话 · 开放权重 · River AI · 12 月 31 日",
+          "body": [
+            {
+              "text": "River-1-Base https://river.ai/river-1-base （开放权重，River AI，12 月 31 日）：River AI 开放了预训练基座 River-1-Base 的权重，供后续微调和领域定制，它本身不是指令微调或聊天模型。这是一款混合专家模型，总参数 2.66 万亿、每个 token 激活 52.8B，原生上下文 100 万 token，并结合了 Engram 条件记忆与 Exclusive Self-Attention。官方称其由 4 人团队约 60 天完成训练，使用 15.42 万亿 token，计算量约为对照模型 DeepSeek-V4-Pro-Base 的一半。官方自评显示，它在 SWE-bench Verified 函数级执行测试上得 59.91%（DeepSeek-V4-Pro-Base 为 44.40%）、MATH 为 82.18%（对方 71.24%）、GPQA Diamond 为 57.07%（对方 51.52%），但目前尚无第三方独立评测，官方也明确它在闭卷问答 SimpleQA 和 TriviaQA 上落后于 DeepSeek-V4-Pro-Base。模型采用 River Open Model License，允许商用、微调和再分发，仅要求衍生模型名称保留“River”。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "river.ai",
+              "url": "https://river.ai/river-1-base"
+            }
+          ]
+        },
+        {
+          "id": "models-2027-01-01-grok-5-aa-article",
+          "title": "Grok 5 的 Artificial Analysis 评测补充",
+          "category": "评测与榜单 · Artificial Analysis · 12 月 31 日",
+          "body": [
+            {
+              "text": "Artificial Analysis 随后发文 https://artificialanalysis.ai/articles/grok-5 补充了闭源 Grok 5 https://spacexsi.com/news/grok-5 （12 月 31 日）的分项评测表现：High 与 Max 档 Intelligence Index 均为 60，比上一代 Grok 4.7 高 25 分，仅次于 Anthropic 和 OpenAI 的领先模型。Grok 5（Max）在衡量智能体知识工作的 AA-Briefcase 上以 1822 Elo 排第一，略高于 Claude Sonnet 5.5（Max），上一代 Grok 4.7（xhigh）为 1628。终端任务提升最明显，Max 档在 Terminal-Bench-Science 得 79%、在 Terminal-Bench 4.1 得 68%，上一代 xhigh 分别为 13% 和 25%。High 与 Max 档同为 60 分，但 High 每项任务成本 2.98 美元，比 Max 的 6.97 美元低 57%；文章还给出它在 AA-Omniscience 上的幻觉率为 6%。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "artificialanalysis.ai",
+              "url": "https://artificialanalysis.ai/articles/grok-5"
+            },
+            {
+              "label": "spacexsi.com",
+              "url": "https://spacexsi.com/news/grok-5"
+            }
+          ]
+        },
+        {
+          "id": "models-2027-01-01-grok-5",
+          "title": "Grok 5",
+          "category": "通用与对话 · 闭源 · SpaceX Super Intelligence · 12 月 31 日",
+          "body": [
+            {
+              "text": "Grok 5 https://spacexsi.com/news/grok-5 （闭源，SpaceX Super Intelligence，12 月 31 日）：SpaceX Super Intelligence 以 beta 形式推出闭源前沿模型 Grok 5，面向编程、工程和知识工作，目前需申请加入。官方称它采用 1.8 万亿参数的循环 Transformer 架构，基于 100 万亿 token、在 22 万张 NVIDIA GPU 上训练了 11 天；Artificial Analysis 显示其支持文本和图像输入，上下文窗口为 50 万 token。在 Artificial Analysis 独立评测中，Grok 5 的 High 与 Max 档 Intelligence Index 均为 60，Medium 为 57、Low 为 48，排在 Claude Opus 5.6（65）、Claude Fable 5.2（62）和 GPT-6.3 Astra（61）之后，高于同为 59 的 Gemini 4 Neon 与 Claude Sonnet 5.6。官方还称它在 SpaceX 与 Tesla 的真实工程基准上超过所有公开可用模型，其中 TeslaBench 为 85.3%（Claude Opus 5.6 为 82.7%）；API 标价为每百万输入 token 2 美元、输出 6 美元，beta 期间半价。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "spacexsi.com",
+              "url": "https://spacexsi.com/news/grok-5"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "models-2026-12-31",
       "kind": "models",
       "date": "2026-12-31",
