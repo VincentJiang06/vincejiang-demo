@@ -7,31 +7,19 @@
       "kind": "models",
       "date": "2027-01-01",
       "title": "模型动态｜2027-01-01",
-      "intro": "SpaceX Super Intelligence 以 beta 形式推出闭源前沿模型 Grok 5，Artificial Analysis 上 High 与 Max 档 Intelligence Index 均为 60。River AI 开放了预训练基座 River-1-Base 的权重。Grok 5 还在 GDPx 以 29.9% 排第 3，并在 FrontierRSI v1.2 以 83.44 分排第 1。",
-      "note": "已核实的实时快照（北京时间 1 月 1 日 04:53、05:03、08:53 与 11:03 实时播报；正式日报预计今晚约 21:00 发布后整期替换）。事实以官方公告为准；汇总仅作线索。",
+      "intro": "今天核实的两款新模型都已在凌晨和早上实时发送：SpaceX Super Intelligence 推出闭源前沿模型 Grok 5 的测试版，River AI 开放了预训练基座 River-1-Base 的权重。此后，核心来源和主流实验室没有出现新的正式模型发布、重要评测或其他值得关注的动态。",
+      "note": "1 月 1 日的正式日报（北京时间 1 月 1 日 20:37 发出）。事实以官方公告为准；汇总仅作线索。X 传闻与零散线索均未获官方证实，与已核实的要点和其他动态分开列出。",
       "items": [
         {
-          "id": "models-2027-01-01-grok-5-gdpx-frontierrsi",
-          "title": "Grok 5 的 GDPx 与 FrontierRSI 榜单成绩",
-          "category": "评测与榜单 · SemiAnalysis / Abundant AI · 12 月 31 日",
+          "id": "models-2027-01-01-grok-5",
+          "title": "Grok 5",
+          "category": "通用与对话 · 闭源 · SpaceX Super Intelligence · 12 月 31 日",
           "body": [
             {
-              "text": "除今天凌晨报过的 Artificial Analysis 评测外，闭源 Grok 5 https://spacexsi.com/news/grok-5 （12 月 31 日）在另外两项独立榜单上也更新了成绩。在 SemiAnalysis 的 GDPx https://gdpx.semianalysis.com/ 上，Grok 5 以 29.9% 排第 3，仅次于 Claude Opus 5.6（33.7%）和 GPT-Ada（33.6%），略高于 GPT-6.3 Astra（29.3%），明显高于 Gemini 4 Neon（10.1%）；每项任务平均成本 51.28 美元，低于 Astra 的 118 美元，略高于 Opus 5.6 的 48.36 美元。在 Abundant AI 的 FrontierRSI https://frontier-rsi.org/ v1.2 上，Grok 5 在 24 道 AI 研究与工程任务上以 83.44 分排第 1，高于 GPT-6.3 Astra（80.41）、Claude Opus 5.6（63.45）和 Gemini 4 Neon（53.76）。按 Latent Space 的汇总 https://latent.space/p/ainews-grok-5/，这一领先主要来自 9 道 GPU 内核优化题（Grok 5 平均约 107.6，Astra 约 71.5），而在预训练、后训练和推理服务三类上 Astra 的平均分更高。"
+              "text": "Grok 5 https://spacexsi.com/news/grok-5（闭源，SpaceX Super Intelligence，12 月 31 日）：今天凌晨已实时发送，这是一款面向编程、工程和知识工作的 1.8 万亿参数循环 Transformer 测试版模型，此前在 X 上曾以 Grok 4.8 等名称流传。"
             }
           ],
           "sources": [
-            {
-              "label": "gdpx.semianalysis.com",
-              "url": "https://gdpx.semianalysis.com/"
-            },
-            {
-              "label": "frontier-rsi.org",
-              "url": "https://frontier-rsi.org/"
-            },
-            {
-              "label": "latent.space",
-              "url": "https://latent.space/p/ainews-grok-5/"
-            },
             {
               "label": "spacexsi.com",
               "url": "https://spacexsi.com/news/grok-5"
@@ -44,7 +32,7 @@
           "category": "通用与对话 · 开放权重 · River AI · 12 月 31 日",
           "body": [
             {
-              "text": "River-1-Base https://river.ai/river-1-base （开放权重，River AI，12 月 31 日）：River AI 开放了预训练基座 River-1-Base 的权重，供后续微调和领域定制，它本身不是指令微调或聊天模型。这是一款混合专家模型，总参数 2.66 万亿、每个 token 激活 52.8B，原生上下文 100 万 token，并结合了 Engram 条件记忆与 Exclusive Self-Attention。官方称其由 4 人团队约 60 天完成训练，使用 15.42 万亿 token，计算量约为对照模型 DeepSeek-V4-Pro-Base 的一半。官方自评显示，它在 SWE-bench Verified 函数级执行测试上得 59.91%（DeepSeek-V4-Pro-Base 为 44.40%）、MATH 为 82.18%（对方 71.24%）、GPQA Diamond 为 57.07%（对方 51.52%），但目前尚无第三方独立评测，官方也明确它在闭卷问答 SimpleQA 和 TriviaQA 上落后于 DeepSeek-V4-Pro-Base。模型采用 River Open Model License，允许商用、微调和再分发，仅要求衍生模型名称保留“River”。"
+              "text": "River-1-Base https://river.ai/river-1-base（开放权重，River AI，12 月 31 日）：今天早上已实时发送，这是一款供后续微调和领域定制的混合专家预训练基座，总参数 2.66 万亿、激活参数 52.8B，原生支持 100 万 token 上下文。"
             }
           ],
           "sources": [
@@ -55,12 +43,12 @@
           ]
         },
         {
-          "id": "models-2027-01-01-grok-5-aa-article",
-          "title": "Grok 5 的 Artificial Analysis 评测补充",
-          "category": "评测与榜单 · Artificial Analysis · 12 月 31 日",
+          "id": "models-2027-01-01-evals",
+          "title": "评测与榜单",
+          "category": "评测与榜单 · Artificial Analysis / SemiAnalysis / Abundant AI",
           "body": [
             {
-              "text": "Artificial Analysis 随后发文 https://artificialanalysis.ai/articles/grok-5 补充了闭源 Grok 5 https://spacexsi.com/news/grok-5 （12 月 31 日）的分项评测表现：High 与 Max 档 Intelligence Index 均为 60，比上一代 Grok 4.7 高 25 分，仅次于 Anthropic 和 OpenAI 的领先模型。Grok 5（Max）在衡量智能体知识工作的 AA-Briefcase 上以 1822 Elo 排第一，略高于 Claude Sonnet 5.5（Max），上一代 Grok 4.7（xhigh）为 1628。终端任务提升最明显，Max 档在 Terminal-Bench-Science 得 79%、在 Terminal-Bench 4.1 得 68%，上一代 xhigh 分别为 13% 和 25%。High 与 Max 档同为 60 分，但 High 每项任务成本 2.98 美元，比 Max 的 6.97 美元低 57%；文章还给出它在 AA-Omniscience 上的幻觉率为 6%。"
+              "text": "今天已实时发送 Grok 5 在三项独立榜单上的成绩。Artificial Analysis https://artificialanalysis.ai/articles/grok-5 测得它的 High 和 Max 档 Intelligence Index 都是 60，比 Grok 4.7 高 25 分，并在 AA-Briefcase 排名第一；它在 SemiAnalysis 的 GDPx https://gdpx.semianalysis.com/ 以 29.9% 排第三，在 Abundant AI 的 FrontierRSI https://frontier-rsi.org/ v1.2 以 83.44 分排第一（分项详情见 Latent Space 汇总 https://latent.space/p/ainews-grok-5/）。今天没有其他重要的新评测或榜单变化。"
             }
           ],
           "sources": [
@@ -69,24 +57,236 @@
               "url": "https://artificialanalysis.ai/articles/grok-5"
             },
             {
-              "label": "spacexsi.com",
-              "url": "https://spacexsi.com/news/grok-5"
+              "label": "gdpx.semianalysis.com",
+              "url": "https://gdpx.semianalysis.com/"
+            },
+            {
+              "label": "frontier-rsi.org",
+              "url": "https://frontier-rsi.org/"
+            },
+            {
+              "label": "latent.space",
+              "url": "https://latent.space/p/ainews-grok-5/"
             }
           ]
         },
         {
-          "id": "models-2027-01-01-grok-5",
-          "title": "Grok 5",
-          "category": "通用与对话 · 闭源 · SpaceX Super Intelligence · 12 月 31 日",
+          "id": "models-2027-01-01-x-rumors-featured",
+          "title": "重点传闻与线索",
+          "category": "X 传闻与零散线索（未证实）",
           "body": [
             {
-              "text": "Grok 5 https://spacexsi.com/news/grok-5 （闭源，SpaceX Super Intelligence，12 月 31 日）：SpaceX Super Intelligence 以 beta 形式推出闭源前沿模型 Grok 5，面向编程、工程和知识工作，目前需申请加入。官方称它采用 1.8 万亿参数的循环 Transformer 架构，基于 100 万亿 token、在 22 万张 NVIDIA GPU 上训练了 11 天；Artificial Analysis 显示其支持文本和图像输入，上下文窗口为 50 万 token。在 Artificial Analysis 独立评测中，Grok 5 的 High 与 Max 档 Intelligence Index 均为 60，Medium 为 57、Low 为 48，排在 Claude Opus 5.6（65）、Claude Fable 5.2（62）和 GPT-6.3 Astra（61）之后，高于同为 59 的 Gemini 4 Neon 与 Claude Sonnet 5.6。官方还称它在 SpaceX 与 Tesla 的真实工程基准上超过所有公开可用模型，其中 TeslaBench 为 85.3%（Claude Opus 5.6 为 82.7%）；API 标价为每百万输入 token 2 美元、输出 6 美元，beta 期间半价。"
+              "text": "今天 08:00 的扫描因 X 检索限速而中断，14:00 的两项查询也达到了翻页上限，以下时段至今没有补上（均为北京时间）：12 月 31 日 19:11 起，A-1 缺至 12 月 31 日 19:43，A-2 缺至 19:58，A-3 缺至 21:53，B-1 缺至 1 月 1 日 03:03，C-3 缺至 04:11，E-2 缺至 04:36，C-1b 缺至 07:40，C-1a 缺至 07:44。1 月 1 日 08:08 至 08:31 的 C-1a，以及 08:08 至 08:57 的 C-3，也没有覆盖。19:00 的主要查询都完整检索了 13:00 至 19:11 的内容。Grok 5 已以测试版发布，此前关于 Grok 4.8 的传闻不再列入本节。以下均未获官方证实。"
+            },
+            {
+              "text": "智谱 3T / GLM-5.5（glm-x-preview-1224）（中低 / 间接证据）：最早见于 12 月 27 日 13:57，最近见于 1 月 1 日 19:10（北京时间），12 月 31 日已即时提醒。更新：@leo114119 https://x.com/leo114119/status/2138956093326020947 称看到了疑似新模型的字符串 glm-x-preview-1224，截图未核对；@PrismChemAI https://x.com/PrismChemAI/status/2138944068357140894 称它已训练完毕，将在四周内发布。@chuangcius https://x.com/chuangcius/status/2138848794766725288 等多位用户则指出，智谱开放平台上仍是 GLM-5.4，模型知识截止日期的变化不能证明出现了 GLM-5.5。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Neon 2 / Gemini Neon Next / Gemini Pro Next（中低 / 间接证据）：最早见于 12 月 27 日 12:23，最近见于 1 月 1 日 18:23（北京时间）。更新：@StatsWire https://x.com/StatsWire/status/2138862786381787577 称，一名 Google 员工 12 月 27 日在 GitHub 的公开提交中提到了 Gemini Neon Next，截图未核对；@Waguri_Kaoruko8 https://x.com/Waguri_Kaoruko8/status/2138909917725467015 称 Antigravity 员工用的模型选择器里出现了 Gemini Pro Next，@dailytechonx https://x.com/dailytechonx/status/2138878643837251969 则转述称该模型在 Sashiko 盲审中发现了 Linux 内核音频驱动的死锁问题。@koltregaskes https://x.com/koltregaskes/status/2138922960023179465 提醒，Neon 2、Hydrogen Fast 和 Cobalt 的快照可能是同一系列的不同微调版本，而不是三款独立发布的模型。未获官方证实。"
+            },
+            {
+              "text": "Gemini 4 Cobalt / Cobalt-M（中低 / 间接证据）：最早见于 12 月 27 日 12:22，最近见于 1 月 1 日 16:59（北京时间）。更新：@koltregaskes https://x.com/koltregaskes/status/2138922971855200593 指出，部分提到 Cobalt 的代码可能只是 Neon 系列的内部快照，不一定对应一款会独立发布的模型。未获官方证实。"
+            },
+            {
+              "text": "MiniMax M5 / M5 Flash（中低 / 间接证据）：最早见于 12 月 28 日 17:54，最近见于 1 月 1 日 13:22（北京时间）。更新：@ABJax_ https://x.com/ABJax_/status/2138811043870867593 指出，MiniMax-M5 还没有任何官方消息，目前只有前两天抓取到的代码线索。@turingcat https://x.com/turingcat/status/2138868534239445147 转述了一则据称来自《金融时报》的传闻，称 MiniMax 的新模型得出了出乎意料的结果，引发了人们对加密安全的担忧，目前没有更多细节。未获官方证实。"
+            },
+            {
+              "text": "MiniMax M4 2.74T 开放权重（中低 / 间接证据）：最早见于 12 月 27 日 13:57，最近见于 1 月 1 日 13:01（北京时间），可信度上调。更新：@CxArrive https://x.com/CxArrive/status/2138863017534296531 发布了据称来自 Hugging Face 官方仓库 MiniMaxAI/MiniMax-M4 的倒计时页面截图，截图未核对，@jjaoaqa7 https://x.com/jjaoaqa7/status/2138863060261732841 也作了转述。这些线索显示，权重预计在美国太平洋时间 1 月 4 日（北京时间约 1 月 5 日）开放，今天早上的扫描也发现了 ModelScope 上的倒计时线索。未获官方证实。"
+            },
+            {
+              "text": "OpenAI haylo-alpha / hanova-alpha（疑似 GPT-6.3 Sol）（中低 / 间接证据）：最早见于 12 月 27 日 12:24，最近见于 1 月 1 日 12:27（北京时间）。更新：@phlet7 https://x.com/phlet7/status/2138760429149069325 继续转述，称 OpenAI 正以 haylo-alpha 和 hanova-alpha 为名向合作伙伴测试新的 Sol 模型，每百万输入和输出 token 的价格分别为 2 美元和 10 美元。@LawrenceIrby_ https://x.com/LawrenceIrby_/status/2138797769913512432 也传播了一则单一来源的传闻，称 GPT-6.3 Sol 在 Artificial Analysis 得 61 分，定价相同；@fan1769311 https://x.com/fan1769311/status/2138854672773337159 把它列入了网传 1 月第一周发布的模型名单。未获官方证实。"
+            },
+            {
+              "text": "字节跳动 Seedream 5.6 / Seedream 5.6 Internal（待核实 / 社区目击）：新增，见于 12 月 31 日 20:33（北京时间）。@BestAINewsToday https://x.com/BestAINewsToday/status/2138614604351578330 称，字节跳动 Seed 正在测试尚未发布的图像模型 Seedream 5.6，有用户在 Arena 看到了 Seedream 5.6 Internal 这个名称。目前只有这一则二手报道，未获官方证实。"
             }
           ],
           "sources": [
             {
-              "label": "spacexsi.com",
-              "url": "https://spacexsi.com/news/grok-5"
+              "label": "x.com",
+              "url": "https://x.com/leo114119/status/2138956093326020947"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/PrismChemAI/status/2138944068357140894"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/chuangcius/status/2138848794766725288"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/StatsWire/status/2138862786381787577"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Waguri_Kaoruko8/status/2138909917725467015"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/dailytechonx/status/2138878643837251969"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/koltregaskes/status/2138922960023179465"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/koltregaskes/status/2138922971855200593"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/ABJax_/status/2138811043870867593"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/turingcat/status/2138868534239445147"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/CxArrive/status/2138863017534296531"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/jjaoaqa7/status/2138863060261732841"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/phlet7/status/2138760429149069325"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/LawrenceIrby_/status/2138797769913512432"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/fan1769311/status/2138854672773337159"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/BestAINewsToday/status/2138614604351578330"
+            }
+          ]
+        },
+        {
+          "id": "models-2027-01-01-x-rumors-brief",
+          "title": "零散目击速览",
+          "category": "X 传闻与零散线索（未证实）",
+          "body": [
+            {
+              "text": "Gemini 4 Krypton（待核实 / 社区目击）：更新，称 Krypton 只在代码中与 Cobalt、Gluon 一起出现过，没有发布的实证，来自 @koltregaskes https://x.com/koltregaskes/status/2138922971855200593（12-27 12:25 至 01-01 16:59 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Fable 5.3 / Fable 5.5（待核实 / 社区目击）：更新，社区二手报道继续称新的 Fable 检查点正在测试，可能在 1 月推出，附图未核对，来自 @icanflyD https://x.com/icanflyD/status/2138885270561030529（12-27 13:57 至 01-01 14:29 北京时间），未获官方证实。"
+            },
+            {
+              "text": "xAI 3.6T 循环模型（待核实 / 社区目击）：更新，称 xAI 的 3.6T 模型即将完成训练，属于 2027 年的下一步计划，来自 @kimmonismus https://x.com/kimmonismus/status/2138788293240393808（12-27 12:31 至 01-01 08:04 北京时间），未获官方证实。"
+            },
+            {
+              "text": "字节跳动 Seedance 3.0（低可信 / 传闻）：更新，@mirochill https://x.com/mirochill/status/2138955922412073036 传称将在 1 月底发布并支持多轮对话式视频编辑，但 @koltregaskes https://x.com/koltregaskes/status/2138923018932130156 转述火山引擎总裁谭待的说法，称预计在 2 月 6 日春节前后发布，并否认了 12 月底发布的说法（12-30 19:16 至 01-01 19:10 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek Harness v0.4.1-alpha.2 / 新 Flash 猜测（低可信 / 传闻）：更新，官方仓库在 1 月 1 日 17:59 推送了 Harness v0.4.1-alpha.2，社区猜测这是在为 V4.1 Pro 预热，但它也可能只是工具版本更新，来自 @Yudian_Zero https://x.com/Yudian_Zero/status/2138945929621418428（12-29 23:24 至 01-01 18:45 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.1 Pro（低可信 / 传闻）：更新，@PrismChemAI https://x.com/PrismChemAI/status/2138944068357140894 转述小道消息称将在农历春节前后发布，@timoinai https://x.com/timoinai/status/2138742161432543391 则指出，发布网传 Artificial Analysis 58 分的原帖作者自己也承认数据未经核实（12-27 13:57 至 01-01 18:23 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V4.2 / V4.2 Flash（低可信 / 传闻）：更新，小道消息称 DeepSeek V4.2 Flash 可能在农历春节前后发布，来自 @PrismChemAI https://x.com/PrismChemAI/status/2138944068357140894（12-27 15:29 至 01-01 18:23 北京时间），未获官方证实。"
+            },
+            {
+              "text": "NVIDIA Nemotron 4 / 内部前沿模型（低可信 / 传闻）：更新，@PrismChemAI https://x.com/PrismChemAI/status/2138944068357140894 转述小道消息称将在 1 月下旬发布，但 @akashmanojAI https://x.com/akashmanojAI/status/2138779824109855018 和 @UncleVlad https://x.com/UncleVlad/status/2138935437863371221 指出，所谓击败 Claude Fable 5.2 的说法没有附任何跑分表，还伴随虚构的梗图传播（12-28 04:24 至 01-01 18:23 北京时间），未获官方证实。"
+            },
+            {
+              "text": "小米 MiMo-V3 / MiMo V3 Pro（低可信 / 传闻）：更新，称受 MiMo V3 Pro 临近发布的传闻带动，相关提及量升至平时的 3.1 倍，来自 @pushinweight_ja https://x.com/pushinweight_ja/status/2138915830662393911（12-27 15:29 至 01-01 16:30 北京时间），未获官方证实。"
+            },
+            {
+              "text": "xAI xMas / Grok 4.9（低可信 / 传闻）：更新，回顾称马斯克最初把 1.8T 模型称为 Grok 4.9，后改名 Grok 4.8，最终在 12 月 31 日以 Grok 5 发布，xMas 相关计划仍无实证，来自 @Asehunyoyo https://x.com/Asehunyoyo/status/2138904306531131889（12-31 19:00 至 01-01 15:45 北京时间），未获官方证实。"
+            },
+            {
+              "text": "阶跃星辰 Step 5 Pro（低可信 / 传闻）：更新，称阶跃星辰研发部门表示正在考虑向部分用户灰度测试 Step 5 Pro，推测 1 月有望开始，来自 @RunawayChief https://x.com/RunawayChief/status/2138854984816931236（12-27 13:57 至 01-01 12:29 北京时间），未获官方证实。"
+            },
+            {
+              "text": "DeepSeek V5（低可信 / 传闻）：更新，@WillDobrev https://x.com/WillDobrev/status/2138846715180429377 猜测可能在 2 月发布，但 @DidDeepSeekDrop https://x.com/DidDeepSeekDrop/status/2138816612723732554 否认存在真实的泄露证据（12-27 21:20 至 01-01 11:56 北京时间），未获官方证实。"
+            },
+            {
+              "text": "Claude Haiku 5.6（低可信 / 传闻）：更新，一篇中文汇总称下周会轮到新版 Claude Haiku，来自 @baibaikei https://x.com/baibaikei/status/2138730913911501282（12-28 05:27 至 01-01 07:17 北京时间），未获官方证实。"
+            },
+            {
+              "text": "GPT-6.4 Astra（低可信 / 传闻）：更新，@zzaba_a https://x.com/zzaba_a/status/2138632040039768161 猜测可能在 1 月推出，但 @yzc48794557 https://x.com/yzc48794557/status/2138682346882683230 在 1 月 1 日 01:03 指出，一篇热传帖子的标题写着 GPT-6.4，正文和截图实际上是 GPT-6.3，并非新版本（12-29 18:19 至 12-31 21:43 北京时间），未获官方证实。"
+            }
+          ],
+          "sources": [
+            {
+              "label": "x.com",
+              "url": "https://x.com/koltregaskes/status/2138922971855200593"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/icanflyD/status/2138885270561030529"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/kimmonismus/status/2138788293240393808"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/mirochill/status/2138955922412073036"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/koltregaskes/status/2138923018932130156"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Yudian_Zero/status/2138945929621418428"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/PrismChemAI/status/2138944068357140894"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/timoinai/status/2138742161432543391"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/akashmanojAI/status/2138779824109855018"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/UncleVlad/status/2138935437863371221"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/pushinweight_ja/status/2138915830662393911"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/Asehunyoyo/status/2138904306531131889"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/RunawayChief/status/2138854984816931236"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/WillDobrev/status/2138846715180429377"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/DidDeepSeekDrop/status/2138816612723732554"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/baibaikei/status/2138730913911501282"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/zzaba_a/status/2138632040039768161"
+            },
+            {
+              "label": "x.com",
+              "url": "https://x.com/yzc48794557/status/2138682346882683230"
             }
           ]
         }
